@@ -1,0 +1,187 @@
+/* Calm audience change, with native navigation and a reduced-motion fallback. */
+[data-audience='business'] .action {
+  --action-sheen: #67738c38;
+  --action-hover-edge: #fff9;
+  --action-hover-shadow: 0 5px 16px #00000030;
+}
+[data-audience='business'] .featured-plan .action {
+  --action-sheen: #ffffff30;
+  --action-hover-edge: #ffffff19;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-audience='business'] .action:not(.action--outline):hover,
+  [data-audience='business'] .action:not(.action--outline):focus-visible {
+    background-color: var(--action-hover);
+    border-color: var(--action-border);
+  }
+}
+.italy-cta .earth-image {
+  object-position: center top;
+}
+.hero .device-float {
+  transform: translateY(-44px) rotate(6deg);
+}
+.wordmark img {
+  transform: translateY(4px);
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero .device-float {
+    transform: translateY(-82px) rotate(6deg);
+  }
+}
+#app {
+  transition: opacity 220ms ease;
+}
+.audience-leaving #app {
+  opacity: 0;
+}
+.audience-arriving #app {
+  animation: audience-arrive 450ms ease both;
+}
+@keyframes audience-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.audience-drag {
+  cursor: pointer;
+}
+.demo-header {
+  justify-content: flex-end;
+}
+.demo-header + .demo-title {
+  margin-top: 15px;
+}
+/* Small finish details; validated layouts, typography and CTA motion stay intact. */
+.nav-links a[aria-current='location']::after {
+  transform: scaleX(1);
+}
+.faq-answer p,
+.client-copy p,
+.advisor-copy p {
+  text-wrap: pretty;
+}
+.faq-number,
+.ios-saving strong,
+.monitor-saving strong {
+  font-variant-numeric: tabular-nums;
+}
+.faq-item summary {
+  border-radius: 12px;
+  transition: color 160ms ease;
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid #6b95d0;
+  outline-offset: 3px;
+}
+.faq-plus {
+  flex-shrink: 0;
+}
+.advisor-person img {
+  outline: 1px solid #0000000f;
+  outline-offset: -1px;
+}
+[data-audience='business'] .advisor-person img {
+  outline-color: #ffffff1a;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faq-item summary {
+    transition: none;
+  }
+}
+.advisor-section {
+  padding-block: 80px 90px;
+}
+.advisor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 100px;
+  align-items: center;
+}
+.advisor-copy h2 {
+  font-size: clamp(42px, 4vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+}
+.advisor-copy h2 span {
+  color: #858992;
+}
+.advisor-copy p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 410px;
+  margin: 0 0 30px;
+  color: #656b76;
+}
+.advisor-signoff {
+  display: block;
+  font-size: 12px;
+  color: #858b96;
+  margin-top: 20px;
+}
+.advisor-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding-block: 12px 30px;
+}
+.advisor-person {
+  margin: 0;
+  min-width: 0;
+}
+.advisor-person:nth-child(even) {
+  transform: translateY(28px);
+}
+.advisor-person img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 17px;
+  background: #e9ebef;
+}
+.advisor-person figcaption {
+  padding: 11px 1px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5d6571;
+}
+[data-audience='business'] .advisor-copy p {
+  color: #c1c3d0;
+}
+[data-audience='business'] .advisor-copy h2 span {
+  color: #aeb8d0;
+}
+[data-audience='business'] .advisor-person figcaption {
+  color: #cbd0df;
+}
+[data-audience='business'] .advisor-signoff {
+  color: #929ab0;
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .advisor-layout {
+    gap: 60px;
+  }
+  .advisor-person img {
+    height: 165px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app {
+    transition: none;
+  }
+  .audience-leaving #app {
+    opacity: 1;
+  }
+  .audience-arriving #app {
+    animation: none;
+  }
+}

@@ -1,0 +1,77 @@
+import { compactMobileMedia } from './media';
+
+/** A shorter reading order, kept in the DOM so keyboard and visual order agree. */
+export function initMobileExperience() {
+  const main = document.querySelector<HTMLElement>('main#main');
+  if (!main) return;
+  const compact = matchMedia(compactMobileMedia);
+  const original = [...main.children];
+  const priorities = [
+    '.hero',
+    '#parlano-di-noi',
+    '#come-funziona',
+    '#prezzi',
+    '#recensioni',
+    '#faq',
+    '#risparmia',
+  ];
+  const selected = priorities
+    .map((selector) => main.querySelector(selector))
+    .filter((element): element is Element => Boolean(element));
+  const mobile = [...selected, ...original.filter((element) => !selected.includes(element))];
+  const support = main.querySelector<HTMLElement>('.faq-intro .support-link');
+  const faqGrid = main.querySelector<HTMLElement>('.faq-grid');
+  const supportOrigin = document.createComment('support-original-position');
+  support?.before(supportOrigin);
+  let lastFocused: HTMLElement | null = null;
+  document.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLElement && target !== document.body) lastFocused = target;
+  });
+  let compactMode: boolean | undefined;
+  const update = () => {
+    if (compactMode === compact.matches) return;
+    compactMode = compact.matches;
+    const current = document.activeElement as HTMLElement | null;
+    // A media query can hide a focused summary before its change event is dispatched.
+    const active =
+      (current === document.body || current?.id === 'mobile-navigation') &&
+      lastFocused &&
+      !lastFocused.getClientRects().length
+        ? lastFocused
+        : current;
+    const wasInside = active && main.contains(active);
+    const fragment = document.createDocumentFragment();
+    (compactMode ? mobile : original).forEach((element) => fragment.append(element));
+    main.append(fragment);
+    if (support && faqGrid) {
+      if (compactMode) faqGrid.append(support);
+      else supportOrigin.after(support);
+    }
+    if (wasInside && active.getClientRects().length) active.focus({ preventScroll: true });
+    else if (wasInside && active) {
+      const planAction = active
+        .closest('[data-plan-features]')
+        ?.closest('.price-card')
+        ?.querySelector<HTMLElement>('.action');
+      const fallback = document.querySelector<HTMLElement>(
+        compactMode ? '[data-menu-open]' : '.nav-glass .audience-drag',
+      );
+      (planAction || fallback)?.focus({ preventScroll: true });
+    } else if (!compactMode && active?.closest('.mobile-menu-audience'))
+      document.querySelector<HTMLElement>('[data-menu-close]')?.focus({ preventScroll: true });
+    else if (compactMode && active?.closest('.nav-glass [data-audience-switch]'))
+      document
+        .querySelector<HTMLElement>('.hero .mobile-audience-slot .audience-drag')
+        ?.focus({ preventScroll: true });
+    main.dataset.mobileFlow = String(compactMode);
+    // Mobile copy and the product illustration are immediately visible, without a vendor entrance.
+    const hero = main.querySelector<HTMLElement>('.hero');
+    if (hero) {
+      if (compactMode) hero.setAttribute('data-enter', 'off');
+      else hero.setAttribute('data-enter', '');
+    }
+  };
+  compact.addEventListener('change', update);
+  update();
+}

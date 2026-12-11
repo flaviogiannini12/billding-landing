@@ -1,0 +1,132 @@
+{
+  "private": {
+    "faq": [
+      {
+        "question": "Come funziona il confronto delle offerte luce e gas?",
+        "answer": "Carichi una bolletta recente e Billding legge i tuoi consumi reali. Il comparatore confronta le tariffe luce e gas dei fornitori partner e ti mostra il risparmio annuo stimato per ciascuna offerta. Se una ti convince, la attivi online e al cambio pensiamo noi."
+      },
+      {
+        "question": "Posso confrontare anche le offerte internet e telefonia?",
+        "answer": "Sì. Oltre alle bollette di luce e gas, Billding confronta le offerte di fibra e telefonia mobile. Il funzionamento è lo stesso: analizziamo quello che paghi oggi e ti proponiamo solo alternative che ti fanno spendere meno."
+      },
+      {
+        "question": "Il comparatore considera tutti i fornitori?",
+        "answer": "Confrontiamo le tariffe dei principali fornitori partner del mercato libero. Non mostriamo tutte le offerte esistenti, ma solo quelle che possiamo attivare e seguire fino in fondo: così il risparmio stimato corrisponde a quello reale."
+      },
+      {
+        "question": "È davvero gratis?",
+        "answer": "Sì, completamente. Billding non ti chiede mai nessun pagamento, né al momento della registrazione né dopo. Guadagniamo una commissione dai fornitori quando attivi una nuova offerta tramite la nostra piattaforma, ma solo se decidi di farlo."
+      },
+      {
+        "question": "Come guadagnate se il servizio è gratis?",
+        "answer": "Quando scegli di attivare una nuova offerta tramite Billding, riceviamo una commissione dal fornitore che hai scelto. Prezzo e condizioni dell'offerta li stabilisce il fornitore, con cui firmi il contratto di fornitura. Se non attivi nulla, non guadagniamo nulla."
+      },
+      {
+        "question": "I miei dati sono al sicuro?",
+        "answer": "Li trattiamo come prevede l'informativa privacy, ai sensi del GDPR: servono a erogare i servizi della piattaforma, a partire dal calcolo del risparmio, e sono conservati con accesso limitato al personale autorizzato. Al fornitore che scegli passano per attivare l'offerta; ai partner, per il loro marketing, solo con un tuo consenso specifico. Puoi chiederne la cancellazione in qualsiasi momento scrivendo a privacy@billding.it."
+      },
+      {
+        "question": "Devo cambiare fornitore per forza?",
+        "answer": "No. Puoi usare Billding solo per scoprire quanto potresti risparmiare, senza nessun obbligo di fare nulla. Il cambio fornitore avviene solo se decidi tu di procedere, confermando esplicitamente la tua scelta."
+      },
+      {
+        "question": "Quanto tempo richiede?",
+        "answer": "Caricare una bolletta e ricevere la stima di risparmio richiede circa 2 minuti. Se decidi di cambiare fornitore, la procedura online richiede da 5 a 10 minuti in più. Poi ci pensiamo noi: l'attivazione con il nuovo fornitore richiede tipicamente da 2 a 4 settimane."
+      },
+      {
+        "question": "Qual è la migliore offerta luce e gas?",
+        "answer": "Non esiste un'offerta migliore in assoluto: dipende da quanto consumi, da come distribuisci i consumi nella giornata e dalla potenza impegnata del tuo contatore. La stessa tariffa può essere la più conveniente per una famiglia e la più cara per una persona sola, perché il costo fisso mensile pesa in modo diverso. Per questo il confronto parte dalla tua bolletta invece che da un profilo medio."
+      },
+      {
+        "question": "Conviene di più il prezzo fisso o il prezzo indicizzato?",
+        "answer": "Il prezzo fisso blocca il costo dell'energia per tutta la durata del contratto: si paga qualcosa in più in cambio di bollette prevedibili. Il prezzo indicizzato segue il mercato all'ingrosso (PUN per la luce, PSV per il gas) più uno spread fisso: scende quando i mercati scendono e sale quando salgono. Chi ha bisogno di un importo stabile sceglie il fisso, chi può assorbire le oscillazioni di solito spende meno con l'indicizzato."
+      },
+      {
+        "question": "Su quali voci della bolletta si può davvero risparmiare?",
+        "answer": "Solo sulla spesa per la materia energia, che vale circa il 40% del totale ed è l'unica decisa dal fornitore. Trasporto, gestione del contatore e oneri di sistema li fissa ARERA, le imposte la legge: sono uguali con tutti i fornitori. Confrontare le offerte luce e gas significa quindi guardare il prezzo dell'energia e il costo di commercializzazione, e diffidare degli sconti annunciati sulle altre voci."
+      }
+    ],
+    "offers": [
+      {
+        "href": "https://billding.it/offerte-luce-gas",
+        "title": "Offerte Luce e Gas",
+        "text": "Le offerte luce e gas dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+      },
+      {
+        "href": "https://billding.it/offerte-luce-gas/luce",
+        "title": "Offerte Luce",
+        "text": "Le offerte luce per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+      },
+      {
+        "href": "https://billding.it/offerte-luce-gas/gas",
+        "title": "Offerte Gas",
+        "text": "Le offerte gas per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+      },
+      {
+        "href": "https://billding.it/offerte-luce-gas/business",
+        "title": "Offerte Business",
+        "text": "Le offerte luce e gas per aziende e partita IVA dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri quanto risparmi."
+      }
+    ],
+    "articles": [
+      {
+        "href": "https://billding.it/blog/news/come-cambiare-fornitore-energia",
+        "title": "Come Cambiare Fornitore Luce e Gas: Passaggi, Tempi e Costi",
+        "text": "Come cambiare fornitore luce e gas: i dati che servono, i tempi fissati da ARERA, costi, bolletta di chiusura e ripensamento. Ecco i passaggi."
+      },
+      {
+        "href": "https://billding.it/blog/news/come-leggere-bolletta-luce",
+        "title": "Come Leggere la Bolletta della Luce: Voci, Consumi e Dati della Fornitura",
+        "text": "Come leggere la bolletta della luce: frontespizio, scontrino dell'energia, quote fisse e consumi, POD e potenza. Ecco dove guardare per capire cosa paghi."
+      },
+      {
+        "href": "https://billding.it/blog/news/come-leggere-bolletta-gas",
+        "title": "Come Leggere la Bolletta del Gas: Voci di Spesa, Letture e Conguagli",
+        "text": "Come leggere la bolletta del gas voce per voce: Smc fatturati, vendita, rete, oneri, imposte, letture stimate e conguagli. Ecco cosa controllare."
+      },
+      {
+        "href": "https://billding.it/blog/news/cambiare-gestore-energia-penali",
+        "title": "Penali per Cambiare Gestore di Luce e Gas: Cosa Prevede la Legge nel 2026",
+        "text": "Cambiare gestore di energia comporta penali? Per le famiglie solo sulla luce a prezzo fisso dal 2024, mai sul gas. Ecco le regole ARERA e come tutelarti."
+      },
+      {
+        "href": "https://billding.it/blog/news/come-risparmiare-energia-elettrica",
+        "title": "Come risparmiare energia elettrica in casa: 10 consigli che tagliano la bolletta",
+        "text": "Come risparmiare energia elettrica: tariffa giusta, fasce orarie, standby, elettrodomestici e illuminazione. 10 mosse concrete per pagare meno la luce."
+      },
+      {
+        "href": "https://billding.it/blog/news/a-chi-intestato-contatore-luce-gas",
+        "title": "Come Sapere a Chi è Intestato un Contatore Luce o Gas",
+        "text": "Come sapere a chi è intestato un contatore luce o gas: bolletta, proprietario, Sportello ARERA e limiti della privacy. Poi voltura o subentro: ecco come."
+      }
+    ]
+  },
+  "business": {
+    "faq": [
+      {
+        "question": "Billding è adatto alle aziende?",
+        "answer": "Sì. Billding analizza le utenze aziendali (luce, gas, internet e telefonia) di imprese, professionisti e partite IVA, e confronta sui tuoi consumi le offerte dei fornitori partner del mercato libero. Carichi una bolletta e ti mostriamo subito dove puoi risparmiare."
+      },
+      {
+        "question": "Il servizio ha costi per la mia azienda?",
+        "answer": "L'analisi delle bollette e il piano Basic sono gratuiti; i piani Pro e Premium, con servizi in più, hanno il costo annuale indicato nella sezione prezzi. Guadagniamo anche una commissione dal fornitore quando attivi una nuova offerta; prezzo e condizioni dell'offerta li stabilisce il fornitore."
+      },
+      {
+        "question": "Quanto può risparmiare la mia azienda?",
+        "answer": "Dipende dai tuoi consumi e dai contratti attuali. Carichi una bolletta, confrontiamo le offerte dei fornitori partner e ti mostriamo il risparmio stimato prima di qualsiasi decisione. Se la tua offerta è già conveniente, te lo diciamo."
+      },
+      {
+        "question": "Come gestite il cambio fornitore senza interrompere le forniture?",
+        "answer": "Il passaggio al nuovo fornitore avviene senza interruzioni: non viene staccato nulla, non servono interventi tecnici e non cambia il contatore. Gestiamo noi la pratica con il vecchio e il nuovo fornitore."
+      },
+      {
+        "question": "Su quali utenze potete intervenire?",
+        "answer": "Luce, gas, internet e telefonia. Puoi confrontare e ottimizzare tutte le utenze della tua azienda da un unico posto, con un'unica analisi."
+      },
+      {
+        "question": "Come garantite indipendenza e trasparenza?",
+        "answer": "Billding è un comparatore indipendente: non è controllata né partecipata da alcun fornitore, come indicano le condizioni generali. Confrontiamo le offerte dei fornitori partner e ti consigliamo di cambiare solo quando c'è un risparmio reale."
+      }
+    ]
+  }
+}

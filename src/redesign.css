@@ -1,0 +1,932 @@
+/* Desktop art direction, revision 2.
+   Billding's original white / violet and dark blueprint palettes stay distinct.
+   Controls follow Skyscanner's flat primary, outlined chips and compact radii. */
+:root {
+  --brand: #6e3afa;
+  --brand-hover: #5826d8;
+  --business-bg: #1b1640;
+  --business-panel: #251e50;
+  --business-grid: rgba(255, 255, 255, 0.035);
+}
+
+/* Shared control geometry: solid, purposeful, recognisable. */
+.button {
+  background: var(--brand);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #fff;
+  gap: 17px;
+  font-size: 14px;
+  font-weight: 620;
+  min-height: 49px;
+  padding: 14px 22px;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.button::before {
+  display: none;
+}
+.button:hover {
+  background: var(--brand-hover);
+  border-color: transparent;
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+.button:hover .lucide {
+  transform: translateX(3px);
+}
+.button:active {
+  transform: scale(0.985);
+}
+.button-light {
+  background: #fff;
+  color: #211b3e;
+  border-color: #fff;
+}
+.button-light:hover {
+  background: #eee9fb;
+  color: #211b3e;
+}
+.button-ink {
+  background: var(--brand);
+  color: #fff;
+}
+.button-ink:hover {
+  background: var(--brand-hover);
+}
+.button-outline {
+  background: transparent;
+  color: inherit;
+  border-color: #ffffff70;
+}
+.button-outline:hover {
+  background: #ffffff12;
+  border-color: #fff;
+}
+.button-small {
+  min-height: 38px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.over-light .button-small {
+  background: var(--brand);
+  border-color: transparent;
+}
+.round-button {
+  border-radius: 8px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.download-badge {
+  border-radius: 8px;
+}
+
+/* Audience-specific navigation and heroes. Hardware is unchanged. */
+[data-audience='private'] {
+  background: #fff;
+  color: #18151f;
+  --ink: #18151f;
+}
+[data-audience='private'] .hero {
+  color: #18151f;
+  background: #fff;
+}
+[data-audience='private'] .hero-light {
+  background:
+    radial-gradient(ellipse at 80% 35%, #e6deff70, transparent 44%),
+    radial-gradient(ellipse at 16% 0%, #f0eaff55, transparent 40%);
+}
+[data-audience='private'] .hero::after {
+  border-color: #6e3afa05;
+}
+[data-audience='private'] .hero-grain {
+  opacity: 0.018;
+}
+[data-audience='private'] .hero h1 em {
+  background: none;
+  -webkit-text-fill-color: #6e3afa;
+  color: #6e3afa;
+}
+[data-audience='private'] .hero-description {
+  color: #625d70;
+}
+[data-audience='private'] .hero .button-light {
+  background: var(--brand);
+  color: #fff;
+  border-color: transparent;
+}
+[data-audience='private'] .hero .button-light:hover {
+  background: var(--brand-hover);
+}
+[data-audience='private'] .hero-assurances {
+  color: #777184;
+}
+[data-audience='private'] .hero-assurances .lucide {
+  color: #6e3afa;
+}
+[data-audience='private'] .hero .text-button {
+  color: #453d58;
+}
+[data-audience='private'] .nav-glass {
+  background: #ffffffdc;
+  color: #201a30;
+  border-color: #ede9f4;
+  box-shadow: 0 3px 20px #28124905;
+}
+[data-audience='private'] .nav-links {
+  color: #625d70;
+}
+[data-audience='private'] .nav-links a:hover {
+  color: #6e3afa;
+}
+[data-audience='private'] .nav-glass .button {
+  background: var(--brand);
+  color: #fff;
+  border-color: transparent;
+}
+[data-audience='private'] .wordmark img,
+[data-audience='private'] .over-light .wordmark img {
+  filter: none;
+}
+[data-audience='private'] .audience-switch {
+  background: #f3effa;
+  border-color: #e4dcf0;
+  box-shadow: none;
+}
+[data-audience='private'] .audience-switch a {
+  color: #70657e;
+}
+[data-audience='private'] .audience-switch a[aria-current] {
+  color: #fff;
+}
+[data-audience='private'] .switch-thumb {
+  background: #6e3afa;
+  border-color: #6e3afa;
+  box-shadow: none;
+}
+[data-audience='private'] .glass-orbit {
+  border-color: #b7a6d935;
+  background: transparent;
+  box-shadow: none;
+}
+[data-audience='private'] .orbit-two {
+  border-color: #b7a6d918;
+}
+[data-audience='private'] .floating-note {
+  background: #ffffffd9;
+  color: #262033;
+  border-color: #ede6f7;
+  box-shadow: 0 12px 40px #4c2a6b0c;
+}
+[data-audience='private'] .floating-note small {
+  color: #8c819a;
+}
+[data-audience='private'] .note-icon {
+  color: #268267;
+  background: #ecf7f1;
+}
+[data-audience='private'] .note-icon.violet {
+  color: #7750c4;
+  background: #f0eafb;
+}
+[data-audience='private'] .note-check {
+  color: #4d9c7a;
+}
+[data-audience='private'] .product-caption {
+  color: #9a90a5;
+}
+.hero {
+  padding-top: 133px;
+}
+.hero-copy {
+  padding-bottom: 32px;
+}
+.product-stage {
+  height: 555px;
+}
+.hero h1 {
+  font-size: clamp(56px, 5.55vw, 80px);
+}
+.hero-description {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.hero-buttons {
+  gap: 26px;
+}
+.audience-switch {
+  border-radius: 999px;
+}
+.switch-thumb {
+  border-radius: 999px;
+}
+.hero-blueprint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-audience='business'] {
+  background: var(--business-bg);
+}
+[data-audience='business'] .hero {
+  background: var(--business-bg);
+}
+[data-audience='business'] .hero-light {
+  background:
+    radial-gradient(ellipse at 83% 30%, #6e3afa50, transparent 58%),
+    radial-gradient(ellipse at 5% 96%, #2860e02e, transparent 55%);
+}
+[data-audience='business'] .hero-blueprint {
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 35%, transparent 83%);
+}
+[data-audience='business'] .hero h1 em {
+  -webkit-text-fill-color: #a794ff;
+  background: none;
+  color: #a794ff;
+}
+[data-audience='business'] .nav-glass {
+  background: #1b1640d6;
+  border-color: #ffffff21;
+}
+[data-audience='business'] .nav-links {
+  color: #d7d1ec;
+}
+[data-audience='business'] .nav-glass .button {
+  background: #fff;
+  color: #20173f;
+}
+[data-audience='business'] .over-light .nav-glass {
+  color: #fff;
+}
+[data-audience='business'] .over-light .wordmark img {
+  filter: none;
+}
+[data-audience='business'] .over-light .nav-links a:hover {
+  color: #fff;
+}
+
+/* RTINGS: compact number-over-label group. No gradient banner or dividers. */
+.hero-stats.metrics-v2 {
+  width: min(820px, calc(100% - 96px));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 65px;
+  padding: 29px 0 37px;
+  margin-top: 12px;
+  border: 0;
+}
+.metrics-v2 .stat,
+.metrics-v2 .stat:first-child,
+.metrics-v2 .stat:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  flex: 1;
+}
+.metrics-v2 .stat strong {
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.metrics-v2 .stat span {
+  font-size: 12px;
+  font-weight: 580;
+  max-width: none;
+  color: #d1c9e6;
+  line-height: 1.5;
+}
+[data-audience='private'] .metrics-v2 .stat span {
+  color: #635b70;
+}
+
+/* Skyscanner's highlighted utility chips. */
+.service-directory {
+  padding: 25px 0 53px;
+  background: #fff;
+  border-top: 1px solid #f1edf8;
+}
+.service-directory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.service-directory-head > span {
+  font-size: 13px;
+  font-weight: 550;
+  color: #6b6279;
+}
+.service-filters {
+  display: flex;
+  gap: 8px;
+}
+.utility-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid #d7cde7;
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.utility-chip .lucide {
+  width: 13px;
+  height: 13px;
+}
+.utility-chip:first-child {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.utility-chip:hover {
+  background: #ede6fc;
+  border-color: #9d80cc;
+  color: #3b225b;
+}
+[data-audience='business'] .service-directory {
+  background: #1b1640;
+  border-color: #fff1;
+  color: #fff;
+}
+[data-audience='business'] .service-directory-head > span {
+  color: #bdb3d6;
+}
+[data-audience='business'] .utility-chip {
+  border-color: #ffffff40;
+}
+[data-audience='business'] .utility-chip:hover {
+  color: #fff;
+  background: #ffffff15;
+}
+/* Press: the prominent centred name-and-logo strip in the moodboard. */
+.press-v2 {
+  padding: 75px 0 65px;
+  background: #faf9fc;
+}
+.press-v2 .section-heading {
+  display: block;
+  text-align: center;
+  margin-bottom: 42px;
+}
+.press-v2 h2 {
+  font-size: 39px;
+  line-height: 1.18;
+}
+.press-v2 .eyebrow {
+  margin-bottom: 18px;
+}
+.press-underline {
+  color: inherit;
+  position: relative;
+}
+.press-underline::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  right: -12px;
+  height: 12px;
+  border-bottom: 3px solid #b5a0ec;
+  border-radius: 50%;
+  bottom: -5px;
+  transform: rotate(-2deg);
+}
+.press-logo-wall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+.press-logo-wall > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 65px;
+  position: relative;
+}
+.press-logo-wall img {
+  max-width: 150px;
+  max-height: 39px;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+.press-logo-wall .lucide {
+  position: absolute;
+  right: -7px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  color: #a99db5;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.press-logo-wall a:hover .lucide {
+  opacity: 1;
+}
+.press-featured {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-top: 1px solid #e6dfed;
+  margin-top: 35px;
+  padding-top: 24px;
+}
+.press-featured > span {
+  font-size: 9px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: #8b7a9a;
+}
+.press-featured > p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+.press-featured > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 10px;
+  white-space: nowrap;
+  color: #826493;
+}
+.press-featured .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+/* NerdWallet: two genuinely crossed, seamlessly looping typography ribbons. */
+.ribbon-section {
+  position: relative;
+  height: 203px;
+  overflow: hidden;
+  background: #fff;
+}
+.ribbon-crossing {
+  position: absolute;
+  top: 52px;
+  left: -3%;
+  right: -3%;
+  height: 100px;
+}
+.ribbon-strip {
+  height: 58px;
+  position: absolute;
+  left: -50px;
+  right: -50px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.ribbon-back {
+  background: #301460;
+  color: #e5d3ff;
+  transform: rotate(2.4deg);
+  top: 14px;
+}
+.ribbon-front {
+  background: #c1a1ff;
+  color: #321761;
+  transform: rotate(-2.4deg);
+  top: 14px;
+}
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: ribbon-slide 32s linear infinite;
+}
+.ribbon-back .ribbon-track {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+.ribbon-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 32px;
+  padding-right: 32px;
+}
+.ribbon-group > span {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.ribbon-group > .ribbon-spark {
+  font-size: 36px;
+  color: #fff;
+  line-height: 1;
+}
+.ribbon-back .ribbon-spark {
+  color: #bb96ff;
+}
+.ribbon-toggle {
+  position: absolute;
+  bottom: 5px;
+  right: 35px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #d8cbe7;
+  background: transparent;
+  color: #8e73a7;
+  border-radius: 50%;
+}
+.ribbon-toggle .lucide {
+  width: 11px;
+  height: 11px;
+}
+.ribbon-section.is-paused .ribbon-track {
+  animation-play-state: paused;
+}
+.ribbon-section.is-paused .ribbon-toggle {
+  background: #e8dcf8;
+}
+@keyframes ribbon-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Keep the original step copy, with the actual lifestyle reference for monitoring. */
+[data-audience='private'] .how-section {
+  background: #fff;
+}
+[data-audience='private'] .feature-visual {
+  background: #f4f1fa;
+}
+.monitor-v2 {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.monitor-v2 .monitor-photo {
+  position: absolute;
+  top: -34px;
+  width: 100%;
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: none;
+}
+.monitor-v2::after {
+  display: none;
+}
+.monitor-v2 .monitor-widget {
+  left: auto;
+  right: -1px;
+  top: 9px;
+  bottom: auto;
+  width: 55%;
+  min-height: 230px;
+  border: 1px solid #e4d7f4;
+  background: #f5f0ff;
+  color: #54416d;
+  border-radius: 17px 0 0 17px;
+  padding: 20px;
+  box-shadow: 0 12px 30px #34194d0d;
+}
+.monitor-v2 .monitor-widget > div:first-child {
+  font-size: 9px;
+  margin-bottom: 15px;
+}
+.monitor-v2 .monitor-widget > strong {
+  display: block;
+  color: #684298;
+  font-size: 37px;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+.monitor-v2 .monitor-widget > strong small {
+  font-size: 10px;
+  margin-left: 4px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.monitor-v2 .monitor-widget > p {
+  margin: 4px 0 10px;
+  font-size: 9px;
+  color: #9c87af;
+}
+.monitor-v2 .monitor-widget > svg {
+  height: 65px;
+}
+.monitor-v2 .monitor-widget > small {
+  color: #a595b3;
+  font-size: 7px;
+  margin-top: 4px;
+}
+.monitor-v2 .monitor-alert {
+  left: 22px;
+  right: auto;
+  top: auto;
+  bottom: 23px;
+  padding: 13px 17px;
+  border-radius: 9px;
+  background: #ffffffed;
+  color: #30263b;
+  box-shadow: 0 8px 20px #1522180a;
+}
+.monitor-v2 .monitor-alert > .lucide {
+  color: #58926f;
+}
+.monitor-v2 .monitor-alert small {
+  color: #8b7b91;
+}
+.how-section .section-heading {
+  margin-bottom: 60px;
+}
+
+/* EnergySage's trust-grid composition, populated with real published clients. */
+.client-section {
+  background: #fff;
+  border-top: 1px solid #f0eaf5;
+}
+.client-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 90px;
+  align-items: center;
+}
+.client-copy h2 {
+  font-size: 44px;
+  line-height: 1.12;
+}
+.client-copy p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #776b82;
+  max-width: 410px;
+}
+.client-attribution {
+  display: block;
+  font-size: 10px;
+  color: #9c89ad;
+  margin: 18px 0 27px;
+}
+.client-copy .text-button {
+  font-size: 12px;
+  color: #6e3afa;
+}
+.client-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.client-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 175px;
+  padding: 22px 15px;
+  border: 1px solid #e7dfef;
+  background: #fff;
+  border-radius: 11px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.client-tile:hover {
+  border-color: #ae91d3;
+  transform: translateY(-3px);
+}
+.client-monogram {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ece3f6;
+  color: #9b77b9;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 550;
+  margin-bottom: 13px;
+}
+.client-tile strong {
+  font-size: 11px;
+  font-weight: 550;
+  margin-bottom: 9px;
+}
+.client-tile > span:last-child {
+  font-size: 8px;
+  line-height: 1.7;
+  color: #9d8ca9;
+}
+.client-tile:nth-child(2n) .client-monogram {
+  background: #e9f1ee;
+  color: #71917c;
+}
+.client-tile:nth-child(3n) .client-monogram {
+  background: #f7eee6;
+  color: #ab8e74;
+}
+
+/* The central, direct expert CTA from the moodboard, with Billding's real team. */
+.expert-section {
+  padding: 60px 0 85px;
+  background: #fff;
+}
+.expert-banner {
+  text-align: center;
+  background: #221747;
+  color: #fff;
+  border-radius: 20px;
+  padding: 55px 60px;
+}
+.expert-avatars {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 23px;
+  padding-left: 13px;
+}
+.expert-avatars > img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 3px solid #221747;
+  border-radius: 50%;
+  margin-left: -13px;
+}
+.expert-banner .eyebrow {
+  color: #b9a3d3;
+  font-size: 8px;
+  margin-bottom: 19px;
+}
+.expert-banner h2 {
+  font-size: 39px;
+  margin-bottom: 18px;
+}
+.expert-banner h2 span {
+  color: #bda1e7;
+}
+.expert-banner p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c3b1d6;
+  margin: 0 0 25px;
+}
+.expert-banner .button {
+  min-width: 180px;
+}
+.final-content h2 {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.final-content .button {
+  min-width: 210px;
+}
+
+/* Business carries the original blueprint palette throughout the product story. */
+[data-audience='business'] .press-section,
+[data-audience='business'] .ribbon-section,
+[data-audience='business'] .how-section,
+[data-audience='business'] .providers-section,
+[data-audience='business'] .client-section,
+[data-audience='business'] .expert-section {
+  background-color: #1b1640;
+  color: #fff;
+  border-color: #ffffff12;
+}
+[data-audience='business'] .how-section {
+  background-image:
+    linear-gradient(var(--business-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--business-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+[data-audience='business'] .section-heading p,
+[data-audience='business'] .feature-copy > p,
+[data-audience='business'] .client-copy p {
+  color: #bcb2d5;
+}
+[data-audience='business'] h2 span {
+  color: #a995ee;
+}
+[data-audience='business'] .eyebrow {
+  color: #ac99d1;
+}
+[data-audience='business'] .press-underline {
+  color: #fff;
+}
+[data-audience='business'] .press-logo-wall img {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.9;
+}
+[data-audience='business'] .press-featured {
+  border-color: #ffffff19;
+}
+[data-audience='business'] .press-featured > span,
+[data-audience='business'] .press-featured > a {
+  color: #b9a3d8;
+}
+[data-audience='business'] .ribbon-back {
+  background: #4d2f8b;
+}
+[data-audience='business'] .ribbon-front {
+  background: #c1a1ff;
+}
+[data-audience='business'] .feature-visual {
+  background: #2b2352;
+}
+[data-audience='business'] .step-label {
+  color: #bba2de;
+}
+[data-audience='business'] .step-label::after {
+  background: #fff2;
+}
+[data-audience='business'] .providers-section p {
+  color: #b8a8d1;
+}
+[data-audience='business'] .provider-logos img {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.7;
+}
+[data-audience='business'] .client-tile {
+  background: #251e4b;
+  border-color: #ffffff20;
+}
+[data-audience='business'] .client-tile > span:last-child {
+  color: #b9a7cc;
+}
+[data-audience='business'] .client-attribution {
+  color: #a48dbc;
+}
+[data-audience='business'] .client-copy .text-button {
+  color: #c9acff;
+}
+[data-audience='business'] .pricing-section {
+  background: #171231;
+}
+[data-audience='business'] .app-promo {
+  background: #312259;
+}
+[data-audience='business'] .download-badge {
+  background: #2a2049;
+  color: #fff;
+  border-color: #ffffff20;
+  box-shadow: none;
+}
+[data-audience='business'] .download-badge small {
+  color: #b5a4c6;
+}
+[data-audience='business'] .expert-banner {
+  background: #2a1e52;
+  border: 1px solid #ffffff22;
+}
+[data-audience='business'] .expert-avatars > img {
+  border-color: #2a1e52;
+}
+[data-audience='business'] .help-button {
+  color: #fff;
+  background: #3a2a62;
+  border-color: #ffffff30;
+}
+[data-audience='private'] .press-section,
+[data-audience='private'] .faq-section {
+  background: #f8f7fc;
+}
+
+@media (min-width: 1500px) {
+  .hero {
+    padding-top: 155px;
+  }
+  .product-stage {
+    height: 610px;
+  }
+  .metrics-v2 .stat strong {
+    font-size: 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+  .ribbon-toggle {
+    display: none;
+  }
+  .market-bar {
+    animation: none !important;
+  }
+}

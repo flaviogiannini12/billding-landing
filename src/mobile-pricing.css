@@ -1,0 +1,219 @@
+.plan-features {
+  display: contents;
+}
+.plan-features > summary {
+  display: none;
+}
+.plan-summary-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .pricing-section {
+    padding-block: 32px;
+  }
+  .pricing-section .section-heading {
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .pricing-section .section-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .pricing-section .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .pricing-section .pricing-grid .price-card.is-mobile-card {
+    --action-bg: #f5f5f7;
+    --action-ink: #242529;
+    --action-border: #f5f5f7;
+    --action-hover: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 8px 8px;
+    border: 1px solid #ffffff24;
+    border-radius: 14px;
+    background: #242136;
+    color: #f5f5f7;
+    text-align: center;
+    box-shadow: none;
+    transform: none;
+  }
+  .price-card.is-mobile-card .plan-icon,
+  .price-card.is-mobile-card .plan-popular,
+  .price-card.is-mobile-card .plan-note,
+  .price-card.is-mobile-card .plan-features {
+    display: none;
+  }
+  .price-card.is-mobile-card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 580;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .price-card.is-mobile-card .plan-description {
+    min-height: 32px;
+    margin: 6px 0 8px;
+    color: #c1c3d2;
+    font-size: 11px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .price-card.is-mobile-card .plan-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 65px;
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .price-card.is-mobile-card .plan-price strong {
+    font-size: 22px;
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .price-card.is-mobile-card:first-child .plan-price strong {
+    font-size: 19px;
+  }
+  .price-card.is-mobile-card .plan-price > span {
+    color: #c1c3d2;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .price-card.is-mobile-card .plan-price > small {
+    position: static;
+    display: block;
+    margin: 0;
+    color: #c1c3d2;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .pricing-section .pricing-grid .price-card.is-mobile-card.featured-plan {
+    --action-bg: #242529;
+    --action-ink: #fff;
+    --action-border: #343539;
+    --action-hover: #393b41;
+    color: #242529;
+    background: #f2f3f7;
+    border-color: transparent;
+  }
+  .price-card.is-mobile-card.featured-plan .plan-description,
+  .price-card.is-mobile-card.featured-plan .plan-price > span,
+  .price-card.is-mobile-card.featured-plan .plan-price > small {
+    color: #535c6a;
+  }
+  .mobile-plan-billing {
+    max-width: 38ch;
+    margin: 12px auto 0;
+    color: #c1c3d2;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .pricing-section .guarantee-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 0 0;
+    margin-top: 22px;
+    border: 0;
+    border-top: 1px solid #ffffff1a;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .guarantee-card .guarantee-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #c1d9cc;
+  }
+  .guarantee-card .guarantee-icon > .lucide {
+    width: 25px;
+    height: 28px;
+  }
+  .guarantee-card .guarantee-icon > span,
+  .guarantee-card .guarantee-benefits {
+    display: none;
+  }
+  .pricing-section .guarantee-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-align: left;
+  }
+  .pricing-section .guarantee-card p {
+    margin: 0;
+    color: #c1c3d2;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  a.price-card.is-mobile-card {
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform 120ms ease-out;
+  }
+  a.price-card.is-mobile-card:focus-visible {
+    outline: 2px solid #77a1dc;
+    outline-offset: 3px;
+  }
+  .pricing-section .pricing-grid a.price-card.is-mobile-card:active {
+    transform: scale(0.98);
+  }
+  .mobile-plan-cue {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    color: inherit;
+    opacity: 0.7;
+  }
+  .mobile-plan-cue svg {
+    width: 15px;
+    height: 15px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.price-card.is-mobile-card {
+      transition: none;
+    }
+    .pricing-section .pricing-grid a.price-card.is-mobile-card:active {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,236 @@
+/* Three open chapters, based on the original alternating composition. */
+.service-journey {
+  --journey-ground: #fff;
+  --journey-ink: #303943;
+  --journey-muted: #797e89;
+  --journey-rule: #e2e5e9;
+  --journey-accent: #607c71;
+  padding-block: 68px 60px;
+  background: var(--journey-ground);
+}
+.service-journey .section-heading {
+  margin: 0 auto 34px;
+  max-width: 840px;
+  text-align: center;
+}
+.service-journey .section-heading h2 {
+  font-size: clamp(42px, 3.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin-bottom: 20px;
+}
+.service-journey .section-heading > p {
+  max-width: 580px;
+  margin-inline: auto;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.journey-flow,
+.journey-list {
+  position: relative;
+}
+.journey-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.journey-track {
+  position: absolute;
+  top: var(--journey-start, 270px);
+  left: 30px;
+  height: var(--journey-length, calc(100% - 540px));
+  width: 1px;
+  background: var(--journey-rule);
+  pointer-events: none;
+}
+.journey-track > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--journey-accent);
+  transform: scaleY(var(--journey-progress, 0));
+  transform-origin: top;
+}
+.journey-step {
+  position: relative;
+  padding-left: 104px;
+  scroll-margin-top: 110px;
+}
+.journey-number {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 30px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 61px;
+  height: 61px;
+  border: 1px solid var(--journey-rule);
+  border-radius: 50%;
+  color: var(--journey-muted);
+  background: var(--journey-ground);
+  box-shadow: 0 0 0 10px var(--journey-ground);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 400ms ease,
+    background-color 400ms ease,
+    border-color 400ms ease;
+}
+.journey-step.is-current .journey-number {
+  color: var(--journey-ground);
+  background: var(--journey-ink);
+  border-color: var(--journey-ink);
+}
+.journey-step.is-complete .journey-number {
+  color: var(--journey-accent);
+  border-color: var(--journey-accent);
+}
+.journey-next {
+  position: absolute;
+  z-index: 1;
+  left: 21px;
+  bottom: -9px;
+  display: grid;
+  place-items: center;
+  background: var(--journey-ground);
+  padding-block: 7px;
+  color: var(--journey-muted);
+}
+.journey-next .lucide {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.4;
+}
+.service-journey .feature-row {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 62px;
+  align-items: center;
+  padding: 30px 0;
+  margin: 0;
+  border: 0;
+}
+.service-journey .feature-copy {
+  padding: 0;
+  max-width: 425px;
+}
+.journey-responsibility {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--journey-accent);
+}
+.journey-step-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.service-journey .feature-copy h3 {
+  font-size: clamp(34px, 2.85vw, 42px);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin-bottom: 20px;
+}
+.service-journey .feature-copy > p {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 23px;
+}
+.service-journey .feature-details {
+  margin-bottom: 28px;
+  gap: 10px;
+}
+.service-journey .feature-details > li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.service-journey .feature-details .lucide {
+  color: var(--journey-accent);
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.7;
+}
+.service-journey .feature-visual {
+  min-width: 0;
+  min-height: 460px;
+  padding: 24px;
+  border-radius: 26px;
+  background: #f5f6f8;
+}
+.service-journey .visual-1 {
+  background: #f0f4f2;
+}
+.service-journey .visual-2 {
+  background: #f0f3f8;
+}
+.service-journey .product-demo {
+  max-width: 430px;
+  border-radius: 18px;
+  box-shadow:
+    0 16px 36px #25324708,
+    0 2px 6px #25324704;
+}
+.service-journey .reverse .feature-copy {
+  justify-self: end;
+}
+[data-audience='business'] .service-journey {
+  --journey-ground: #181629;
+  --journey-ink: #e6eaf5;
+  --journey-muted: #9297ad;
+  --journey-rule: #ffffff20;
+  --journey-accent: #b7c8dc;
+}
+[data-audience='business'] .service-journey .feature-visual {
+  background: #242236;
+}
+[data-audience='business'] .service-journey .visual-1 {
+  background: #232d32;
+}
+[data-audience='business'] .service-journey .visual-2 {
+  background: #252a3d;
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .journey-step {
+    padding-left: 82px;
+  }
+  .journey-number {
+    width: 49px;
+    height: 49px;
+    top: calc(50% - 24px);
+    font-size: 19px;
+  }
+  .journey-track {
+    left: 24px;
+  }
+  .journey-next {
+    left: 15px;
+  }
+  .service-journey .feature-row {
+    gap: 36px;
+  }
+  .service-journey .feature-visual {
+    padding: 18px;
+  }
+  .service-journey .feature-copy h3 {
+    font-size: 34px;
+  }
+  .service-journey .feature-copy > p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-number {
+    transition: none;
+  }
+  .journey-track > span {
+    transform: none;
+  }
+}

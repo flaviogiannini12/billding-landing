@@ -1,0 +1,88 @@
+.mobile-counters {
+  display: none;
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .mobile-counters {
+    display: block;
+    padding-block: 20px 32px;
+    background: var(--mobile-ground);
+  }
+  .mobile-counters dl {
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 184px;
+    padding-block: 36px;
+    text-align: center;
+  }
+  .mobile-metric[data-counting='waiting'] .mobile-counter-value {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  .mobile-metric[data-counting='waiting'] dt {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .mobile-counters dt {
+    margin-top: 12px;
+    color: var(--mobile-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+  .mobile-counters dd {
+    order: -1;
+    margin: 0;
+    padding-block: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mobile-counter-value {
+    display: block;
+    color: #64758e;
+    font-size: 48px;
+    font-weight: 530;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-counters .mobile-metric:last-child .mobile-counter-value {
+    color: #27725d;
+  }
+  [data-audience='business'] .mobile-counter-value {
+    color: #c1cde3;
+  }
+  [data-audience='business'] .mobile-counters .mobile-metric:last-child .mobile-counter-value {
+    color: #94ccb7;
+  }
+  .mobile-counter-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-metric[data-counting='waiting'] .mobile-counter-value,
+    .mobile-metric[data-counting='waiting'] dt {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (width < 360px) {
+  .mobile-counter-value {
+    font-size: 42px;
+  }
+  .mobile-metric {
+    min-height: 176px;
+  }
+}

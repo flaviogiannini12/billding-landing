@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <meta name="theme-color" content="#17132f" />
+    <meta
+      name="description"
+      content="Carica una bolletta: Billding confronta le offerte di luce, gas, internet e telefonia sui tuoi consumi reali. Gratis, senza impegno."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="/assets/inter-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:image" content="/assets/share-private.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Billding — comparatore bollette" />
+    <meta
+      property="og:description"
+      content="Confronta le offerte sui tuoi consumi reali, a partire dalla tua bolletta."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Billding — Un'app, le tue utenze.</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

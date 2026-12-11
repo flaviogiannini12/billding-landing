@@ -1,0 +1,209 @@
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .hero {
+    padding: calc(78px + env(safe-area-inset-top, 0px)) 0 22px;
+  }
+  .hero-grid {
+    display: block;
+    padding: 0;
+  }
+  .hero-copy {
+    padding: 0;
+    text-align: center;
+  }
+  .hero .mobile-audience-slot {
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    max-width: 32ch;
+    margin: 0 auto 14px;
+    font-size: 24px;
+    font-weight: 580;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    font-style: normal;
+  }
+  [data-audience='private'] .hero h1 em {
+    color: #747d90;
+    -webkit-text-fill-color: #747d90;
+  }
+  [data-audience='business'] .hero h1 em {
+    color: #bec7e1;
+    -webkit-text-fill-color: #bec7e1;
+  }
+  .hero-description,
+  [data-audience='private'] .hero-description,
+  [data-audience='business'] .hero-description {
+    max-width: 34ch;
+    margin: 0 auto 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  .hero-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-buttons > .action {
+    width: auto;
+    min-width: 202px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+  .hero-assurances {
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  .hero .product-stage {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: none;
+    height: 220px;
+    min-height: 0;
+    margin: 24px auto 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 1;
+    transform: none;
+    animation: none;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero .device-float {
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 12px);
+    width: 260px;
+    height: 537px;
+    margin: 0;
+    transform: translateX(-50%) rotate(-7deg) scale(0.66);
+    transform-origin: center top;
+    scale: 1;
+    animation: none;
+    transition: none;
+  }
+  .hero .phone {
+    width: 260px;
+    height: 537px;
+    filter: drop-shadow(10px 14px 14px #25314826);
+  }
+  [data-audience='business'] .hero .phone {
+    filter: drop-shadow(10px 14px 14px #00000052);
+  }
+  .hero .ios-offers {
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero .ios-title h2 {
+    font-size: 17px;
+    line-height: 1.15;
+  }
+
+  .hero .mobile-proof-line {
+    display: none;
+  }
+  .hero .mobile-proof-line strong {
+    font-size: 12px;
+  }
+  .press-v2 {
+    background: #f7f8fa;
+  }
+  .press-v2 .mobile-press-title {
+    margin-bottom: 7px;
+    color: #626873;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .service-journey .section-heading {
+    text-align: center;
+  }
+  .service-journey .section-heading h2 {
+    max-width: 32ch;
+    margin-inline: auto;
+    font-size: 18px;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+  .service-journey .section-heading h2 span {
+    color: var(--mobile-secondary);
+  }
+  .service-journey .feature-copy h3,
+  .service-journey .feature-copy > p {
+    text-align: center;
+  }
+  .service-journey:not(.has-mobile-scroll-steps) .journey-track {
+    display: none;
+  }
+  .service-journey:not(.has-mobile-scroll-steps) .journey-number {
+    position: static;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+  }
+  .service-journey:not(.has-mobile-scroll-steps) .feature-copy {
+    max-width: 34ch;
+    margin-inline: auto;
+    padding: 0;
+    text-align: center;
+  }
+}
+@media (width >= 600px) and (width < 1024px) and (height < 600px) {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 0 24px;
+    align-items: center;
+  }
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+  .hero .product-stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: 226px;
+    margin-top: 0;
+  }
+
+  .hero .mobile-proof-line {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 8px;
+  }
+  .hero .device-float {
+    transform: translateX(-50%) rotate(-7deg) scale(0.65);
+  }
+}
+
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .hero .hero-assurances {
+    display: inline-flex;
+    width: fit-content;
+    margin: 12px auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #27725d;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  [data-audience='business'] .hero .hero-assurances {
+    color: #94ccb7;
+  }
+}

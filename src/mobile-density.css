@@ -1,0 +1,220 @@
+/* Compact application scale, scoped to phones. Desktop keeps its original typography. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  :root {
+    --mobile-header-height: 64px;
+    --mobile-body-size: 14px;
+    --mobile-section-size: 20px;
+    --page-gutter: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+  html {
+    scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+  }
+  .container {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  }
+  .nav-glass,
+  [data-audience='private'] .nav-glass,
+  [data-audience='business'] .nav-glass,
+  .over-light .nav-glass {
+    height: 48px;
+    padding: 1px 10px;
+    border-radius: 16px;
+  }
+  .wordmark img {
+    width: 90px;
+    height: 26px;
+  }
+  .mobile-menu-toggle:not([hidden]),
+  .mobile-menu-close {
+    border-color: transparent;
+    background: transparent;
+  }
+  .hero {
+    padding: calc(74px + env(safe-area-inset-top, 0px)) 0 18px;
+  }
+  .mobile-audience-slot {
+    margin-bottom: 14px;
+  }
+  .mobile-audience-slot .audience-switch {
+    width: 184px;
+    height: 36px;
+    padding: 3px;
+  }
+  .mobile-audience-slot .audience-switch a {
+    font-size: 12px;
+  }
+  .mobile-audience-slot .audience-drag {
+    inset: -4px -1px;
+    height: 44px;
+  }
+  .hero h1 {
+    margin-bottom: 12px;
+    font-size: 26px;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .hero-description,
+  [data-audience='private'] .hero-description,
+  [data-audience='business'] .hero-description {
+    margin-bottom: 14px;
+    max-width: 37ch;
+    font-size: var(--mobile-body-size);
+    line-height: 1.45;
+  }
+  .hero-buttons > .action,
+  .mobile-menu-footer .action,
+  .italy-cta .action {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+  .hero-assurances {
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+  .hero-assurances > span + span::before {
+    margin-right: 14px;
+  }
+  .hero .mobile-proof-line {
+    margin-top: 12px;
+  }
+  .press-v2 {
+    padding-block: 14px 16px;
+  }
+  .press-v2 .mobile-press-title {
+    margin-bottom: 3px;
+    font-size: 11px;
+  }
+  .press-logo-wall {
+    gap: 18px;
+  }
+  .press-logo-wall img {
+    max-height: 22px;
+  }
+  .service-journey,
+  .service-journey.has-mobile-scroll-steps {
+    padding-block: 24px 26px;
+  }
+  .service-journey .section-heading,
+  .has-mobile-scroll-steps .section-heading {
+    margin-bottom: 16px;
+  }
+  .service-journey .section-heading h2,
+  .pricing-section .section-heading h2,
+  .faq-intro h2,
+  .italy-cta .final-content h2 {
+    font-size: var(--mobile-section-size);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .service-journey .feature-copy h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .service-journey .feature-copy > p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .journey-list {
+    gap: 20px;
+  }
+  .client-section,
+  .faq-section {
+    padding-block: 24px 26px;
+  }
+  .client-copy h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .client-copy > p {
+    margin-bottom: 12px;
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .client-copy .text-button {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .faq-intro h2 {
+    margin-bottom: 16px;
+  }
+  .faq-item summary {
+    min-height: 52px;
+    padding-block: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .faq-answer p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .mobile-faq-toggle {
+    min-height: 44px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .pricing-section .pricing-grid {
+    margin-top: 16px;
+    border-radius: 12px;
+  }
+  .guarantee-card {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .guarantee-card h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+  .guarantee-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .italy-cta .italy-photo {
+    aspect-ratio: 1.9;
+  }
+  .italy-cta .final-content {
+    padding-bottom: 26px;
+  }
+  .italy-cta .final-content h2 {
+    margin-bottom: 16px;
+  }
+  .mobile-menu[open] {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .mobile-menu h2 {
+    font-size: 20px;
+    letter-spacing: -0.025em;
+  }
+  .mobile-menu-top {
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .mobile-menu-links a {
+    min-height: 48px;
+    padding-block: 12px;
+    font-size: 16px;
+    letter-spacing: -0.015em;
+  }
+  .mobile-menu-footer {
+    padding-top: 14px;
+    gap: 10px;
+  }
+  .footer.footer-is-compact {
+    padding-block: 24px 18px;
+  }
+  .footer-is-compact .footer-brand {
+    margin-bottom: 18px;
+  }
+  .mobile-footer-group > summary {
+    min-height: 44px;
+    padding-block: 10px;
+    font-size: 13px;
+  }
+}

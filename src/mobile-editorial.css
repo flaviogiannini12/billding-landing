@@ -1,0 +1,289 @@
+/* Mobile editorial surfaces retain the approved compact scale. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .client-section {
+    padding-block: 32px;
+  }
+
+  .client-copy {
+    max-width: 460px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .client-copy h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .client-copy > p {
+    max-width: 34ch;
+    margin: 0 auto 14px;
+    color: #424853;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .client-copy .client-attribution {
+    display: block;
+    margin: 0;
+    color: #626a77;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .client-copy .text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  [data-audience='business'] .client-copy > p {
+    color: #dedee8;
+  }
+
+  [data-audience='business'] .client-copy .client-attribution {
+    color: #b8bdcc;
+  }
+
+  .faq-section,
+  .client-section + .faq-section {
+    padding-block: 36px;
+  }
+
+  [data-audience='private'] .faq-section {
+    background: #f7f8fa;
+  }
+
+  .faq-intro h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .faq-item summary {
+    gap: 12px;
+    min-height: 52px;
+    padding-block: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .faq-number {
+    display: none;
+  }
+
+  .faq-item summary > span:nth-child(2) {
+    flex: 1;
+  }
+
+  .faq-plus {
+    width: 24px;
+    height: 24px;
+    color: #676f7f;
+    background: #e9ebef;
+  }
+
+  .faq-item[open] .faq-plus {
+    color: #fff;
+    background: #343a48;
+  }
+
+  .faq-answer {
+    padding: 0 36px 16px 0;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    color: #535b68;
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .mobile-faq-toggle {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .faq-grid > .support-link {
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .faq-grid > .support-link b,
+  .faq-grid > .support-link small {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .mobile-menu-links a,
+  .mobile-menu-login,
+  .mobile-faq-toggle,
+  .faq-grid > .support-link,
+  .client-copy .text-button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: opacity 120ms ease-out;
+  }
+
+  .mobile-menu-links a:active,
+  .mobile-menu-login:active,
+  .mobile-faq-toggle:active,
+  .faq-grid > .support-link:active,
+  .client-copy .text-button:active {
+    opacity: 0.65;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-links a,
+    .mobile-menu-login,
+    .mobile-faq-toggle,
+    .faq-grid > .support-link,
+    .client-copy .text-button {
+      transition: none;
+    }
+  }
+
+  .italy-cta .final-content {
+    padding-bottom: 28px;
+    text-align: center;
+  }
+
+  .italy-cta .final-content h2 {
+    max-width: 28ch;
+    margin: 0 auto 16px;
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .italy-cta .final-content > p {
+    display: block;
+    max-width: 34ch;
+    margin: 0 auto 18px;
+    color: #c9ced7;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .italy-cta .final-content > .action {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-color: #ffffffb3;
+    background: #f5f5f7;
+    color: #242529;
+    font-size: 13px;
+  }
+
+  .has-mobile-review-rail .client-copy > p,
+  .has-mobile-review-rail .client-copy .client-attribution,
+  .has-mobile-review-rail .client-copy > .text-button {
+    display: none;
+  }
+  .client-section.has-mobile-review-rail .client-copy h2 {
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  .client-section.has-mobile-review-rail .client-wall {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0;
+    padding: 2px 1px 5px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .has-mobile-review-rail .client-wall::-webkit-scrollbar {
+    display: none;
+  }
+  .has-mobile-review-rail .client-wall:focus-visible {
+    outline: 2px solid #77a1dc;
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  .client-section.has-mobile-review-rail .client-tile {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: space-between;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 calc(100% - 40px);
+    max-width: 260px;
+    height: 138px;
+    min-height: 0;
+    margin: 0;
+    gap: 8px;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #f1f3f6;
+    color: #242529;
+    text-align: left;
+    box-shadow: none;
+    transform: none;
+    scroll-snap-align: start;
+  }
+  .client-section.has-mobile-review-rail .client-tile > span:last-child {
+    order: -1;
+    flex: 0 0 100%;
+    margin: 0;
+    color: #424b5a;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .client-section.has-mobile-review-rail .client-monogram {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: #e2e7ef;
+    color: #596a81;
+    font-size: 9px;
+  }
+  .client-section.has-mobile-review-rail .client-tile > strong {
+    margin: 0;
+    color: #535d6d;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  [data-audience='business'] .client-section.has-mobile-review-rail .client-tile {
+    background: #242236;
+    color: #f5f5f7;
+  }
+  [data-audience='business'] .client-section.has-mobile-review-rail .client-tile > span:last-child {
+    color: #d3d5df;
+  }
+  [data-audience='business'] .client-section.has-mobile-review-rail .client-tile > strong {
+    color: #c0c6d5;
+  }
+  [data-audience='business'] .client-section.has-mobile-review-rail .client-monogram {
+    background: #35394e;
+    color: #c1cbe1;
+  }
+}

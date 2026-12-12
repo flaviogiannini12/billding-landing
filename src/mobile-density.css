@@ -2,9 +2,9 @@
 @media (width < 768px), (width < 1024px) and (height < 600px) {
   :root {
     --mobile-header-height: 64px;
-    --mobile-body-size: 14px;
-    --mobile-section-size: 20px;
-    --page-gutter: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --mobile-body-size: 16px;
+    --mobile-section-size: 28px;
+    --page-gutter: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
   html {
     scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
@@ -16,13 +16,13 @@
   [data-audience='private'] .nav-glass,
   [data-audience='business'] .nav-glass,
   .over-light .nav-glass {
-    height: 48px;
+    height: 56px;
     padding: 1px 10px;
     border-radius: 16px;
   }
   .wordmark img {
-    width: 90px;
-    height: 26px;
+    width: 105px;
+    height: 28px;
   }
   .mobile-menu-toggle:not([hidden]),
   .mobile-menu-close {

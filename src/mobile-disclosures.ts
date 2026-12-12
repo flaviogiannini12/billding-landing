@@ -101,7 +101,7 @@ export function initMobileDisclosures() {
     faqToggle.append(faqLabel);
     faqToggle.insertAdjacentHTML(
       'beforeend',
-      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>',
     );
     // The control stays still when answers appear beneath it; focus and reading position stay put.
     questions[2].after(faqToggle);
@@ -139,8 +139,8 @@ export function initMobileDisclosures() {
     });
     faqToggle.setAttribute('aria-expanded', String(allQuestionsVisible));
     faqLabel.textContent = allQuestionsVisible
-      ? 'Mostra meno domande'
-      : `Mostra tutte le domande (${questions.length})`;
+      ? 'Mostra meno'
+      : `Altre domande (${remaining.length})`;
     if (!compact.matches && active === faqToggle)
       questions[2].querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
     faqToggle.hidden = !compact.matches;

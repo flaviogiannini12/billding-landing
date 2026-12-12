@@ -1,4 +1,6 @@
-/** The native dialog owns focus containment, Escape semantics and background inertness. */
+import { compactMobileMedia } from './media';
+
+/** Native dialog focus and inertness, with a left sidebar on phones. */
 export function initMobileNavigation() {
   const trigger = document.querySelector<HTMLButtonElement>('[data-menu-open]');
   const menu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
@@ -6,6 +8,16 @@ export function initMobileNavigation() {
   if (!trigger || !menu || !closeButton || typeof menu.showModal !== 'function') return;
 
   const mobile = matchMedia('(width < 1024px)');
+  const compact = matchMedia(compactMobileMedia);
+  const triggerOrigin = document.createComment('desktop menu button');
+  trigger.before(triggerOrigin);
+  const placeTrigger = () => {
+    if (compact.matches) document.querySelector('.nav-glass')?.prepend(trigger);
+    else triggerOrigin.after(trigger);
+  };
+  compact.addEventListener('change', placeTrigger);
+  placeTrigger();
+  let exit: Animation | undefined;
   let locked: { scrollY: number; body: Record<string, string> } | undefined;
   const properties = ['position', 'top', 'left', 'right', 'width', 'overflow'] as const;
 
@@ -22,10 +34,25 @@ export function initMobileNavigation() {
     document.documentElement.style.scrollBehavior = behavior;
   };
 
-  const dismiss = () => {
+  const finishClose = () => {
+    exit?.cancel();
+    exit = undefined;
     if (menu.open) menu.close();
     trigger.setAttribute('aria-expanded', 'false');
     unlock();
+  };
+  const dismiss = (immediate = false) => {
+    if (immediate || matchMedia('(prefers-reduced-motion: reduce)').matches || !menu.open) {
+      finishClose();
+      return;
+    }
+    if (exit) return;
+    exit = menu.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], {
+      duration: 200,
+      easing: getComputedStyle(menu).getPropertyValue('--ease').trim(),
+      fill: 'forwards',
+    });
+    void exit.finished.then(finishClose, () => {});
   };
 
   trigger.hidden = false;
@@ -45,7 +72,7 @@ export function initMobileNavigation() {
     trigger.setAttribute('aria-expanded', 'true');
   });
 
-  closeButton.addEventListener('click', dismiss);
+  closeButton.addEventListener('click', () => dismiss());
   menu.addEventListener('cancel', (event) => {
     event.preventDefault();
     dismiss();
@@ -58,7 +85,7 @@ export function initMobileNavigation() {
   menu.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a')) {
       // Unlock before the anchor's native fragment navigation runs.
-      dismiss();
+      dismiss(true);
       return;
     }
     if (event.target !== menu) return;
@@ -69,18 +96,18 @@ export function initMobileNavigation() {
       event.clientY < bounds.top ||
       event.clientY > bounds.bottom
     )
-      dismiss();
+      dismiss(true);
   });
   mobile.addEventListener('change', () => {
     if (!mobile.matches) {
       const active = document.activeElement;
       const restoreFocus = menu.open || active === trigger || (active && menu.contains(active));
-      dismiss();
+      dismiss(true);
       if (restoreFocus)
         document
           .querySelector<HTMLAnchorElement>('.nav-actions > .action')
           ?.focus({ preventScroll: true });
     }
   });
-  addEventListener('pagehide', dismiss);
+  addEventListener('pagehide', finishClose);
 }

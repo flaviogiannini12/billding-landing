@@ -3,11 +3,11 @@
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {
   .service-journey.has-mobile-scroll-steps {
-    padding-block: 40px;
+    padding-block: 64px;
     overflow: visible;
   }
   .has-mobile-scroll-steps .section-heading {
-    margin-bottom: 32px;
+    margin-bottom: 48px;
   }
   .has-mobile-scroll-steps .journey-flow {
     position: absolute;
@@ -28,70 +28,51 @@
   }
   .mss-step {
     position: relative;
-    margin: 0;
-    padding: 0 0 48px 32px;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 0 0 72px;
   }
   .mss-step:last-child {
     padding-bottom: 0;
   }
-  .mss-connector {
-    position: absolute;
-    top: 28px;
-    bottom: 5px;
-    left: 10px;
-    width: 1px;
-    overflow: hidden;
-    background: #dce2e9;
-  }
-  .mss-connector > i {
-    position: absolute;
-    inset: 0;
-    background: #6a7c92;
-    transform: scaleY(0);
-    transform-origin: center top;
-  }
-  .mss-step:last-child .mss-connector {
-    display: none;
-  }
   .mss-marker {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid #c8d0db;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
+    border: 1px solid #c9d2de;
     background: #fff;
     color: #647082;
-    font-size: 9px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 550;
     font-variant-numeric: tabular-nums;
     transition:
       background-color 240ms var(--ease),
-      border-color 240ms var(--ease),
-      color 240ms var(--ease);
-  }
-  .mss-marker > span {
-    transition:
-      opacity 180ms var(--ease),
-      transform 240ms var(--ease);
+      color 240ms var(--ease),
+      border-color 240ms var(--ease);
   }
   .mss-marker > svg {
     position: absolute;
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
     opacity: 0;
     transform: scale(0.85);
     transition:
       opacity 180ms var(--ease),
       transform 240ms var(--ease);
   }
+  .mss-marker > span {
+    transition: opacity 180ms var(--ease);
+  }
   .mss-step[data-state='current'] .mss-marker {
     color: #fff;
-    background: #586b84;
-    border-color: #586b84;
+    background: #596e8c;
+    border-color: #596e8c;
   }
   .mss-step[data-state='complete'] .mss-marker {
     color: #fff;
@@ -100,131 +81,242 @@
   }
   .mss-step[data-state='complete'] .mss-marker > span {
     opacity: 0;
-    transform: translateY(-2px);
   }
   .mss-step[data-state='complete'] .mss-marker > svg {
     opacity: 1;
     transform: scale(1);
   }
+  .mss-connector {
+    position: absolute;
+    left: 15px;
+    bottom: 14px;
+    width: 1px;
+    height: 36px;
+    overflow: hidden;
+    background: #dce2e9;
+  }
+  .mss-connector > i {
+    position: absolute;
+    inset: 0;
+    background: #7d91ad;
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+  .mss-step:last-child .mss-connector {
+    display: none;
+  }
   .mss-copy {
-    text-align: center;
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 2px;
+    text-align: left;
   }
   .mss-copy h3 {
-    margin: 0 0 8px;
+    margin: 0 0 12px;
     color: #252b35;
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 580;
     line-height: 1.25;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .mss-copy p {
     margin: 0;
     color: #586170;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 16px;
+    line-height: 1.55;
     text-wrap: pretty;
   }
   .mss-stage {
-    margin-top: 16px;
+    grid-column: 1 / -1;
+    margin-top: 24px;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 16px;
   }
   .mss-art {
+    padding: 20px;
+    border-radius: 16px;
+    background: #f3f5f8;
     color: #293444;
-    background: #f1f3f6;
-    border-radius: 12px;
     text-align: left;
   }
-  .mss-file,
-  .mss-watch {
+  .mss-art strong {
+    font-weight: 550;
+    letter-spacing: -0.015em;
+  }
+  .mss-document-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 16px 14px;
+    gap: 12px;
   }
-  .mss-file > div,
-  .mss-watch > div {
+  .mss-document-head strong {
     flex: 1;
-    min-width: 0;
-  }
-  .mss-art strong {
-    display: block;
-    margin: 0;
-    font-size: 12px;
-    font-weight: 550;
-    line-height: 1.4;
-  }
-  .mss-art small {
-    display: block;
-    margin-top: 3px;
-    color: #647082;
-    font-size: 11px;
-    line-height: 1.4;
+    font-size: 15px;
   }
   .mss-file-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 23px;
-    color: #6e7c96;
+    display: flex;
+    color: #6e80a0;
   }
   .mss-file-icon svg {
-    width: 22px;
-    height: 27px;
+    width: 24px;
+    height: 28px;
   }
   .mss-done {
-    flex: 0 0 19px;
+    display: flex;
     color: #27725d;
   }
   .mss-done svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mss-document-lines {
+    display: grid;
+    gap: 6px;
+    margin: 20px 0 24px;
+  }
+  .mss-document-lines i {
     display: block;
-    width: 19px;
-    height: 19px;
+    height: 4px;
+    background: #e0e5ed;
+    border-radius: 2px;
   }
-  .mss-offers {
-    padding: 6px 14px;
+  .mss-document-lines i:last-child {
+    width: 70%;
   }
-  .mss-offers > div {
+  .mss-file dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0;
+  }
+  .mss-file dt {
+    font-size: 13px;
+    color: #69758a;
+    line-height: 1.4;
+  }
+  .mss-file dd {
+    margin: 6px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .mss-file dd small {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .mss-result {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #dfe5eb;
+    color: #27725d;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .mss-result svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+  }
+  .mss-offers-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  .mss-offers-heading strong {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .mss-offers-heading > span {
+    max-width: 9ch;
+    color: #69758a;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .mss-offer-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    min-height: 36px;
-    font-size: 11px;
-    line-height: 1.35;
-  }
-  .mss-offers > div + div {
+    padding: 16px 0;
     border-top: 1px solid #dfe5eb;
   }
-  .mss-offers strong {
-    font-size: 11px;
+  .mss-offer-row > img {
+    width: 75px;
+    height: 27px;
+    object-fit: contain;
+    filter: blur(4px);
+    opacity: 0.8;
   }
-  .mss-offers small {
-    margin: 0;
-    font-size: 10px;
+  .mss-offer-row > div {
+    text-align: right;
   }
-  .mss-offers > div:last-child > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
+  .mss-offer-row strong {
+    display: block;
     color: #27725d;
-    font-size: 10px;
+    font-size: 30px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
   }
-  .mss-offers svg {
-    width: 15px;
-    height: 15px;
+  .mss-offer-row strong small {
+    font-size: 21px;
+  }
+  .mss-offer-row span {
+    display: block;
+    margin-top: 4px;
+    color: #69758a;
+    font-size: 12px;
+  }
+  .mss-offer-note {
+    margin: 8px 0 0;
+    color: #69758a;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .mss-watch-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #27725d;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .mss-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #27725d;
+  }
+  .mss-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 24px 0 0;
   }
   .mss-bell {
-    flex: 0 0 23px;
-    color: #647993;
+    display: flex;
+    flex: 0 0 28px;
+    color: #637b9b;
   }
   .mss-bell svg {
-    display: block;
-    width: 23px;
-    height: 23px;
+    width: 26px;
+    height: 26px;
   }
-  [data-audience='business'] .mss-art {
-    background: #f2f3f7;
+  .mss-notification strong {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .mss-notification p {
+    margin: 8px 0 0;
+    color: #657185;
+    font-size: 14px;
+    line-height: 1.5;
   }
   [data-audience='business'] .mss-copy h3 {
     color: #f4f4f7;
@@ -233,9 +325,9 @@
     color: #c1c3d2;
   }
   [data-audience='business'] .mss-marker {
-    background: #242236;
     color: #b7c1d5;
-    border-color: #6c748e;
+    background: #242236;
+    border-color: #606981;
   }
   [data-audience='business'] .mss-step[data-state='current'] .mss-marker {
     color: #242529;
@@ -255,8 +347,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .mss-marker,
-    .mss-marker > span,
-    .mss-marker > svg {
+    .mss-marker > svg,
+    .mss-marker > span {
       transition: none;
       transform: none;
     }

@@ -135,7 +135,7 @@ export function initMobileCounters() {
   const sync = () => {
     observer.disconnect();
     if (compact.matches) {
-      hero.after(section);
+      (document.querySelector('#risparmia') || hero).after(section);
       rows.forEach((row) => observer.observe(row));
       schedule();
     } else {

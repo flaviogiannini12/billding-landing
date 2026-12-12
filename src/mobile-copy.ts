@@ -2,9 +2,18 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  ['Carica la bolletta', 'Carichi il PDF o una foto. Leggiamo noi la bolletta.'],
-  ['Scegli la tua offerta', 'Confrontiamo sui tuoi consumi. Se approvi, al cambio pensiamo noi.'],
-  ['Monitoriamo la tariffa', 'Ti avvisiamo prima dei rincari. Nessun cambio senza il tuo sì.'],
+  [
+    'Carica una bolletta.',
+    'Un PDF o una foto. Leggiamo i dati e confrontiamo le offerte sui tuoi consumi.',
+  ],
+  [
+    'Scegli se cambiare.',
+    'Vedi quanto puoi risparmiare in un anno. Se approvi, gestiamo noi il passaggio.',
+  ],
+  [
+    'Il risparmio continua.',
+    'Monitoriamo la tariffa e ti avvisiamo prima dei rincari. Nessun cambio senza il tuo sì.',
+  ],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
@@ -32,8 +41,11 @@ export function initMobileCopy(audience: Audience) {
     '.hero-buttons .action-label',
     audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',
   );
-  replace('.hero-assurances', '<span>Gratis</span>');
-  replace('#journey-title', 'Tre passi per risparmiare.');
+  replace(
+    '.hero-assurances',
+    '<span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Analisi gratuita. Decidi tu se cambiare.</span>',
+  );
+  replace('#journey-title', 'Dalla bolletta<br>al risparmio.');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
     const [title, body] = mobileSteps[index];
     step.dataset.mobileTitle = title;
@@ -42,14 +54,7 @@ export function initMobileCopy(audience: Audience) {
     replace(`[data-journey-step]:nth-child(${index + 1}) .feature-copy > p`, body);
   });
   replace('.pricing-section .section-heading h2', 'Scegli il tuo piano.');
-  ['Confronto bollette', 'Consulente dedicato', 'Più protezione'].forEach((description, index) =>
-    replace(`.price-card:nth-child(${index + 1}) .plan-description`, description),
-  );
-  replace(
-    '.guarantee-card p',
-    'Se il risparmio stimato non arriva in bolletta, ti rimborsiamo Pro o Premium. Ci invii le bollette del periodo e le confrontiamo con la stima.',
-  );
-  replace('.client-copy h2', 'Chi ci ha scelto.');
+  replace('.client-copy h2', 'Chi ha scelto<br>Billding.');
   // A verbatim excerpt of the original review; attribution is preserved.
   replace(
     '.client-copy > p',

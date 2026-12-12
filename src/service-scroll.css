@@ -4,7 +4,6 @@
 @media (min-width: 1024px) {
   .service-scroll {
     --service-ground: #fff;
-    --service-base: #9987aa;
     --service-ink: #632c9b;
     display: block;
     background: var(--service-ground);
@@ -12,7 +11,6 @@
   }
   [data-audience='business'] .service-scroll {
     --service-ground: #181629;
-    --service-base: #837b94;
     --service-ink: #f6f3fb;
     color: #f6f3fb;
   }
@@ -20,9 +18,9 @@
     padding: 96px 0;
   }
   .service-scroll h2 {
-    margin: 0 0 32px;
+    margin: 0 0 26px;
     text-align: center;
-    font-size: 36px;
+    font-size: 32px;
     font-weight: 500;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -38,23 +36,17 @@
   .service-scroll-words li {
     position: relative;
     overflow: clip;
-    font-size: clamp(54px, 5.6vw, 80px);
-    font-weight: 600;
+    font-size: clamp(62px, 6.4vw, 92px);
+    font-weight: 570;
     letter-spacing: -0.035em;
     line-height: 1.2;
   }
-  .service-word-base {
-    display: block;
-    color: var(--service-base);
-  }
   .service-word-ink {
-    position: absolute;
-    inset: 0;
     display: block;
     color: var(--service-ink);
   }
   .service-scroll-active {
-    height: 225svh;
+    height: 260svh;
   }
   .service-scroll-active .service-scroll-frame {
     position: sticky;
@@ -67,8 +59,30 @@
   .service-scroll-active .service-scroll-frame > .container {
     width: 100%;
   }
+  .service-scroll-active .service-scroll-words {
+    position: relative;
+    display: block;
+    height: 140px;
+    overflow: clip;
+    perspective: 1100px;
+  }
+  .service-scroll-active .service-scroll-words li {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+  }
   .press-scroll-active.press-v2 {
-    padding-block: 80px 64px;
+    position: relative;
+    z-index: 2;
+    margin-top: -50svh;
+    padding-block: 72px 56px;
+    background: #fff;
+  }
+  [data-audience='business'] .press-scroll-active.press-v2 {
+    background: #181629;
   }
   .press-scroll-active .section-heading > .eyebrow {
     display: none;
@@ -79,10 +93,10 @@
   }
   .press-scroll-active .press-logo-wall {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 26px 56px;
-    max-width: 1040px;
-    padding: 34px 0 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1120px;
+    padding: 26px 0 0;
     margin-inline: auto;
     border: 0;
   }
@@ -90,13 +104,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 84px;
+    min-height: 64px;
     border: 0;
   }
   .press-scroll-active .press-logo-wall img {
     width: auto;
-    max-width: 200px;
-    max-height: 54px;
+    max-width: min(100%, 140px);
+    max-height: 34px;
     object-fit: contain;
   }
 }

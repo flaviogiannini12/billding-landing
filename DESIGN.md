@@ -1,5 +1,13 @@
 # Billding: direzione approvata
 
+## Rifinitura desktop — una voce alla volta
+
+L’ultimo feedback elimina tutte le anticipazioni sbiadite: nessuna copia fantasma nel markup. Su desktop animato un solo spazio tipografico mostra Luce e gas, poi Internet e TV, poi Assicurazioni. Ogni voce entra dal basso con inclinazione prospettica lieve, rimane leggibile ed esce prima dell’ingresso successivo. Lo scroll controlla la sequenza con scrub da 0,65 s, senza autoplay o cattura della rotellina. Il titolo si ritira insieme all’ultima voce, mentre la sezione delle testate entra nel frame per raccordare i due momenti senza stacco di fondale.
+
+Le sei testate tornano piccole e su un’unica riga desktop: massimo140 ×34px, sei colonne, contenuti e link originali. Ingresso compatto dal basso, focus tastiera rende tutti i link visibili. Su mobile non si applicano animazioni né modifiche alle testate. Ridotto/schermi bassi mantengono le tre voci statiche nel flusso.
+
+Verifiche locali a1440×960: prima voce visibile con le altre a opacity0, seconda con prima/terza a0, terza con prima/seconda a0, sei loghi in linea, continuità con le chip sotto. A390×844 nuovi stili desktop rimossi, tre metriche mobile conservate e nessun overflow orizzontale. Non è una certificazione di frame rate o identità temporale con il riferimento.
+
 ## Servizi e testate con scroll — ultima indicazione desktop
 
 La sezione numerica duplicata tra CTA Italia e testate è sostituita da «Risparmia su», con tre gruppi: Luce e gas, Internet e TV, Assicurazioni. I numeri restano nella hero; mobile conserva i contatori e tutta la disposizione corrente. Le chip utenze restano sotto le testate.

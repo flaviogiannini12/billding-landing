@@ -17,6 +17,7 @@ export async function initServiceScroll() {
           scene.classList.add('service-scroll-active');
           press.classList.add('press-scroll-active');
           const ink = [...scene.querySelectorAll<HTMLElement>('.service-word-ink')];
+          const serviceTitle = scene.querySelector<HTMLElement>('h2')!;
           const heading = press.querySelector<HTMLElement>('.section-heading')!;
           const logos = [...press.querySelectorAll<HTMLAnchorElement>('.press-logo-wall > a')];
           const reading = gsap.timeline({
@@ -24,46 +25,55 @@ export async function initServiceScroll() {
               trigger: scene,
               start: 'top top',
               end: 'bottom bottom',
-              scrub: 0.35,
+              scrub: 0.65,
               invalidateOnRefresh: true,
             },
           });
-          ink.forEach((word, index) =>
-            reading.fromTo(
-              word,
-              { y: 24, clipPath: 'inset(100% 0 0 0)' },
-              { y: 0, clipPath: 'inset(0% 0 0 0)', duration: 0.2, ease: 'power2.out' },
-              index * 0.27,
-            ),
-          );
-          reading.to({}, { duration: 0.18 });
+          gsap.set(ink, { yPercent: 115, rotateX: 12, opacity: 0, transformOrigin: '50% 100%' });
+          ink.forEach((word, index) => {
+            const at = index * 0.33;
+            reading
+              .to(
+                word,
+                { yPercent: 0, rotateX: 0, opacity: 1, duration: 0.14, ease: 'power3.out' },
+                at,
+              )
+              .to(
+                word,
+                { yPercent: -115, rotateX: -8, opacity: 0, duration: 0.08, ease: 'power2.in' },
+                index === 2 ? 0.9 : at + 0.25,
+              );
+          });
+          reading
+            .to(serviceTitle, { y: -18, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.9)
+            .to({}, { duration: 0.01 }, 0.99);
           const editorial = gsap
             .timeline({
               scrollTrigger: {
                 trigger: press,
                 start: 'top 85%',
                 end: 'bottom 75%',
-                scrub: 0.3,
+                scrub: 0.5,
                 invalidateOnRefresh: true,
               },
             })
             .fromTo(
               heading,
-              { y: 30, opacity: 0.2 },
-              { y: 0, opacity: 1, duration: 0.3, ease: 'none' },
+              { y: 48, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
             )
             .fromTo(
               logos,
-              { y: 32, opacity: 0, clipPath: 'inset(100% 0 0 0)' },
+              { y: 22, opacity: 0, clipPath: 'inset(100% 0 0 0)' },
               {
                 y: 0,
                 opacity: 1,
                 clipPath: 'inset(0% 0 0 0)',
-                duration: 0.35,
-                stagger: 0.13,
-                ease: 'power2.out',
+                duration: 0.45,
+                stagger: 0.07,
+                ease: 'power3.out',
               },
-              0.18,
+              0.3,
             );
           const revealLinks = () => {
             editorial.scrollTrigger?.disable(false);

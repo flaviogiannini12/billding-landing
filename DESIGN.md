@@ -1,5 +1,15 @@
 # Billding: direzione approvata
 
+## Servizi e testate con scroll — ultima indicazione desktop
+
+La sezione numerica duplicata tra CTA Italia e testate è sostituita da «Risparmia su», con tre gruppi: Luce e gas, Internet e TV, Assicurazioni. I numeri restano nella hero; mobile conserva i contatori e tutta la disposizione corrente. Le chip utenze restano sotto le testate.
+
+Riferimento osservato nel browser: raffaele.design, sia la tipografia grande dei servizi della hero sia il paragrafo «Chi sono» che passa progressivamente dal colore attenuato al testo pieno con lo scroll. Implementazione Billding: tre righe grandi, rivelate in ordine e mantenute visibili, in una scena sticky su scroll nativo. Seguono immediatamente titolo e sei testate originali, con comparsa progressiva dei loghi; nessun numero aggiunto tra le due sezioni.
+
+Solo desktop >=1024px; animazione sticky con altezza >=640px e senza preferenza movimento ridotto. Schermi desktop bassi e reduced motion mostrano i servizi nel flusso normale. Mobile sotto1024 non aggiunge la nuova scena. Link testate originali, ordine e attribuzioni conservati; focus tastiera rende tutti i loghi immediatamente visibili. GSAP matchMedia ripristina gli stili al cambio di formato. Nessuna cattura della rotellina, autoplay o scorrimento forzato.
+
+Verificati nel browser ingresso delle tre righe, progressione intermedia/finale, passaggio alle testate, raggiungibilità tastiera dei sei link, Business1440×960 e mobile390×844 senza overflow. Nessuna certificazione di identità temporale o frame rate con il riferimento; percorso reduced motion controllato nel sorgente. Build/prerender e TypeScript verificati.
+
 ## Ingresso Privati e voci Pro — ultima indicazione
 
 Privati ora apre con il solo logo originale su bianco: zoom nel marchio con maschera ricavata dai suoi tracciati SVG, quindi landing. Niente nastro o parole nella intro Privati. Business conserva il suo ingresso ma il fondale della hero perde tutte le linee/onde: superficie scura con luce diffusa discreta. Voci del piano Pro in sequenza verticale, una dopo l’altra, mantenendo le precedenti; stesso ordine su desktop e mobile. Riferimento studiato: raffaele.design, non Revolut per queste motion graphic. Le sezioni dei passaggi e degli impatti ripristinate nella correzione precedente restano invariate.

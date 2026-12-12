@@ -1,0 +1,114 @@
+.service-scroll {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .service-scroll {
+    --service-ground: #fff;
+    --service-base: #9987aa;
+    --service-ink: #632c9b;
+    display: block;
+    background: var(--service-ground);
+    color: #25212a;
+  }
+  [data-audience='business'] .service-scroll {
+    --service-ground: #181629;
+    --service-base: #837b94;
+    --service-ink: #f6f3fb;
+    color: #f6f3fb;
+  }
+  .service-scroll-frame {
+    padding: 96px 0;
+  }
+  .service-scroll h2 {
+    margin: 0 0 32px;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .service-scroll-words {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .service-scroll-words li {
+    position: relative;
+    overflow: clip;
+    font-size: clamp(54px, 5.6vw, 80px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  .service-word-base {
+    display: block;
+    color: var(--service-base);
+  }
+  .service-word-ink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: var(--service-ink);
+  }
+  .service-scroll-active {
+    height: 225svh;
+  }
+  .service-scroll-active .service-scroll-frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 110px 0 40px;
+    display: flex;
+    align-items: center;
+  }
+  .service-scroll-active .service-scroll-frame > .container {
+    width: 100%;
+  }
+  .press-scroll-active.press-v2 {
+    padding-block: 80px 64px;
+  }
+  .press-scroll-active .section-heading > .eyebrow {
+    display: none;
+  }
+  .press-scroll-active.press-v2 h2 {
+    font-size: 42px;
+    line-height: 1.12;
+  }
+  .press-scroll-active .press-logo-wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 56px;
+    max-width: 1040px;
+    padding: 34px 0 0;
+    margin-inline: auto;
+    border: 0;
+  }
+  .press-scroll-active .press-logo-wall > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 84px;
+    border: 0;
+  }
+  .press-scroll-active .press-logo-wall img {
+    width: auto;
+    max-width: 200px;
+    max-height: 54px;
+    object-fit: contain;
+  }
+}
+@media (min-width: 1024px) and (min-height: 640px) and (max-height: 740px) {
+  .service-scroll h2 {
+    margin-bottom: 22px;
+    font-size: 30px;
+  }
+  .service-scroll-words {
+    gap: 12px;
+  }
+  .service-scroll-words li {
+    font-size: 60px;
+  }
+}

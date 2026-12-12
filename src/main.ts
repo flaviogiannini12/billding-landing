@@ -17,7 +17,7 @@ import './mobile-scroll-steps.css';
 import './mobile-editorial.css';
 import './mobile-counters.css';
 import './brand-scenes.css';
-import './impact-metrics.css';
+import './service-scroll.css';
 
 import './revolut-revision.css';
 import './pricing-revision.css';
@@ -85,6 +85,7 @@ import { initBrandIntro } from './brand-scenes';
 
 import { initMetricCounters } from './metric-counters';
 import { initProFeatureMotion } from './pro-feature-motion';
+import { initServiceScroll } from './service-scroll';
 
 const audience: Audience = location.pathname
   .replace(/\/index\.html$/, '')
@@ -195,6 +196,7 @@ initSectionNavigation();
 initProFeatureMotion();
 
 initMetricCounters();
+void initServiceScroll();
 
 // Vendor motion modules are copied unchanged from the supplied skill.
 void initBrandIntro().finally(() => {

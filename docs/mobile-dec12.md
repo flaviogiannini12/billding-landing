@@ -32,6 +32,7 @@ Glifi Instagram e TikTok da Simple Icons (CC0), ricavati da `https://github.com/
 - Piani: selezione via click, frecce e Home; contenuti Basic/Premium; disclosure condizioni verificati. Recensioni: avanzamento da 1/6 a 2/6; FAQ: apertura e richiusura delle domande aggiuntive; link contatto e social verificati.
 - Desktop dopo il cambio di viewport: tre card originali, descrizioni originali, ordine originale, blocco di supporto originale e nessuna interfaccia piani mobile rimasta nel DOM.
 - Console della route Business durante la verifica: nessun errore rilevato.
+- Controllo pubblico: l’animazione desktop poteva ripristinare il vecchio titolo se si passava al formato mobile durante l’ingresso. La copia mobile viene riallineata al completamento dell’animazione, senza modificare il movimento desktop.
 - Detector Impeccable eseguito una volta: due warning preesistenti su Inter e un vecchio testo con gradiente in `styles.css`, fuori dal perimetro di questa revisione. Il detector segnala che non risolve il vecchio URL del CSS motion; il suo controllo colori non è completo. Non si alterano per questo elementi desktop approvati.
 
 Limiti: verifiche in viewport Chromium, senza un iPhone o Android fisico. Il comportamento `prefers-reduced-motion` è presente nel codice dei passaggi, contatori, recensioni e sidebar; la preferenza di sistema non è stata emulata in questa verifica. Non è stato misurato il frame rate su hardware mobile e non si dichiara una validazione temporale automatizzata delle animazioni.

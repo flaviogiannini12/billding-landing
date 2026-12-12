@@ -119,4 +119,19 @@ export function initMobileCopy(audience: Audience) {
   };
   compact.addEventListener('change', update);
   update();
+
+  // The desktop entrance temporarily owns the headline's nodes. If the viewport
+  // becomes mobile during that entrance, its final restore must not undo the copy.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const headline = replacements.find(({ element }) => element.id === 'hero-title');
+  if (hero && headline) {
+    new MutationObserver(() => {
+      if (
+        compact.matches &&
+        hero.classList.contains('is-entered') &&
+        headline.element.innerHTML !== headline.mobile
+      )
+        headline.element.innerHTML = headline.mobile;
+    }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  }
 }

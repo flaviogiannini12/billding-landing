@@ -1,5 +1,11 @@
 # Billding: direzione approvata
 
+## Ingresso Privati e voci Pro — ultima indicazione
+
+Privati ora apre con il solo logo originale su bianco: zoom nel marchio con maschera ricavata dai suoi tracciati SVG, quindi landing. Niente nastro o parole nella intro Privati. Business conserva il suo ingresso ma il fondale della hero perde tutte le linee/onde: superficie scura con luce diffusa discreta. Voci del piano Pro in sequenza verticale, una dopo l’altra, mantenendo le precedenti; stesso ordine su desktop e mobile. Riferimento studiato: raffaele.design, non Revolut per queste motion graphic. Le sezioni dei passaggi e degli impatti ripristinate nella correzione precedente restano invariate.
+
+Intro circa 2,3 s, una volta per scheda, ripetibile con `?intro=1`, Skip/Escape, timeout e movimento ridotto statico. Pro: durata 560 ms per riga, intervallo 230 ms, una volta all’ingresso della lista; focus o movimento ridotto rendono tutte le righe immediatamente leggibili. Verifiche locali Chromium desktop/mobile, rilascio scroll/inert e assenza errori; build TypeScript/Vite/prerender. Nessuna dichiarazione di identità fotogramma per fotogramma con il riferimento.
+
 ## Correzione successiva al feedback negativo del 12 dicembre
 
 L’ultima richiesta respinge mappa a puntini, unico valore economico e nuova scena desktop dei passaggi, oltre al nuovo hover. Ripristinati i tre capitoli aperti e alternati della release precedente, con percorso numerato continuo; rimosso l’uso della nuova scena sticky. Ripristinato il button originale con riflesso, spostamento label e freccia in entrata, su entrambe le route. La sezione prima delle testate mostra tutti i dati, in verticale: 250.000 bollette, 30.000 aziende, 3M € risparmiati dagli italiani. Nessuna mappa artificiale, nessun numero da attraversare. Mobile conserva i tre contatori verticali e la spiegazione già presente. Intro Business, onde CSS, foto satellitare CTA e piani non vengono sostituiti da questa correzione.

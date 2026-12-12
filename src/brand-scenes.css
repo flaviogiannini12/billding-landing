@@ -82,42 +82,6 @@
   overflow: hidden;
   background: #13121e;
 }
-.business-waves {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.business-waves i {
-  position: absolute;
-  left: calc(-32% + var(--wave) * 3%);
-  top: calc(47% + var(--wave) * 5%);
-  width: 170%;
-  height: 110%;
-  border: 1px solid #d5caed26;
-  border-radius: 50%;
-  background: linear-gradient(130deg, #d2bde919, #5b4b781f 20%, #2420318c 48%, #15131f 75%);
-  box-shadow: 0 -3px 12px #b4a1d10c;
-  transform: rotate(-25deg);
-  animation: business-wave-drift calc(16s + var(--wave) * 2s) ease-in-out infinite alternate;
-  animation-delay: calc(var(--wave) * -2s);
-}
-.business-waves i:nth-child(2n) {
-  border-color: #e2d5ee33;
-  background: linear-gradient(140deg, #d5c2e51a, #3730424d 35%, #14121f 80%);
-}
-@keyframes business-wave-drift {
-  from {
-    transform: translate3d(-2%, 2%, 0) rotate(-25deg);
-  }
-  to {
-    transform: translate3d(2%, -3%, 0) rotate(-22deg);
-  }
-}
-.waves-paused .business-waves i,
-.waves-hidden .business-waves i {
-  animation-play-state: paused;
-}
 .hero-business .hero-grid {
   position: relative;
   display: block;
@@ -245,11 +209,7 @@
   .hero-business .hero-assurances {
     color: #b7dfce;
   }
-  .business-waves i {
-    width: 270%;
-    left: calc(-125% + var(--wave) * 5%);
-    top: calc(50% + var(--wave) * 4%);
-  }
+
   .review-portrait-disclosure {
     margin-top: 16px;
     text-align: left;
@@ -266,8 +226,33 @@
     margin-top: 16px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .business-waves i {
-    animation: none;
-  }
+
+.private-sting {
+  background: transparent;
+}
+.private-logo-portal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.private-logo-cutout * {
+  fill: #000 !important;
+}
+.private-sting .intro-skip {
+  color: #51455c;
+}
+.private-sting.intro-reduced {
+  background: #fff;
+}
+.private-sting.intro-reduced .private-logo-portal {
+  display: none;
+}
+.business-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 55%, #3b294d66, transparent 62%),
+    radial-gradient(ellipse at 12% 8%, #34304470, transparent 58%);
 }

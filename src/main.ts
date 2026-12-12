@@ -81,9 +81,10 @@ import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { sitePath } from './site-path';
-import { initBrandIntro, initBusinessWaves } from './brand-scenes';
+import { initBrandIntro } from './brand-scenes';
 
 import { initMetricCounters } from './metric-counters';
+import { initProFeatureMotion } from './pro-feature-motion';
 
 const audience: Audience = location.pathname
   .replace(/\/index\.html$/, '')
@@ -191,7 +192,7 @@ initServiceJourney();
 initMobileScrollSteps();
 initButtonMaterials();
 initSectionNavigation();
-initBusinessWaves();
+initProFeatureMotion();
 
 initMetricCounters();
 

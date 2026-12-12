@@ -1,0 +1,120 @@
+/* December feedback: colour does the work on hover, with no travelling arrows. */
+[data-audience='private'] {
+  --action-bg: #632c9b;
+  --action-ink: #fff;
+  --action-border: #632c9b;
+  --action-hover: #47206f;
+}
+[data-audience='business'] {
+  --action-hover: #dfcdf6;
+}
+.action .action-label,
+.action:hover .action-label,
+.action:focus-visible .action-label {
+  transform: none;
+}
+.action-arrow {
+  display: none;
+}
+.action::before,
+.action::after {
+  display: none;
+}
+.action {
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .action:not(.action--outline):hover,
+  .action:not(.action--outline):focus-visible {
+    background-color: var(--action-hover);
+    box-shadow:
+      inset 0 1px 0 #ffffff35,
+      0 4px 12px #10071f18;
+  }
+  [data-audience='private'] .action--outline:hover {
+    background: #ede3f7;
+    color: #47206f;
+    border-color: #632c9b;
+  }
+  [data-audience='business'] .action--outline:hover {
+    background: #4a3a60;
+    color: #fff;
+    border-color: #cbb2e4;
+  }
+}
+[data-audience='private'] .utility-chip.is-active {
+  background: #632c9b;
+  border-color: #632c9b;
+}
+[data-audience='private'] .hero-stats .stat strong,
+[data-audience='private'] .mobile-counter-value {
+  color: #632c9b;
+}
+[data-audience='private'] .faq-list details[open] {
+  border-color: #d7c6e8;
+  background: #faf7fd;
+}
+[data-audience='private'] .press-v2 .press-underline {
+  color: #632c9b;
+}
+[data-audience='private'] .mobile-step-marker,
+[data-audience='private'] .mss-number {
+  color: #632c9b;
+}
+[data-audience='business'] .monitoring-section h2 span {
+  color: #cbd2df;
+}
+[data-audience='private'] .monitoring-section h2 span {
+  color: #632c9b;
+}
+/* The satellite image stays intact; local shading protects every line of copy. */
+.italy-cta .earth-shade {
+  background: radial-gradient(ellipse at 50% 48%, #020209e0 0%, #020209b0 38%, #02020938 78%);
+}
+.italy-cta .final-content h2,
+.italy-cta .final-content > p,
+.italy-cta .final-content > .eyebrow,
+.italy-cta .final-assurances {
+  text-shadow:
+    0 2px 6px #000d,
+    0 0 26px #000c;
+}
+.italy-cta .final-content > p,
+.italy-cta .final-assurances {
+  color: #f4f4fa;
+}
+.italy-cta .action {
+  --action-bg: #f5f3f8;
+  --action-ink: #211b2b;
+  --action-hover: #dfcdf6;
+  --action-border: #f5f3f8;
+  color: var(--action-ink);
+}
+.italy-impact-copy > span {
+  display: block;
+  margin-top: 24px;
+  color: #aaa5ba;
+  font-size: 15px;
+}
+@media (width >= 768px) and (height >= 600px) {
+  .hero-stats.metrics-v2 {
+    z-index: 3;
+    padding-block: 26px 8px;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='private'] .mobile-counters {
+    background: #faf7fd;
+  }
+  [data-audience='private'] .mobile-metric + .mobile-metric {
+    border-top: 1px solid #e8dfef;
+  }
+  .italy-cta .earth-shade {
+    background: radial-gradient(ellipse at center, #020209c7, #02020980 65%, #02020945);
+  }
+}

@@ -20,14 +20,6 @@
     padding-block: 36px;
     text-align: center;
   }
-  .mobile-metric[data-counting='waiting'] .mobile-counter-value {
-    opacity: 0;
-    transform: translateY(110%);
-  }
-  .mobile-metric[data-counting='waiting'] dt {
-    opacity: 0;
-    transform: translateY(8px);
-  }
   .mobile-counters dt {
     margin-top: 12px;
     color: var(--mobile-secondary);

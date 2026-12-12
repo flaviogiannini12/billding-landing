@@ -12,6 +12,7 @@ export function initMobileExperience() {
   const priorities = [
     '.hero',
     '#risparmia',
+    '#impatto',
     '#parlano-di-noi',
     '#come-funziona',
     '#prezzi',

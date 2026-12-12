@@ -55,11 +55,11 @@ function hero(audience: Audience) {
   }<div class="container hero-stats metrics-v2" aria-label="Billding in numeri">${[
     { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
     { number: 3, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
-    { number: 20000, prefix: '', suffix: '+', label: 'Clienti con Billding' },
+    { number: 30000, prefix: '', suffix: '', label: 'Aziende che usano Billding' },
   ]
     .map(
       (stat) =>
-        `<div class="stat"><strong data-m-count data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
+        `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
     )
     .join('')}</div>
   </section>`;

@@ -1,6 +1,16 @@
 # Billding: direzione approvata
 
-## Ingresso e differenze delle route — 12 dicembre, ultima revisione
+## Ingresso e differenze delle route — 12 dicembre, revisione Revolut
+
+L’ultimo feedback sostituisce foto architettonica, pannello bianco Business e zoom nel numero. Business ha una hero centrata senza oggetti di prodotto, su onde CSS scure; Privati conserva il telefono approvato e aumenta gli accenti nel viola #632C9B. L’intro è solo Business, su entrambi i formati: marchio, nastro curvo con Luce/Gas/Internet/Assicurazioni, scoperta della landing. Privati apre direttamente. Nessun effetto di colatura; nessun audio automatico. Intro una volta per scheda, ripetibile con `?intro=1`, salto/Escape e uscita di sicurezza.
+
+Numeri ripristinati e leggibili anche prima dei conteggi. Dati del cliente: 250.000 bollette, 30.000 aziende, 3M € risparmiati dagli italiani. La nuova mappa Italia con confini geografici reali, luci e prospettiva lieve sostituisce il portale nel 3. La foto satellitare approvata resta nella CTA con ombre e schermatura locale per il testo.
+
+Desktop: tre passaggi nella stessa scena, titolo/copy/CTA sopra un pannello largo che passa da bolletta a confronto a monitoraggio. Scroll nativo e tre controlli con numeri, label e tastiera. Movimento ridotto: tre capitoli aperti. Mobile conserva la sequenza verticale e le dimensioni approvate.
+
+Piani: Basic blu inchiostro, Pro viola Billding, Premium champagne; informazioni economiche conservate, allineate e leggibili. Garanzia desktop come il mobile approvato: scudo, messaggio breve, condizioni complete espandibili. Hover CTA con cambio netto di colore e nessuna freccia in entrata. Il sottotitolo monitoraggio Business diventa argento, senza il precedente lavanda. Validazione in `docs/revolut-dec12-revision.md`.
+
+## Ingresso e differenze delle route — 12 dicembre, revisione precedente
 
 Questa richiesta autorizza una nuova hero Business e due momenti di motion anche desktop. Mantiene le dimensioni approvate e gli hover delle CTA. Il telefono approvato rimane nei Privati; Business usa un pannello di prodotto largo e un fondale architettonico fotografico originale, con luce e materiali scuri. Copy della hero ripreso da `pages.ts`. Privati: bianco e accenti viola #632C9B nelle parole rilevanti.
 

@@ -1,79 +1,83 @@
 import { sitePath } from './site-path';
 
-/** A bounded brand entrance, once per tab. The page never depends on it loading. */
+/** Business brand sting. Private opens directly. Always releasable and bounded. */
 export async function initBrandIntro() {
+  if (document.documentElement.dataset.audience !== 'business' || location.hash) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const replay = new URLSearchParams(location.search).has('intro');
   try {
-    if ((!replay && sessionStorage.getItem('billding-brand-intro-v1')) || location.hash) return;
+    if (!replay && sessionStorage.getItem('billding-business-intro-v2')) return;
   } catch {
-    /* The entrance also works without storage. */
+    /* Optional storage. */
   }
   const app = document.querySelector<HTMLElement>('#app');
   if (!app) return;
-  const previousInert = app.inert;
-  const overlay = document.createElement('div');
-  overlay.className = 'brand-intro';
-  overlay.setAttribute('aria-label', 'Benvenuto in Billding');
-  overlay.innerHTML = `<div class="intro-paper"></div><svg class="intro-wave" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1100 C240,1100 480,1100 720,1100 C960,1100 1200,1100 1440,1100 L1440,1300 C1200,1300 960,1300 720,1300 C480,1300 240,1300 0,1300 Z"/></svg><div class="intro-logo"><img src="${sitePath('assets/billding-brand.svg')}" alt="Billding" width="320" height="85"></div><div class="intro-words" aria-hidden="true">${['Luce', 'Gas', 'Internet', 'Assicurazioni'].map((word) => `<div><span>${word}</span></div>`).join('')}</div><button type="button" class="intro-skip">Vai al sito <span aria-hidden="true">↗</span></button>`;
-  document.body.append(overlay);
-  app.inert = true;
   const root = document.documentElement;
-  const scrollLock = {
+  const previous = {
+    inert: app.inert,
     overflow: root.style.overflow,
     gutter: root.style.scrollbarGutter,
-    bodyOverflow: document.body.style.overflow,
+    body: document.body.style.overflow,
     y: scrollY,
   };
+  const overlay = document.createElement('div');
+  overlay.className = 'brand-intro business-sting';
+  overlay.setAttribute('aria-label', 'Billding Business');
+  overlay.innerHTML = `<div class="intro-logo"><img src="${sitePath('assets/billding-brand-light.svg')}" alt="Billding" width="280" height="75"></div><svg class="intro-ribbon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><path id="billding-service-ribbon" d="M-900 650 C-200 180 250 860 800 520 S1650 220 2450 560"/></defs><use href="#billding-service-ribbon" class="intro-ribbon-band"/><text class="intro-ribbon-type" dy="18"><textPath href="#billding-service-ribbon" startOffset="42%">LUCE · GAS · INTERNET · ASSICURAZIONI · LUCE · GAS · INTERNET · ASSICURAZIONI</textPath></text></svg><button class="intro-skip" type="button">Vai al sito</button>`;
+  document.body.append(overlay);
+  app.inert = true;
   root.style.scrollbarGutter = 'stable';
   root.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
-  const skip = overlay.querySelector<HTMLButtonElement>('.intro-skip')!;
   let done = false;
   let timeline: gsap.core.Timeline | undefined;
   let safety = 0;
-  let resolveFinished: () => void = () => {};
+  let release: () => void = () => {};
   const finished = new Promise<void>((resolve) => {
-    resolveFinished = resolve;
+    release = resolve;
   });
-  const prevent = (event: Event) => event.preventDefault();
+  const skip = overlay.querySelector<HTMLButtonElement>('.intro-skip')!;
   const finish = (deliberate = false) => {
     if (done) return;
     done = true;
     clearTimeout(safety);
     timeline?.kill();
-    root.style.overflow = scrollLock.overflow;
-    root.style.scrollbarGutter = scrollLock.gutter;
-    document.body.style.overflow = scrollLock.bodyOverflow;
-    const scrollBehavior = root.style.scrollBehavior;
+    root.style.overflow = previous.overflow;
+    root.style.scrollbarGutter = previous.gutter;
+    document.body.style.overflow = previous.body;
+    const behavior = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, scrollLock.y);
-    root.style.scrollBehavior = scrollBehavior;
+    scrollTo(0, previous.y);
+    root.style.scrollBehavior = behavior;
     overlay.remove();
-    app.inert = previousInert;
-    document.removeEventListener('keydown', onKey);
-    reduced.removeEventListener('change', onReduced);
-    removeEventListener('pagehide', onPageHide);
+    app.inert = previous.inert;
+    document.querySelectorAll<HTMLElement>('.hero-copy > *').forEach((el) => {
+      el.style.removeProperty('opacity');
+      el.style.removeProperty('transform');
+    });
     document.querySelector('.hero')?.classList.add('is-entered');
+    document.removeEventListener('keydown', keys);
+    reduced.removeEventListener('change', motion);
+    removeEventListener('pagehide', leave);
     try {
-      sessionStorage.setItem('billding-brand-intro-v1', '1');
+      sessionStorage.setItem('billding-business-intro-v2', '1');
     } catch {
       /* Optional. */
     }
     if (deliberate)
       document.querySelector<HTMLElement>('.hero-buttons .action')?.focus({ preventScroll: true });
-    resolveFinished();
+    release();
   };
-  const onKey = (event: KeyboardEvent) => {
+  const keys = (event: KeyboardEvent) => {
     if (event.key === 'Escape') finish(true);
     else if (
       [
-        'ArrowUp',
         'ArrowDown',
+        'ArrowUp',
         'ArrowLeft',
         'ArrowRight',
-        'PageUp',
         'PageDown',
+        'PageUp',
         'Home',
         'End',
         ' ',
@@ -82,187 +86,86 @@ export async function initBrandIntro() {
     )
       event.preventDefault();
   };
-  const onReduced = () => {
+  const motion = () => {
     if (reduced.matches) finish();
   };
-  const onPageHide = () => finish();
+  const leave = () => finish();
   skip.addEventListener('click', () => finish(true));
-  overlay.addEventListener('wheel', prevent, { passive: false });
-  overlay.addEventListener('touchmove', prevent, { passive: false });
-  document.addEventListener('keydown', onKey);
-  reduced.addEventListener('change', onReduced);
-  addEventListener('pagehide', onPageHide);
-  safety = window.setTimeout(() => finish(), 6000);
+  overlay.addEventListener('wheel', (event) => event.preventDefault(), { passive: false });
+  overlay.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
+  document.addEventListener('keydown', keys);
+  reduced.addEventListener('change', motion);
+  addEventListener('pagehide', leave);
+  safety = window.setTimeout(() => finish(), 6500);
   if (reduced.matches) {
     overlay.classList.add('intro-reduced');
-    window.setTimeout(() => finish(), 350);
+    window.setTimeout(() => finish(), 300);
     return finished;
   }
   try {
     const { gsap } = await import('gsap');
     if (done) return finished;
-    const path = overlay.querySelector('path');
     timeline = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: () => finish() });
     timeline
       .fromTo(
-        '.intro-logo',
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+        overlay.querySelector('.intro-logo'),
+        { scale: 0.88, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' },
         0,
       )
-      .to('.intro-logo', { y: -70, opacity: 0, duration: 0.5 }, 0.8)
       .to(
-        path,
-        {
-          attr: {
-            d: 'M0,650 C240,310 480,770 720,500 C960,230 1200,600 1440,350 L1440,1300 C1200,1300 960,1300 720,1300 C480,1300 240,1300 0,1300 Z',
-          },
-          duration: 1,
-        },
-        0.6,
+        overlay.querySelector('.intro-logo'),
+        { scale: 0.72, y: -95, opacity: 0, duration: 0.6 },
+        0.95,
       )
-      .to(
-        path,
-        {
-          attr: {
-            d: 'M0,-250 C240,-100 480,-350 720,-200 C960,-50 1200,-250 1440,-180 L1440,1300 C1200,1300 960,1300 720,1300 C480,1300 240,1300 0,1300 Z',
-          },
-          duration: 0.8,
-        },
-        1.35,
-      )
-      .call(() => overlay.classList.add('is-violet'), [], 1.4)
       .fromTo(
-        '.intro-words span',
-        { xPercent: 112, rotate: 5 },
-        { xPercent: 0, rotate: 0, duration: 0.75, stagger: 0.11, ease: 'power4.out' },
-        1.35,
+        overlay.querySelector('.intro-ribbon'),
+        { y: 140, rotate: 8, opacity: 0 },
+        { y: 0, rotate: -3, opacity: 1, duration: 1.05 },
+        0.8,
       )
       .to(
-        '.intro-words span',
-        { xPercent: -125, rotate: -3, duration: 0.65, stagger: 0.07, ease: 'power3.in' },
-        2.75,
+        overlay.querySelector('textPath'),
+        { attr: { startOffset: '-8%' }, duration: 2.55, ease: 'power1.inOut' },
+        1,
       )
-      .set('.intro-paper', { opacity: 0 }, 2.75)
       .to(
-        path,
+        overlay.querySelector('.intro-ribbon'),
+        { y: -95, rotate: -9, duration: 2.4, ease: 'sine.inOut' },
+        1.1,
+      )
+      .to(
+        overlay,
+        { clipPath: 'inset(0 0 100% 0 round 0 0 35% 35%)', duration: 1.05, ease: 'power4.inOut' },
+        3.35,
+      )
+      .fromTo(
+        document.querySelectorAll('.hero-copy > *'),
+        { y: 22, opacity: 0 },
         {
-          attr: {
-            d: 'M0,-1400 C240,-1400 480,-1400 720,-1400 C960,-1400 1200,-1400 1440,-1400 L1440,-150 C1200,120 960,-200 720,-90 C480,80 240,-160 0,-50 Z',
-          },
-          duration: 1.05,
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
         },
-        3.05,
-      )
-      .to(skip, { opacity: 0, duration: 0.18 }, 3.1);
+        3.6,
+      );
   } catch {
     finish();
   }
   return finished;
 }
 
-/** Zoom through the 3 into the real press section. Sticky positioning keeps native scroll. */
-export function initImpactChapter() {
-  const section = document.querySelector<HTMLElement>('.impact-chapter');
-  const press = document.querySelector<HTMLElement>('#parlano-di-noi');
-  const destination = section?.querySelector<HTMLElement>('.impact-destination');
-  if (!section || !press || !destination) return;
-  const desktop = matchMedia('(min-width:1024px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let trigger: import('gsap/ScrollTrigger').ScrollTrigger | undefined;
-  let timeline: gsap.core.Timeline | undefined;
-  let version = 0;
-  let near = false;
-  const cleanup = () => {
-    const focused = press.contains(document.activeElement)
-      ? (document.activeElement as HTMLElement)
-      : null;
-    trigger?.kill();
-    timeline?.kill();
-    trigger = undefined;
-    timeline = undefined;
-    section.classList.remove('impact-ready', 'impact-force', 'impact-revealed');
-    section
-      .querySelectorAll<HTMLElement | SVGElement>(
-        '.impact-aperture,.impact-ink,.impact-caption,.impact-scroll-hint',
-      )
-      .forEach((el) => el.removeAttribute('style'));
-    if (press.parentElement === destination) section.after(press);
-    focused?.focus({ preventScroll: true });
-  };
-  const setup = async () => {
-    const current = ++version;
-    cleanup();
-    if (!near || !desktop.matches || reduced.matches || location.hash === '#parlano-di-noi') return;
-    try {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-        import('gsap'),
-        import('gsap/ScrollTrigger'),
-      ]);
-      if (current !== version || !desktop.matches || reduced.matches) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const focused = press.contains(document.activeElement)
-        ? (document.activeElement as HTMLElement)
-        : null;
-      section.classList.add('impact-ready');
-      destination.append(press);
-      focused?.focus({ preventScroll: true });
-      if (press.contains(document.activeElement)) section.classList.add('impact-force');
-      timeline = gsap
-        .timeline({
-          defaults: { ease: 'none' },
-          onUpdate: () =>
-            section.classList.toggle('impact-revealed', (timeline?.progress() || 0) >= 0.999),
-        })
-        .to(section.querySelector('.impact-caption'), { opacity: 0, y: -35, duration: 0.18 }, 0.13)
-        .to(section.querySelector('.impact-scroll-hint'), { opacity: 0, duration: 0.1 }, 0.08)
-        .to(
-          section.querySelector('.impact-aperture'),
-          { scale: 45, transformOrigin: '54% 46%', duration: 0.66, ease: 'power2.in' },
-          0.25,
-        )
-        .to(section.querySelector('.impact-ink'), { opacity: 0, duration: 0.14 }, 0.3)
-        .to(section.querySelector('.impact-aperture'), { opacity: 0, duration: 0.12 }, 0.8);
-      trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.6,
-        animation: timeline,
-        invalidateOnRefresh: true,
-      });
-      ScrollTrigger.refresh();
-    } catch {
-      cleanup();
-    }
-  };
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting && !near) {
-        near = true;
-        void setup();
-      }
-    },
-    { rootMargin: '700px 0px' },
+/** CSS wave loops pause whenever the hero is outside the viewport. */
+export function initBusinessWaves() {
+  const hero = document.querySelector<HTMLElement>('.hero-business');
+  if (!hero) return;
+  new IntersectionObserver(([entry]) =>
+    hero.classList.toggle('waves-paused', !entry.isIntersecting),
+  ).observe(hero);
+  document.addEventListener('visibilitychange', () =>
+    hero.classList.toggle('waves-hidden', document.hidden),
   );
-  observer.observe(section);
-  desktop.addEventListener('change', () => void setup());
-  reduced.addEventListener('change', () => void setup());
-  press.addEventListener('focusin', () => {
-    if (section.classList.contains('impact-ready')) section.classList.add('impact-force');
-  });
-  press.addEventListener('focusout', () => {
-    if (!press.contains(document.activeElement)) section.classList.remove('impact-force');
-  });
-  addEventListener('pagehide', () => {
-    version++;
-    cleanup();
-    observer.disconnect();
-  });
-  addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      observer.observe(section);
-      void setup();
-    }
-  });
 }

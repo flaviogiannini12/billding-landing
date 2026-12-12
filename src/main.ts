@@ -17,6 +17,10 @@ import './mobile-scroll-steps.css';
 import './mobile-editorial.css';
 import './mobile-counters.css';
 import './brand-scenes.css';
+import './italy-lights.css';
+import './desktop-service-scene.css';
+import './revolut-revision.css';
+import './pricing-revision.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -77,7 +81,10 @@ import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { sitePath } from './site-path';
-import { initBrandIntro, initImpactChapter } from './brand-scenes';
+import { initBrandIntro, initBusinessWaves } from './brand-scenes';
+import { initItalyLights } from './italy-lights';
+import { initDesktopServiceScene } from './desktop-service-scene';
+import { initMetricCounters } from './metric-counters';
 
 const audience: Audience = location.pathname
   .replace(/\/index\.html$/, '')
@@ -185,7 +192,10 @@ initServiceJourney();
 initMobileScrollSteps();
 initButtonMaterials();
 initSectionNavigation();
-initImpactChapter();
+initBusinessWaves();
+initItalyLights();
+initDesktopServiceScene();
+initMetricCounters();
 
 // Vendor motion modules are copied unchanged from the supplied skill.
 void initBrandIntro().finally(() => {

@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Correzione successiva al feedback negativo del 12 dicembre
+
+L’ultima richiesta respinge mappa a puntini, unico valore economico e nuova scena desktop dei passaggi, oltre al nuovo hover. Ripristinati i tre capitoli aperti e alternati della release precedente, con percorso numerato continuo; rimosso l’uso della nuova scena sticky. Ripristinato il button originale con riflesso, spostamento label e freccia in entrata, su entrambe le route. La sezione prima delle testate mostra tutti i dati, in verticale: 250.000 bollette, 30.000 aziende, 3M € risparmiati dagli italiani. Nessuna mappa artificiale, nessun numero da attraversare. Mobile conserva i tre contatori verticali e la spiegazione già presente. Intro Business, onde CSS, foto satellitare CTA e piani non vengono sostituiti da questa correzione.
+
 ## Ingresso e differenze delle route — 12 dicembre, revisione Revolut
 
 L’ultimo feedback sostituisce foto architettonica, pannello bianco Business e zoom nel numero. Business ha una hero centrata senza oggetti di prodotto, su onde CSS scure; Privati conserva il telefono approvato e aumenta gli accenti nel viola #632C9B. L’intro è solo Business, su entrambi i formati: marchio, nastro curvo con Luce/Gas/Internet/Assicurazioni, scoperta della landing. Privati apre direttamente. Nessun effetto di colatura; nessun audio automatico. Intro una volta per scheda, ripetibile con `?intro=1`, salto/Escape e uscita di sicurezza.

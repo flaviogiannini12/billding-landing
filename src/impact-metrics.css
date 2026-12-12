@@ -1,0 +1,66 @@
+.impact-metrics {
+  padding: 72px 0;
+  background: #fff;
+  color: #242128;
+}
+.impact-metrics > .container {
+  max-width: 1080px;
+}
+.impact-metrics h2 {
+  margin: 0 0 32px;
+  font-size: 36px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+.impact-metrics dl {
+  margin: 0;
+}
+.impact-metric {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 40px 24px;
+}
+.impact-metric + .impact-metric {
+  border-top: 1px solid #e8e1ef;
+}
+.impact-metric dt {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 22px;
+  color: #625a6c;
+}
+.impact-metric dd {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+.impact-metric strong {
+  display: block;
+  font-size: clamp(52px, 5vw, 72px);
+  font-weight: 530;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: #632c9b;
+}
+[data-audience='business'] .impact-metrics {
+  background: #181629;
+  color: #f5f4fa;
+}
+[data-audience='business'] .impact-metric strong {
+  color: #f5f4fa;
+}
+[data-audience='business'] .impact-metric dt {
+  color: #c8c3d6;
+}
+[data-audience='business'] .impact-metric + .impact-metric {
+  border-color: #ffffff20;
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .impact-metrics {
+    display: none;
+  }
+}

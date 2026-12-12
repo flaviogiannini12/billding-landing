@@ -1,5 +1,7 @@
 import { compactMobileMedia } from './media';
 import { button } from './ui';
+import { portraitFaces } from './brand-visuals';
+import { localizeMarkup } from './site-path';
 
 /** A shorter reading order, kept in the DOM so keyboard and visual order agree. */
 export function initMobileExperience() {
@@ -26,9 +28,12 @@ export function initMobileExperience() {
   support?.before(supportOrigin);
   const supportPanel = document.createElement('div');
   supportPanel.className = 'mobile-support';
-  supportPanel.innerHTML =
-    '<h3>Hai ancora dubbi?</h3><p>Una persona di Billding ti aiuta a fare chiarezza.</p>' +
-    button('Contatta Billding', support?.getAttribute('href') || 'mailto:support@billding.it');
+  supportPanel.innerHTML = localizeMarkup(
+    portraitFaces() +
+      '<h3>Hai ancora dubbi?</h3><p>Una persona di Billding ti aiuta a fare chiarezza.</p>' +
+      button('Contatta Billding', support?.getAttribute('href') || 'mailto:support@billding.it') +
+      '<small class="portrait-disclosure">Ritratti illustrativi</small>',
+  );
   supportPanel.querySelector('.action-arrow')?.remove();
   let lastFocused: HTMLElement | null = null;
   document.addEventListener('focusin', (event) => {

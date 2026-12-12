@@ -16,6 +16,7 @@ import './mobile-navigation.css';
 import './mobile-scroll-steps.css';
 import './mobile-editorial.css';
 import './mobile-counters.css';
+import './brand-scenes.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -76,6 +77,7 @@ import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { sitePath } from './site-path';
+import { initBrandIntro, initImpactChapter } from './brand-scenes';
 
 const audience: Audience = location.pathname
   .replace(/\/index\.html$/, '')
@@ -183,11 +185,14 @@ initServiceJourney();
 initMobileScrollSteps();
 initButtonMaterials();
 initSectionNavigation();
+initImpactChapter();
 
 // Vendor motion modules are copied unchanged from the supplied skill.
-for (const moduleUrl of [sitePath('assets/motion/motion.js')]) {
-  const script = document.createElement('script');
-  script.type = 'module';
-  script.src = moduleUrl;
-  document.head.append(script);
-}
+void initBrandIntro().finally(() => {
+  for (const moduleUrl of [sitePath('assets/motion/motion.js')]) {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = moduleUrl;
+    document.head.append(script);
+  }
+});

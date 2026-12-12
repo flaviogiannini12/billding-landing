@@ -1,5 +1,14 @@
 # Billding: direzione approvata
 
+## Ingresso e differenze delle route — 12 dicembre, ultima revisione
+
+Questa richiesta autorizza una nuova hero Business e due momenti di motion anche desktop. Mantiene le dimensioni approvate e gli hover delle CTA. Il telefono approvato rimane nei Privati; Business usa un pannello di prodotto largo e un fondale architettonico fotografico originale, con luce e materiali scuri. Copy della hero ripreso da `pages.ts`. Privati: bianco e accenti viola #632C9B nelle parole rilevanti.
+
+Ingresso Billding con marchio originale, onda SVG e parole Luce/Gas/Internet/Assicurazioni, quindi landing. Una volta per scheda, salto e movimento ridotto. Desktop: zoom attraverso il 3 del dato “3 milioni di euro risparmiati dagli italiani”, che rivela le testate. Mobile conserva i contatori verticali e la disposizione approvata. Il dato desktop è allineato a 3M, secondo l’ultima richiesta del cliente.
+
+Recensioni e contatto con ritratti fittizi generati e indicazione visibile che sono illustrativi. Le recensioni e i loro autori restano originali. Dettagli in `docs/brand-motion-dec12.md`; asset e prompt in `docs/generated-assets-dec12.md`.
+
+
 ## Mobile — revisione del 12 dicembre 2026
 
 Questa richiesta sostituisce le precedenti indicazioni sulla scala piccola, sul menu dall’alto e sui tre piani compressi affiancati. Il desktop validato resta invariato; nel footer sono richiesti i glifi originali Instagram e TikTok, con il profilo TikTok fornito dal cliente.

@@ -45,7 +45,7 @@ export function initMobileCopy(audience: Audience) {
     '.hero-assurances',
     '<span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Analisi gratuita. Decidi tu se cambiare.</span>',
   );
-  replace('#journey-title', 'Dalla bolletta<br>al risparmio.');
+  replace('#journey-title', 'Dalla bolletta<br><span>al risparmio.</span>');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
     const [title, body] = mobileSteps[index];
     step.dataset.mobileTitle = title;

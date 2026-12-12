@@ -7,6 +7,7 @@ import { ribbon, clientWall, expertBanner } from './sections';
 import { offerPhone } from './phone';
 import { monitoringSection } from './monitoring';
 import { analysisVisual, activationVisual, protectionVisual } from './feature-visuals';
+import { businessHeroContent, impactChapter, portraitFaces } from './brand-visuals';
 
 function audienceSwitcher(audience: Audience) {
   return `<div class="audience-switch" data-audience-switch style="--audience-position:${audience === 'business' ? 1 : 0}" aria-label="Scegli la versione del sito"><span class="audience-knob" aria-hidden="true"></span><a href="/" ${audience === 'private' ? 'aria-current="page"' : ''}>Privati</a><a href="/business" ${audience === 'business' ? 'aria-current="page"' : ''}>Business</a><button type="button" class="audience-drag" role="switch" aria-checked="${audience === 'business'}" aria-label="Versione Business. Clicca o trascina per cambiare versione, oppure usa i tasti freccia." title="Clicca o trascina per passare da Privati a Business" hidden></button></div>`;
@@ -30,7 +31,13 @@ function header(audience: Audience) {
 
 function hero(audience: Audience) {
   const page = pages[audience];
-  return `<section class="hero dark-section" data-enter aria-labelledby="hero-title">
+  return `<section class="hero dark-section ${audience === 'business' ? 'hero-business' : ''}" data-enter aria-labelledby="hero-title">${
+    audience === 'business'
+      ? businessHeroContent().replace(
+          '<div class="business-mobile-switch"></div>',
+          `<div class="mobile-audience-slot">${audienceSwitcher(audience)}</div>`,
+        )
+      : `
     <div class="hero-light" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -44,16 +51,17 @@ function hero(audience: Audience) {
         <div class="device-float">${offerPhone(audience)}</div>
       </div>
     </div>
-    <div class="container hero-stats metrics-v2" aria-label="Billding in numeri">${[
-      { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
-      { number: 30, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
-      { number: 20000, prefix: '', suffix: '+', label: 'Clienti con Billding' },
-    ]
-      .map(
-        (stat) =>
-          `<div class="stat"><strong data-m-count data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
-      )
-      .join('')}</div>
+    `
+  }<div class="container hero-stats metrics-v2" aria-label="Billding in numeri">${[
+    { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
+    { number: 3, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
+    { number: 20000, prefix: '', suffix: '+', label: 'Clienti con Billding' },
+  ]
+    .map(
+      (stat) =>
+        `<div class="stat"><strong data-m-count data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
+    )
+    .join('')}</div>
   </section>`;
 }
 
@@ -122,7 +130,7 @@ function editorial() {
 
 function faq(audience: Audience) {
   const page = pages[audience];
-  return `<section class="faq-section section-space" id="faq"><div class="container faq-grid"><div class="faq-intro reveal"><span class="eyebrow">Facciamo chiarezza</span><h2>Domande<br><span>frequenti.</span></h2><p>${page.faqDescription}</p><a class="support-link" href="mailto:support@billding.it"><span>${icon('message-circle')}</span><div><b>Hai ancora dubbi?</b><small>Contatta Billding ${icon('arrow-up-right')}</small></div></a></div><div class="faq-list">${page.faq.map((item, index) => `<details class="faq-item"><summary><span class="faq-number">${String(index + 1).padStart(2, '0')}</span><span>${item.question}</span><span class="faq-plus">${icon('plus')}</span></summary><div class="faq-answer"><p>${item.answer}</p></div></details>`).join('')}</div></div></section>`;
+  return `<section class="faq-section section-space" id="faq"><div class="container faq-grid"><div class="faq-intro reveal"><span class="eyebrow">Facciamo chiarezza</span><h2>Domande<br><span>frequenti.</span></h2><p>${page.faqDescription}</p><a class="support-link" href="mailto:support@billding.it">${portraitFaces()}<div><b>Hai ancora dubbi?</b><small>Contatta Billding ${icon('arrow-up-right')}</small><small class="portrait-disclosure">Ritratti illustrativi</small></div></a></div><div class="faq-list">${page.faq.map((item, index) => `<details class="faq-item"><summary><span class="faq-number">${String(index + 1).padStart(2, '0')}</span><span>${item.question}</span><span class="faq-plus">${icon('plus')}</span></summary><div class="faq-answer"><p>${item.answer}</p></div></details>`).join('')}</div></div></section>`;
 }
 
 function italyCta(audience: Audience) {
@@ -130,6 +138,6 @@ function italyCta(audience: Audience) {
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${italyCta(audience)}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}${ribbon()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${italyCta(audience)}${impactChapter()}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}${ribbon()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
   return localizeMarkup(html);
 }

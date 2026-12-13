@@ -6,6 +6,7 @@
     --service-ground: #fff;
     --service-ink: #26202c;
     --service-accent: #632c9b;
+    --service-separator: #bfb0cc;
     display: block;
     background: var(--service-ground);
     color: #26202c;
@@ -14,6 +15,7 @@
     --service-ground: #181629;
     --service-ink: #f6f3fb;
     --service-accent: #d3b9eb;
+    --service-separator: #776787;
     color: #f6f3fb;
   }
   .service-scroll-frame {
@@ -26,74 +28,70 @@
     position: relative;
     z-index: 1;
     width: calc(100% - 112px);
-    max-width: 1120px;
+    max-width: 920px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .service-scroll h2 {
-    margin: 0 0 42px;
-    text-align: left;
-    font-size: 28px;
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 26px;
     font-weight: 450;
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
   .service-wordboard {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(3, clamp(112px, 14svh, 146px));
-    align-items: end;
-    gap: 20px 24px;
-    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
     margin: 0;
     padding: 0;
+  }
+  .service-line {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    font-size: clamp(64px, 6.1vw, 88px);
+    line-height: 1.08;
+    white-space: nowrap;
+  }
+  .service-line:last-child {
+    font-size: clamp(50px, 4.7vw, 68px);
   }
   .service-word {
     overflow: clip;
     margin: 0;
-    padding: 8px 0 10px;
-    font-size: clamp(72px, 6.65vw, 96px);
-    font-weight: 520;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .service-word--luce {
-    grid-area: 1 / 1 / 2 / 6;
-  }
-  .service-word--gas {
-    grid-area: 1 / 8 / 2 / 12;
-    font-size: clamp(64px, 6.1vw, 88px);
-    font-weight: 420;
-  }
-  .service-word--internet {
-    grid-area: 2 / 3 / 3 / 10;
-  }
-  .service-word--wifi {
-    grid-area: 2 / 10 / 3 / 13;
-    justify-self: end;
-    font-size: clamp(48px, 4.7vw, 68px);
-    font-weight: 450;
-  }
-  .service-word--assicurazioni {
-    grid-area: 3 / 1 / 4 / 11;
-    font-size: clamp(64px, 6.4vw, 92px);
-    font-weight: 480;
-  }
-  .service-word--tv {
-    grid-area: 3 / 11 / 4 / 13;
-    justify-self: end;
-    font-weight: 420;
+    padding: 4px 0 8px;
+    font-weight: 550;
+    letter-spacing: -0.035em;
   }
   .service-word-ink {
-    display: block;
+    display: flex;
+    align-items: center;
     width: max-content;
     max-width: 100%;
     color: var(--service-ink);
   }
+  .service-word-separator {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-inline: clamp(12px, 1.25vw, 18px);
+    border-radius: 50%;
+    background: var(--service-separator);
+    transform: translateY(0.06em);
+  }
   .service-word--internet .service-word-ink,
-  .service-word--wifi .service-word-ink {
+  .service-word--assicurazioni .service-word-ink {
     color: var(--service-accent);
   }
   .service-scroll-active {
-    height: 245svh;
+    height: 220svh;
   }
   .service-scroll-active .service-scroll-frame {
     position: sticky;
@@ -152,23 +150,5 @@
     max-width: min(100%, 140px);
     max-height: 34px;
     object-fit: contain;
-  }
-}
-@media (min-width: 1024px) and (max-height: 740px) {
-  .service-scroll h2 {
-    margin-bottom: 22px;
-  }
-  .service-wordboard {
-    grid-template-rows: repeat(3, 104px);
-    row-gap: 12px;
-  }
-  .service-word {
-    font-size: min(7vw, 88px);
-  }
-  .service-word--assicurazioni {
-    font-size: min(6.4vw, 82px);
-  }
-  .service-word--wifi {
-    font-size: 54px;
   }
 }

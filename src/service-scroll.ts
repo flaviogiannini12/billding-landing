@@ -20,11 +20,20 @@ export async function initServiceScroll() {
           const heading = press.querySelector<HTMLElement>('.section-heading')!;
           const logos = [...press.querySelectorAll<HTMLAnchorElement>('.press-logo-wall > a')];
           const reading = gsap.timeline({ paused: true });
-          gsap.set(ink, { yPercent: 106, opacity: 0, transformOrigin: '0 100%' });
+          gsap.set(ink, {
+            y: 12,
+            clipPath: 'inset(0% 100% 0% 0%)',
+            transformOrigin: '0 50%',
+          });
           ink.forEach((word, index) =>
             reading.to(
               word,
-              { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out' },
+              {
+                y: 0,
+                clipPath: 'inset(0% 0% 0% 0%)',
+                duration: 0.28,
+                ease: 'power3.out',
+              },
               index * 0.32,
             ),
           );

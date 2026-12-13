@@ -15,5 +15,7 @@ export function impactChapter() {
     ['assicurazioni', 'Assicurazioni'],
     ['tv', 'TV'],
   ];
-  return `<section class="service-scroll" id="impatto" aria-labelledby="impact-title"><div class="service-scroll-frame"><div class="container service-scroll-stage"><h2 id="impact-title">Risparmia su</h2><ul class="service-wordboard" aria-label="I servizi Billding">${services.map(([key, label]) => `<li class="service-word service-word--${key}" aria-label="${label}"><span class="service-word-ink" aria-hidden="true">${label}</span></li>`).join('')}</ul></div></div></section>`;
+  const line = (items: string[][]) =>
+    `<div class="service-line" role="presentation">${items.map(([key, label], index) => `<div class="service-word service-word--${key}" role="listitem" aria-label="${label}"><span class="service-word-ink" aria-hidden="true">${index ? '<span class="service-word-separator"></span>' : ''}<span>${label}</span></span></div>`).join('')}</div>`;
+  return `<section class="service-scroll" id="impatto" aria-labelledby="impact-title"><div class="service-scroll-frame"><div class="container service-scroll-stage"><h2 id="impact-title">Risparmia su</h2><div class="service-wordboard" role="list" aria-label="I servizi Billding">${line(services.slice(0, 3))}${line(services.slice(3))}</div></div></div></section>`;
 }

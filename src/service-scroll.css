@@ -104,32 +104,32 @@
     height: 100svh;
     padding: 118px 0 64px;
   }
-  .press-v2.press-scroll-active {
+  .press-v2 {
     position: relative;
     z-index: 2;
     margin-top: 0;
     padding-block: 64px 52px;
     background: #fff;
   }
-  [data-audience='business'] .press-v2.press-scroll-active {
+  [data-audience='business'] .press-v2 {
     background: #181629;
   }
-  .press-scroll-active .section-heading > .eyebrow {
+  .press-v2 .section-heading > .eyebrow {
     display: none;
   }
-  .press-scroll-active .section-heading {
+  .press-v2 .section-heading {
     max-width: 1120px;
     margin: 0 auto 34px;
     text-align: left;
   }
-  .press-scroll-active.press-v2 h2 {
+  .press-v2 h2 {
     margin: 0;
     font-size: 48px;
     font-weight: 550;
     letter-spacing: -0.035em;
     line-height: 1.1;
   }
-  .press-scroll-active .press-logo-wall {
+  .press-v2 .press-logo-wall {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 24px;
@@ -138,17 +138,17 @@
     padding: 28px 0;
     border: 0;
   }
-  [data-audience='business'] .press-scroll-active .press-logo-wall {
+  [data-audience='business'] .press-v2 .press-logo-wall {
     border-color: #ffffff20;
   }
-  .press-scroll-active .press-logo-wall > a {
+  .press-v2 .press-logo-wall > a {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 64px;
     border: 0;
   }
-  .press-scroll-active .press-logo-wall img {
+  .press-v2 .press-logo-wall img {
     width: auto;
     max-width: min(100%, 140px);
     max-height: 34px;

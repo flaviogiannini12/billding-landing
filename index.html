@@ -9,7 +9,40 @@
     <script>
       document.documentElement.classList.add('m-enter');
       setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+      try {
+        const pending = JSON.parse(
+          sessionStorage.getItem('billding-audience-transition') || 'null',
+        );
+        const business = location.pathname
+          .replace(/\/index\.html$/, '')
+          .replace(/\/$/, '')
+          .endsWith('/business');
+        if (
+          innerWidth >= 768 &&
+          pending &&
+          Date.now() - pending.at < 5000 &&
+          pending.next === Number(business)
+        ) {
+          document.documentElement.dataset.switchCover = business ? 'private' : 'business';
+          setTimeout(() => delete document.documentElement.dataset.switchCover, 2400);
+        }
+      } catch {
+        /* Navigation remains available without storage. */
+      }
     </script>
+    <style>
+      html[data-switch-cover]::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 100002;
+        background: #fff;
+        pointer-events: none;
+      }
+      html[data-switch-cover='business']::after {
+        background: var(--business-surface, #181629);
+      }
+    </style>
     <meta name="theme-color" content="#17132f" />
     <meta
       name="description"

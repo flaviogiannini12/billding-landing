@@ -1,18 +1,9 @@
-const seenKey = 'billding-service-reading-complete-v1';
 let completedInMemory = false;
-const hasCompleted = () => {
-  try {
-    return completedInMemory || localStorage.getItem(seenKey) === '1';
-  } catch {
-    return completedInMemory;
-  }
-};
 
-/** A first-visit reading sequence that becomes an ordinary section on completion. */
+/** First descent per page opening, then an ordinary section for the rest of that visit. */
 export async function initServiceScroll() {
   const scene = document.querySelector<HTMLElement>('.service-scroll');
-  const press = document.querySelector<HTMLElement>('#parlano-di-noi');
-  if (!scene || !press) return;
+  if (!scene) return;
   try {
     const [{ gsap }, { ScrollTrigger }] = await Promise.all([
       import('gsap'),
@@ -24,13 +15,10 @@ export async function initServiceScroll() {
       media.add(
         '(min-width:1024px) and (min-height:640px) and (prefers-reduced-motion:no-preference)',
         () => {
-          press.classList.add('press-scroll-active');
           const ink = [...scene.querySelectorAll<HTMLElement>('.service-word-ink')];
           const stage = scene.querySelector<HTMLElement>('.service-scroll-stage')!;
-          const heading = press.querySelector<HTMLElement>('.section-heading')!;
-          const logos = [...press.querySelectorAll<HTMLAnchorElement>('.press-logo-wall > a')];
           const reading = gsap.timeline({ paused: true });
-          const alreadyRead = hasCompleted();
+          const alreadyRead = completedInMemory;
           scene.classList.toggle('service-scroll-active', !alreadyRead);
           if (!alreadyRead)
             gsap.set(ink, {
@@ -58,11 +46,6 @@ export async function initServiceScroll() {
             if (settled) return;
             settled = true;
             completedInMemory = true;
-            try {
-              localStorage.setItem(seenKey, '1');
-            } catch {
-              /* Optional storage. */
-            }
             const stageBounds = stage.getBoundingClientRect();
             const anchorElement =
               stageBounds.bottom > 0 && stageBounds.top < innerHeight
@@ -116,46 +99,11 @@ export async function initServiceScroll() {
               },
               onRefresh: (self) => revealFor(self.progress),
             });
-          const editorial = gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: press,
-                start: 'top 85%',
-                end: 'bottom 75%',
-                scrub: 0.5,
-                invalidateOnRefresh: true,
-              },
-            })
-            .fromTo(
-              heading,
-              { y: 48, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
-            )
-            .fromTo(
-              logos,
-              { y: 22, opacity: 0, clipPath: 'inset(100% 0 0 0)' },
-              {
-                y: 0,
-                opacity: 1,
-                clipPath: 'inset(0% 0 0 0)',
-                duration: 0.45,
-                stagger: 0.07,
-                ease: 'power3.out',
-              },
-              0.3,
-            );
-          const revealLinks = () => {
-            editorial.scrollTrigger?.disable(false);
-            editorial.progress(1);
-          };
-          press.addEventListener('focusin', revealLinks);
           ScrollTrigger.refresh();
           return () => {
             progress?.kill();
             advance.tween.kill();
-            press.removeEventListener('focusin', revealLinks);
             scene.classList.remove('service-scroll-active');
-            press.classList.remove('press-scroll-active');
           };
         },
       );

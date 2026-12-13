@@ -40,13 +40,13 @@
 }
 @media (width >= 1024px), (width >= 768px) and (height >= 600px) {
   .pricing-section > .container {
-    max-width: 1080px;
+    max-width: 1020px;
   }
   .pricing-section .section-heading {
     text-align: center;
   }
   .pricing-section .pricing-grid {
-    gap: 16px;
+    gap: 14px;
     margin-top: 28px;
     align-items: stretch;
   }
@@ -56,7 +56,7 @@
     --action-border: transparent;
     --action-hover: var(--plan-control-hover);
     min-width: 0;
-    padding: 24px;
+    padding: 20px;
     border: 1px solid var(--plan-line);
     border-radius: 16px;
     background: var(--plan-ground);
@@ -64,21 +64,21 @@
     box-shadow: none;
   }
   .pricing-section .pricing-grid article.price-card .plan-icon {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 14px;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 10px;
     color: var(--plan-accent);
     background: none;
   }
   .pricing-section .pricing-grid article.price-card h3 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--plan-ink);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 550;
   }
   .pricing-section .pricing-grid article.price-card .plan-description {
-    min-height: 64px;
-    margin: 0 0 12px;
+    min-height: 60px;
+    margin: 0 0 10px;
     color: var(--plan-muted);
     font-size: 14px;
     line-height: 1.5;
@@ -86,7 +86,7 @@
   .pricing-section .pricing-grid article.price-card .plan-price {
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: 14px 44px;
+    grid-template-rows: 14px 42px;
     align-items: baseline;
     gap: 3px 6px;
   }
@@ -102,7 +102,7 @@
     grid-column: 1;
     grid-row: 2;
     color: var(--plan-ink);
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 520;
     line-height: 1.1;
     letter-spacing: -0.035em;
@@ -114,15 +114,15 @@
     font-size: 14px;
   }
   .pricing-section .pricing-grid article.price-card .plan-note {
-    min-height: 36px;
-    margin: 6px 0 16px;
+    min-height: 32px;
+    margin: 6px 0 12px;
     color: var(--plan-muted);
     font-size: 12px;
     line-height: 1.5;
   }
   .pricing-section .pricing-grid article.price-card .plan-popular {
-    top: 24px;
-    right: 20px;
+    top: 20px;
+    right: 18px;
     padding: 5px 9px;
     border-radius: 6px;
     background: #ffffff1a;
@@ -147,9 +147,9 @@
     border-color: transparent;
   }
   .pricing-section .pricing-grid article.price-card ul {
-    gap: 10px;
-    margin: 18px 0 0;
-    padding-top: 18px;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding-top: 16px;
     border-color: var(--plan-line);
   }
   .pricing-section .pricing-grid article.price-card li {
@@ -247,7 +247,7 @@
       padding: 22px 18px;
     }
     .pricing-section .pricing-grid article.price-card .plan-description {
-      min-height: 84px;
+      min-height: 80px;
     }
     .pricing-section .pricing-grid article.price-card .plan-popular {
       top: 26px;

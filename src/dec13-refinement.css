@@ -21,45 +21,57 @@
 }
 @media (min-width: 1024px) {
   .advisor-section {
-    padding-block: 84px;
+    padding-block: 80px;
   }
   .advisor-layout {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 64px;
-  }
-  .advisor-copy > .eyebrow {
-    display: none;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: 80px;
+    align-items: center;
+    padding-block: 52px;
+    border-block: 1px solid #e8e1ef;
   }
   .advisor-copy h2 {
     font-size: clamp(40px, 3.8vw, 54px);
     letter-spacing: -0.035em;
   }
-  .advisor-portraits {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    align-items: start;
-    padding: 32px 0;
-    border-block: 1px solid #e8e1ef;
+  .advisor-copy p {
+    margin-bottom: 0;
+    max-width: 540px;
   }
-  .advisor-person:nth-child(even) {
-    transform: none;
-  }
-  .advisor-person img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-position: center 25%;
-    border-radius: 50%;
-  }
-  .advisor-person figcaption {
-    min-height: 48px;
-    padding-top: 16px;
+  .advisor-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 13px;
-    line-height: 1.45;
-    text-wrap: balance;
   }
-  [data-audience='business'] .advisor-portraits {
+  .advisor-contact-faces {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  .advisor-contact-faces img {
+    width: 56px;
+    height: 56px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+  .advisor-contact-faces img + img {
+    margin-left: -18px;
+  }
+  .advisor-contact .action {
+    min-width: 220px;
+  }
+  .advisor-contact .advisor-signoff {
+    margin-top: 16px;
+  }
+  [data-audience='business'] .advisor-layout {
     border-color: #ffffff20;
+  }
+  [data-audience='business'] .advisor-contact-faces img {
+    border-color: #181629;
   }
 }

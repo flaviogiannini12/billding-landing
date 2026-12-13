@@ -30,9 +30,17 @@ export async function initServiceScroll() {
           );
           reading
             .fromTo(
-              scene.querySelector('.service-scroll-arc'),
-              { y: 65, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' },
+              scene.querySelector('.service-brand-object'),
+              { x: 28, y: 58, scale: 0.88, rotationY: -28, rotationZ: 16 },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                rotationY: -12,
+                rotationZ: 8,
+                duration: 0.92,
+                ease: 'power2.out',
+              },
               0,
             )
             .to({}, { duration: 0.01 }, 0.99);

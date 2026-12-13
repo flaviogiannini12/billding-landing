@@ -138,6 +138,6 @@ function italyCta(audience: Audience) {
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${italyCta(audience)}${impactChapter()}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}${ribbon()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}${ribbon()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
   return localizeMarkup(html);
 }

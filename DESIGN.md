@@ -1,5 +1,15 @@
 # Billding: direzione approvata
 
+## Scena marchio e assistenza — ultima revisione del 13 dicembre
+
+Desktop: ordine richiesto ora hero → Risparmia su → foto Italia → testate. Mobile conserva hero → foto Italia → numeri → testate; il capitolo servizi resta escluso dal percorso compatto.
+
+Rimossa la fascia curva chiara rifiutata. Il capitolo servizi usa il marchio originale Billding come oggetto con profondità, bordi e luce viola, accanto alle tre righe tipografiche. L’asset nativo `public/assets/billding-sculpture.svg` (circa3KB) deriva dal tracciato originale, con estrusione vettoriale e materiali, senza una nuova interpretazione del logo né immagini raster. Il movimento accompagna l’emersione delle parole e si ferma dopo il completamento. Sono conservati i massimi di avanzamento durante lo scroll inverso e il reset solo quando l’intera sezione esce dal viewport. Nessun nuovo claim o valore numerico.
+
+La sezione esperto diventa un blocco di assistenza: messaggio a sinistra, piccoli volti sovrapposti vicino alla CTA a destra. Nessuna griglia di persone, nome, ruolo o dicitura che presenti un organico completo. Le foto sono decorative e non nominative; copy e collegamento di contatto restano quelli originali. Modifiche comuni anche Business. Il resto della landing e gli hover approvati restano invariati.
+
+Verificati nel browser Privati1440×960 e Business1024×768: asset caricato, tutte le parole leggibili, margini laterali, ordine corretto prima dell’Italia, blocco di assistenza senza nomi. Mobile390×844 mantiene ordine, metriche e assenza di overflow. TypeScript, formattazione e build/prerender sono i controlli finali. Le osservazioni non certificano un frame rate su ogni dispositivo.
+
 ## Revisione del 13 dicembre — indicazione corrente
 
 Intro: mantenere intatto lo zoom Privati approvato su desktop; nessuna intro sotto1024px e nessuna intro Business su qualsiasi formato, anche usando il parametro replay.

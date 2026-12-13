@@ -28,11 +28,6 @@ export function clientWall() {
 }
 
 export function expertBanner() {
-  const team = [
-    ['nicolo-sozzi.webp', 'Nicolò Sozzi'],
-    ['alessandro-ferraro.webp', 'Alessandro Ferraro'],
-    ['pino-surace.webp', 'Pinò Surace'],
-    ['daniele-pareyson.webp', 'Daniele Pareyson'],
-  ];
-  return `<section class="expert-section advisor-section" id="assistenza"><div class="container advisor-layout"><div class="advisor-copy"><span class="eyebrow">Il team Billding</span><h2>Un esperto per<br><span>le tue utenze.</span></h2><p>Hai dubbi? Il nostro referente dedicato ti segue passo passo.<br>Nessun call center, solo risposte chiare.</p>${button('Contatta Billding', 'mailto:support@billding.it')}<span class="advisor-signoff">Le tue utenze. Le nostre persone.</span></div><div class="advisor-portraits" aria-label="Il team Billding">${team.map(([file, name]) => `<figure class="advisor-person"><img src="/assets/${file}" alt="${name}" loading="lazy" width="260" height="260"><figcaption>${name}</figcaption></figure>`).join('')}</div></div></section>`;
+  const faces = ['nicolo-sozzi.webp', 'alessandro-ferraro.webp', 'pino-surace.webp'];
+  return `<section class="expert-section advisor-section" id="assistenza"><div class="container advisor-layout"><div class="advisor-copy"><h2>Un esperto per<br><span>le tue utenze.</span></h2><p>Hai dubbi? Il nostro referente dedicato ti segue passo passo.<br>Nessun call center, solo risposte chiare.</p></div><div class="advisor-contact"><div class="advisor-contact-faces" aria-hidden="true">${faces.map((file) => `<img src="/assets/${file}" alt="" loading="lazy" width="64" height="64">`).join('')}</div>${button('Contatta Billding', 'mailto:support@billding.it')}<span class="advisor-signoff">Le tue utenze. Le nostre persone.</span></div></div></section>`;
 }

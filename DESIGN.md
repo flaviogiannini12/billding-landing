@@ -1,6 +1,14 @@
 # Billding: direzione approvata
 
-## Scena marchio e assistenza — ultima revisione del 13 dicembre
+## Sei parole, nessuna immagine — direzione corrente del 13 dicembre
+
+Il cliente ha rifiutato il marchio tridimensionale e ha chiarito che non vuole una moodboard fotografica o illustrata. Il capitolo desktop è solo tipografico: Luce, Gas, Internet, Wi-Fi, Assicurazioni e TV sono sei voci distinte. Nessun accorpamento Luce/Gas o Internet/TV, nessun logo, fotografia, icona, riquadro o nuovo claim nel capitolo. Il foglio fotografico generato durante l'esplorazione è stato scartato: non è salvato negli asset del progetto e non deve essere pubblicato.
+
+Composizione aperta su griglia a dodici colonne, tre fasce con due parole ognuna, allineamenti e pesi diversi. I colori sono quelli della landing: inchiostro scuro e accento viola su Privati, avorio e viola chiaro su Business. Il display si ferma a96px. Le voci entrano una alla volta tramite mascheratura dal basso e restano nella composizione durante lo scroll inverso. Il reset osserva il contenuto effettivo, non l'area vuota della sezione: tornando all'hero la scena si prepara correttamente a ripartire. Con movimento ridotto o senza JS, le sei parole restano statiche e leggibili.
+
+L'ordine desktop resta hero → Risparmia su → foto Italia → testate. Mobile e blocco assistenza senza nomi conservano la versione precedente. Verifiche browser: Privati1440×960 e Business1024×768, sei voci indipendenti, nessuna immagine nel capitolo, nessun testo tagliato; scroll inverso conserva tutte e sei, ritorno all'hero le azzera, nuova discesa riparte. Mobile390×844 mantiene il capitolo escluso, ordine e assenza di overflow. Nessun errore console osservato. Build TypeScript/Vite/prerender e formattazione come verifica finale.
+
+## Archivio: scena marchio scartata, assistenza conservata — 13 dicembre
 
 Desktop: ordine richiesto ora hero → Risparmia su → foto Italia → testate. Mobile conserva hero → foto Italia → numeri → testate; il capitolo servizi resta escluso dal percorso compatto.
 

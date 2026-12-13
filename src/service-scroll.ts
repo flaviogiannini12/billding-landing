@@ -20,39 +20,27 @@ export async function initServiceScroll() {
           const heading = press.querySelector<HTMLElement>('.section-heading')!;
           const logos = [...press.querySelectorAll<HTMLAnchorElement>('.press-logo-wall > a')];
           const reading = gsap.timeline({ paused: true });
-          gsap.set(ink, { yPercent: 110, opacity: 0, rotate: 2, transformOrigin: '0 100%' });
+          gsap.set(ink, { yPercent: 106, opacity: 0, transformOrigin: '0 100%' });
           ink.forEach((word, index) =>
             reading.to(
               word,
-              { yPercent: 0, opacity: 1, rotate: 0, duration: 0.28, ease: 'power3.out' },
+              { yPercent: 0, opacity: 1, duration: 0.28, ease: 'power3.out' },
               index * 0.32,
             ),
           );
-          reading
-            .fromTo(
-              scene.querySelector('.service-brand-object'),
-              { x: 28, y: 58, scale: 0.88, rotationY: -28, rotationZ: 16 },
-              {
-                x: 0,
-                y: 0,
-                scale: 1,
-                rotationY: -12,
-                rotationZ: 8,
-                duration: 0.92,
-                ease: 'power2.out',
-              },
-              0,
-            )
-            .to({}, { duration: 0.01 }, 0.99);
           const driver = { value: 0 };
           let reached = 0;
           const advance = gsap.quickTo(driver, 'value', {
-            duration: 0.7,
+            duration: 0.85,
             ease: 'power3.out',
             onUpdate: () => reading.progress(driver.value),
           });
           const revealFor = (value: number) => {
-            const next = value >= 0.64 ? 0.99 : value >= 0.34 ? 0.6 : value >= 0.04 ? 0.28 : 0;
+            const count = Math.min(
+              ink.length,
+              Math.max(0, Math.floor((value - 0.025) / 0.145) + 1),
+            );
+            const next = count ? ((count - 1) * 0.32 + 0.28) / reading.duration() : 0;
             if (next > reached) {
               reached = next;
               advance(next);
@@ -66,9 +54,11 @@ export async function initServiceScroll() {
             onUpdate: (self) => {
               revealFor(self.progress);
             },
+            onRefresh: (self) => revealFor(self.progress),
           });
-          // Reversing within the chapter never hides completed words. A new visit
-          // starts only after the entire section has left the viewport.
+          // Keep completed words while reversing inside the composition. Observe
+          // its content rather than the tall scroll area, so returning to the
+          // hero resets the sequence even if blank section padding is in view.
           const visibility = new IntersectionObserver(
             ([entry]) => {
               if (entry.isIntersecting) {
@@ -85,7 +75,7 @@ export async function initServiceScroll() {
             },
             { threshold: 0 },
           );
-          visibility.observe(scene);
+          visibility.observe(scene.querySelector('.service-scroll-stage')!);
           const editorial = gsap
             .timeline({
               scrollTrigger: {

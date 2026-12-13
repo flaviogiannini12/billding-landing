@@ -5,6 +5,7 @@
   .service-scroll {
     --service-ground: #fff;
     --service-ink: #26202c;
+    --service-accent: #632c9b;
     display: block;
     background: var(--service-ground);
     color: #26202c;
@@ -12,49 +13,74 @@
   [data-audience='business'] .service-scroll {
     --service-ground: #181629;
     --service-ink: #f6f3fb;
+    --service-accent: #d3b9eb;
     color: #f6f3fb;
   }
   .service-scroll-frame {
     position: relative;
     isolation: isolate;
     overflow: clip;
-    padding: 88px 0;
+    padding: 80px 0 96px;
   }
   .service-scroll-frame > .service-scroll-stage {
     position: relative;
     z-index: 1;
     width: calc(100% - 112px);
-    max-width: 1200px;
-    perspective: 1400px;
+    max-width: 1120px;
   }
   .service-scroll h2 {
-    margin: 0 0 32px;
+    margin: 0 0 42px;
     text-align: left;
-    font-size: 26px;
-    font-weight: 500;
+    font-size: 28px;
+    font-weight: 450;
     line-height: 1.2;
     letter-spacing: -0.025em;
   }
-  .service-scroll-words {
+  .service-wordboard {
     display: grid;
-    gap: 12px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(112px, 14svh, 146px));
+    align-items: end;
+    gap: 20px 24px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .service-scroll-words li {
+  .service-word {
     overflow: clip;
-    padding: 6px 0;
-    font-size: clamp(64px, 6.35vw, 92px);
-    font-weight: 610;
+    margin: 0;
+    padding: 8px 0 10px;
+    font-size: clamp(72px, 6.65vw, 96px);
+    font-weight: 520;
     letter-spacing: -0.04em;
-    line-height: 1.08;
+    line-height: 1;
   }
-  .service-scroll-words li:nth-child(2) {
-    margin-left: 8%;
+  .service-word--luce {
+    grid-area: 1 / 1 / 2 / 6;
   }
-  .service-scroll-words li:nth-child(3) {
-    margin-left: 0;
+  .service-word--gas {
+    grid-area: 1 / 8 / 2 / 12;
+    font-size: clamp(64px, 6.1vw, 88px);
+    font-weight: 420;
+  }
+  .service-word--internet {
+    grid-area: 2 / 3 / 3 / 10;
+  }
+  .service-word--wifi {
+    grid-area: 2 / 10 / 3 / 13;
+    justify-self: end;
+    font-size: clamp(48px, 4.7vw, 68px);
+    font-weight: 450;
+  }
+  .service-word--assicurazioni {
+    grid-area: 3 / 1 / 4 / 11;
+    font-size: clamp(64px, 6.4vw, 92px);
+    font-weight: 480;
+  }
+  .service-word--tv {
+    grid-area: 3 / 11 / 4 / 13;
+    justify-self: end;
+    font-weight: 420;
   }
   .service-word-ink {
     display: block;
@@ -62,14 +88,12 @@
     max-width: 100%;
     color: var(--service-ink);
   }
-  .service-scroll-words li:last-child .service-word-ink {
-    color: #632c9b;
-  }
-  [data-audience='business'] .service-scroll-words li:last-child .service-word-ink {
-    color: #d5b9ef;
+  .service-word--internet .service-word-ink,
+  .service-word--wifi .service-word-ink {
+    color: var(--service-accent);
   }
   .service-scroll-active {
-    height: 225svh;
+    height: 245svh;
   }
   .service-scroll-active .service-scroll-frame {
     position: sticky;
@@ -77,7 +101,7 @@
     display: flex;
     align-items: center;
     height: 100svh;
-    padding: 118px 0 54px;
+    padding: 118px 0 64px;
   }
   .press-v2.press-scroll-active {
     position: relative;
@@ -130,47 +154,21 @@
     object-fit: contain;
   }
 }
-@media (min-width: 1024px) {
-  .service-scroll-copy {
-    position: relative;
-    z-index: 2;
-    width: 76%;
-  }
-  .service-artwork {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    right: -2%;
-    width: 42%;
-    max-width: 500px;
-    transform: translateY(-46%);
-    perspective: 1400px;
-    pointer-events: none;
-  }
-  .service-brand-object {
-    display: block;
-    width: 100%;
-    height: auto;
-    transform: rotateY(-12deg) rotateZ(8deg);
-    filter: drop-shadow(25px 32px 24px #28113b26);
-    backface-visibility: hidden;
-  }
-  [data-audience='business'] .service-brand-object {
-    filter: drop-shadow(24px 32px 25px #00000052) brightness(1.12);
-  }
-}
 @media (min-width: 1024px) and (max-height: 740px) {
   .service-scroll h2 {
-    margin-bottom: 18px;
+    margin-bottom: 22px;
   }
-  .service-scroll-words {
-    gap: 8px;
+  .service-wordboard {
+    grid-template-rows: repeat(3, 104px);
+    row-gap: 12px;
   }
-  .service-scroll-words li {
-    font-size: clamp(60px, 5.8vw, 78px);
+  .service-word {
+    font-size: min(7vw, 88px);
   }
-  .service-artwork {
-    width: 35%;
-    right: 0;
+  .service-word--assicurazioni {
+    font-size: min(6.4vw, 82px);
+  }
+  .service-word--wifi {
+    font-size: 54px;
   }
 }

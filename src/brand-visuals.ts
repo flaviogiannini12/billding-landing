@@ -7,5 +7,13 @@ export function businessHeroContent() {
   return `<div class="business-atmosphere" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy"><div class="business-mobile-switch"></div><h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description}</p><div class="hero-buttons">${button(page.cta, onboarding('business', 'hero'))}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div><div class="hero-assurances"><span>${icon('check')} Bastano 2 minuti</span><span>${icon('check')} Decidi tu se cambiare</span></div></div></div>`;
 }
 export function impactChapter() {
-  return `<section class="service-scroll" id="impatto" aria-labelledby="impact-title"><div class="service-scroll-frame"><div class="container service-scroll-stage"><div class="service-scroll-copy"><h2 id="impact-title">Risparmia su</h2><ul class="service-scroll-words" aria-label="I servizi Billding">${['Luce e gas.', 'Internet e TV.', 'Assicurazioni.'].map((label) => `<li aria-label="${label}"><span class="service-word-ink" aria-hidden="true">${label}</span></li>`).join('')}</ul></div><div class="service-artwork" aria-hidden="true"><img class="service-brand-object" src="/assets/billding-sculpture.svg" alt="" width="426" height="618" decoding="async"></div></div></div></section>`;
+  const services = [
+    ['luce', 'Luce'],
+    ['gas', 'Gas'],
+    ['internet', 'Internet'],
+    ['wifi', 'Wi-Fi'],
+    ['assicurazioni', 'Assicurazioni'],
+    ['tv', 'TV'],
+  ];
+  return `<section class="service-scroll" id="impatto" aria-labelledby="impact-title"><div class="service-scroll-frame"><div class="container service-scroll-stage"><h2 id="impact-title">Risparmia su</h2><ul class="service-wordboard" aria-label="I servizi Billding">${services.map(([key, label]) => `<li class="service-word service-word--${key}" aria-label="${label}"><span class="service-word-ink" aria-hidden="true">${label}</span></li>`).join('')}</ul></div></div></section>`;
 }

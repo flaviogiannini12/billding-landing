@@ -1,5 +1,17 @@
 # Billding: direzione approvata
 
+## Business grafite/blu, piani e protezione nella stessa vista — indicazione corrente
+
+La palette Business viene ripulita dal mezzo violetto rifiutato: fondi grafite#111922/#0c131d, profondità blu inchiostro#1c2a39 e accenti ghiaccio#b6d2e8. L'hero conserva il gradiente ampio e minimale e l'header conserva il materiale traslucido. Pro usa#28435c, Premium argento#dbe3eb, Basic resta trasparente a contorno. Lo stesso vocabolario raggiunge servizi, testate, illustrazioni di funzione, recensioni, banner app, hover e varianti mobili condivise. Il marchio originale e la palette Privati restano quelli approvati. Anche il theme-color Business usa#111922.
+
+Piani desktop: contenitore1000px, padding18px, descrizioni e note senza altezza vuota eccessiva, CTA da44px, voci e condizioni complete. Il titolo diventa una riga; la sezione ha36px di spazio sopra e44px sotto. La garanzia segue le card dopo14px in una fascia da circa82px: scudo, titolo e testo a sinistra, dettagli rimborso a destra. Le condizioni aperte occupano la riga successiva a tutta larghezza utile. In mobile rimane la disposizione già validata. Nessun prezzo, claim o beneficio viene riscritto.
+
+Affinamento minimo dello switch approvato: il documento non cambia più overflow o gutter durante il viaggio del logo. L'overlay intercetta wheel/touch e i tasti di scorrimento mentre app è inert. L'hero sottostante è già nello stato finale: nessun secondo ingresso/assestamento dopo la transizione. Restano invariati tempi, fusione dei colori e raccordo preciso al logo dell'header. Dimensioni di viewport, hero e titolo sono state misurate durante e dopo il passaggio, identiche in entrambi i temi.
+
+Per arrivare ai piani con l'intera fascia già visibile, i link ad ancore successive ai servizi completano il capitolo prima che il browser misuri la destinazione. Lo stesso vale per un accesso diretto con hash successivo alla scena. La prima discesa manuale conserva l'animazione voce per voce; resta statica dopo la lettura nella stessa apertura e riparte a una nuova apertura.
+
+QA: card325×410px e protezione82px; su1024×768 card291×430px senza overflow. Su un desktop con viewport720px la garanzia arriva entro719px dopo click su I piani, insieme a titolo e card. Rimborso espandibile senza sovrapposizioni. Nel passaggio a Business, clientWidth1009px, hero1009×760px e titolo897×51px sono identici durante e dopo; lo stesso controllo nel Privati non mostra variazioni. Nessuna intro nuova né overflow su390×844, Pro mobile nella stessa tinta blu. Nessun errore console osservato. Queste osservazioni non certificano la resa su ogni dispositivo o un frame rate.
+
 ## Prima discesa della pagina e raccordo cromatico — ultima indicazione del 13 dicembre
 
 I servizi restano in due righe a piena larghezza: prima riga fino a164px, seconda fino a130px, contenitore massimo1480px. L'emersione segue la prima discesa di ogni apertura della pagina. Il completamento è ora solo in memoria del documento: nessun localStorage o sessionStorage impedisce il reveal a una nuova apertura, ricaricamento o landing. Il vecchio flag persistente è ignorato. Dopo le sei voci il trigger viene distrutto e l'area da220svh diventa una sezione ordinaria da78svh, massimo800px, per il resto di quella visita. La posizione visiva viene conservata mentre si rimuove lo spazio consumato. Risalire e ridiscendere nello stesso documento non riavvia l'animazione. Movimento ridotto e assenza di JS lasciano contenuto statico leggibile.

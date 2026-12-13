@@ -18,7 +18,16 @@ export async function initServiceScroll() {
           const ink = [...scene.querySelectorAll<HTMLElement>('.service-word-ink')];
           const stage = scene.querySelector<HTMLElement>('.service-scroll-stage')!;
           const reading = gsap.timeline({ paused: true });
-          const alreadyRead = completedInMemory;
+          const initialTarget = location.hash
+            ? document.getElementById(location.hash.slice(1))
+            : null;
+          const initialSkip =
+            initialTarget &&
+            Boolean(
+              scene.compareDocumentPosition(initialTarget) & Node.DOCUMENT_POSITION_FOLLOWING,
+            );
+          const alreadyRead = completedInMemory || Boolean(initialSkip);
+          if (alreadyRead) completedInMemory = true;
           scene.classList.toggle('service-scroll-active', !alreadyRead);
           if (!alreadyRead)
             gsap.set(ink, {
@@ -99,10 +108,39 @@ export async function initServiceScroll() {
               },
               onRefresh: (self) => revealFor(self.progress),
             });
+          const skipReading = (event: MouseEvent) => {
+            if (
+              settled ||
+              event.defaultPrevented ||
+              event.button ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+              'a[href^="#"]',
+            );
+            const target = link?.hash ? document.getElementById(link.hash.slice(1)) : null;
+            if (
+              !target ||
+              !(scene.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)
+            )
+              return;
+            // Finish before the browser measures an anchor below the chapter.
+            // Normal scrolling still reveals every word in sequence.
+            advance.tween.pause();
+            driver.value = reached = 1;
+            reading.progress(1);
+            settle();
+          };
+          document.addEventListener('click', skipReading, true);
           ScrollTrigger.refresh();
           return () => {
             progress?.kill();
             advance.tween.kill();
+            document.removeEventListener('click', skipReading, true);
             scene.classList.remove('service-scroll-active');
           };
         },

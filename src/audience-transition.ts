@@ -19,8 +19,6 @@ export async function initAudienceArrival() {
   const image = overlay.querySelector('img')!;
   const root = document.documentElement;
   const previous = {
-    overflow: root.style.overflow,
-    gutter: root.style.scrollbarGutter,
     inert: app.inert,
     visibility: target.style.visibility,
     opacity: target.style.opacity,
@@ -30,11 +28,13 @@ export async function initAudienceArrival() {
   root.style.scrollBehavior = 'auto';
   scrollTo(0, 0);
   root.style.scrollBehavior = behavior;
-  root.style.scrollbarGutter = 'stable';
+  // The switch is the page entrance: keep the underlying hero at its final size.
+  document.querySelector('.hero')?.classList.add('is-still', 'is-entered');
   image.style.opacity = '0';
   target.style.visibility = 'hidden';
-  root.style.overflow = 'hidden';
   app.inert = true;
+  overlay.addEventListener('wheel', (event) => event.preventDefault(), { passive: false });
+  overlay.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
   let timeline: gsap.core.Timeline | undefined;
   let done = false;
   let safety = 0;
@@ -49,8 +49,6 @@ export async function initAudienceArrival() {
     clearTimeout(safety);
     timeline?.kill();
     overlay.remove();
-    root.style.overflow = previous.overflow;
-    root.style.scrollbarGutter = previous.gutter;
     app.inert = previous.inert;
     target.style.visibility = previous.visibility;
     target.style.opacity = previous.opacity;
@@ -63,6 +61,8 @@ export async function initAudienceArrival() {
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') finish();
+    else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key))
+      event.preventDefault();
   };
   document.addEventListener('keydown', onKey);
   reduced.addEventListener('change', finish);
@@ -107,8 +107,6 @@ export async function initAudienceArrival() {
       .to(overlay, { '--arrival-blend': 0, duration: 0.44, ease: 'power2.inOut' }, 0.58)
       .call(
         () => {
-          root.style.overflow = previous.overflow;
-          root.style.scrollbarGutter = previous.gutter;
           const finalBox = target.getBoundingClientRect();
           Object.assign(image.style, {
             left: `${finalBox.left}px`,

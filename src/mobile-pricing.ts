@@ -38,7 +38,7 @@ export function initMobilePricing() {
 
   const protection = document.createElement('div');
   protection.className = 'mobile-guarantee plan-guarantee';
-  protection.innerHTML = `<svg class="mobile-guarantee-mark" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M24 3 43 10v15c0 11-9 19-19 24C14 44 5 36 5 25V10L24 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m16 25 6 6 12-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Il tuo piano<br>è protetto.</h3><p>Se il risparmio stimato non arriva in bolletta, ti rimborsiamo Pro o Premium.</p><details><summary>Come funziona il rimborso${arrow}</summary><p>${conditions}</p></details>`;
+  protection.innerHTML = `<svg class="mobile-guarantee-mark" viewBox="0 0 48 52" fill="none" aria-hidden="true"><path d="M24 3 43 10v15c0 11-9 19-19 24C14 44 5 36 5 25V10L24 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m16 25 6 6 12-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Il tuo piano <br>è protetto.</h3><p>Se il risparmio stimato non arriva in bolletta, ti rimborsiamo Pro o Premium.</p><details><summary>Come funziona il rimborso${arrow}</summary><p>${conditions}</p></details>`;
   grid.after(protection);
   const tabs = [...mobile.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panels = [...mobile.querySelectorAll<HTMLElement>('[role="tabpanel"]')];

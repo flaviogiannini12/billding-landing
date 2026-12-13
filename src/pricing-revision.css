@@ -1,26 +1,26 @@
-/* Compact tiers: outlined Basic, Billding Pro, cool-silver Premium. */
+/* Compact tiers in the Business graphite, deep-blue and silver palette. */
 .pricing-section [data-plan='basic'] {
   --plan-ground: transparent;
   --plan-ink: #f2f6fa;
   --plan-muted: #c9d6e0;
-  --plan-line: #c5b8d352;
+  --plan-line: #b6ccdf40;
   --plan-accent: #c1e0e0;
   --plan-control: #e3edf4;
   --plan-control-ink: #233e51;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='pro'] {
-  --plan-ground: #5d2f8d;
-  --plan-ink: #fbf8ff;
-  --plan-muted: #e5d8f0;
-  --plan-line: #e9d8fa42;
-  --plan-accent: #e8d8ff;
-  --plan-control: #faf6ff;
-  --plan-control-ink: #49206f;
-  --plan-control-hover: #e6d6f8;
+  --plan-ground: #28435c;
+  --plan-ink: #f7fbff;
+  --plan-muted: #d3e2ef;
+  --plan-line: #d1e4f23d;
+  --plan-accent: #c8e0f2;
+  --plan-control: #f0f6fb;
+  --plan-control-ink: #243f58;
+  --plan-control-hover: #d5e6f4;
 }
 .pricing-section [data-plan='premium'] {
-  --plan-ground: #d3dce6;
+  --plan-ground: #dbe3eb;
   --plan-ink: #202b38;
   --plan-muted: #48586a;
   --plan-line: #52657d40;
@@ -40,14 +40,26 @@
 }
 @media (width >= 1024px), (width >= 768px) and (height >= 600px) {
   .pricing-section > .container {
-    max-width: 1020px;
+    max-width: 1000px;
+  }
+  .pricing-section.section-space {
+    padding-block: 36px 44px;
   }
   .pricing-section .section-heading {
     text-align: center;
+    margin: 0;
+  }
+  .pricing-section .section-heading h2 {
+    margin: 0;
+    font-size: clamp(32px, 3vw, 44px);
+    line-height: 1.1;
+  }
+  .pricing-section .section-heading h2 br {
+    display: none;
   }
   .pricing-section .pricing-grid {
-    gap: 14px;
-    margin-top: 28px;
+    gap: 12px;
+    margin-top: 20px;
     align-items: stretch;
   }
   [data-audience='business'] .pricing-section .pricing-grid article.price-card {
@@ -56,7 +68,7 @@
     --action-border: transparent;
     --action-hover: var(--plan-control-hover);
     min-width: 0;
-    padding: 20px;
+    padding: 18px;
     border: 1px solid var(--plan-line);
     border-radius: 16px;
     background: var(--plan-ground);
@@ -64,21 +76,21 @@
     box-shadow: none;
   }
   .pricing-section .pricing-grid article.price-card .plan-icon {
-    width: 24px;
-    height: 24px;
-    margin-bottom: 10px;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 8px;
     color: var(--plan-accent);
     background: none;
   }
   .pricing-section .pricing-grid article.price-card h3 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     color: var(--plan-ink);
     font-size: 22px;
     font-weight: 550;
   }
   .pricing-section .pricing-grid article.price-card .plan-description {
-    min-height: 60px;
-    margin: 0 0 10px;
+    min-height: 44px;
+    margin: 0 0 8px;
     color: var(--plan-muted);
     font-size: 14px;
     line-height: 1.5;
@@ -86,7 +98,7 @@
   .pricing-section .pricing-grid article.price-card .plan-price {
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: 14px 42px;
+    grid-template-rows: 12px 40px;
     align-items: baseline;
     gap: 3px 6px;
   }
@@ -114,15 +126,15 @@
     font-size: 14px;
   }
   .pricing-section .pricing-grid article.price-card .plan-note {
-    min-height: 32px;
-    margin: 6px 0 12px;
+    min-height: 20px;
+    margin: 4px 0 10px;
     color: var(--plan-muted);
     font-size: 12px;
     line-height: 1.5;
   }
   .pricing-section .pricing-grid article.price-card .plan-popular {
-    top: 20px;
-    right: 18px;
+    top: 18px;
+    right: 16px;
     padding: 5px 9px;
     border-radius: 6px;
     background: #ffffff1a;
@@ -147,9 +159,9 @@
     border-color: transparent;
   }
   .pricing-section .pricing-grid article.price-card ul {
-    gap: 8px;
-    margin: 16px 0 0;
-    padding-top: 16px;
+    gap: 7px;
+    margin: 12px 0 0;
+    padding-top: 12px;
     border-color: var(--plan-line);
   }
   .pricing-section .pricing-grid article.price-card li {
@@ -170,38 +182,59 @@
     font-size: 12px;
   }
   .pricing-section.has-pricing-revision .plan-guarantee {
-    max-width: 780px;
-    margin: 72px auto 0;
-    padding: 52px 24px 0;
-    border-top: 1px solid #ffffff20;
-    color: #f7f5fb;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 210px;
+    align-items: center;
+    gap: 4px 16px;
+    max-width: none;
+    margin: 14px 0 0;
+    padding: 16px 18px;
+    border: 1px solid #b6ccdf24;
+    border-radius: 12px;
+    background: #d2e5f205;
+    color: #f3f7fb;
+    text-align: left;
   }
   .plan-guarantee .mobile-guarantee-mark {
-    width: 46px;
-    height: 50px;
-    margin-bottom: 22px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 30px;
+    height: 34px;
+    margin: 0;
     color: #b8dbce;
   }
   .plan-guarantee h3 {
-    margin: 0 0 18px;
-    color: #f7f5fb;
-    font-size: 34px;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    color: #f3f7fb;
+    font-size: 20px;
     font-weight: 550;
     line-height: 1.15;
     letter-spacing: -0.025em;
   }
   .plan-guarantee > p {
-    max-width: 43ch;
-    margin: 0 auto;
-    color: #c9c4d5;
-    font-size: 17px;
-    line-height: 1.6;
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    margin: 0;
+    color: #bacbdb;
+    font-size: 13px;
+    line-height: 1.5;
     text-wrap: pretty;
   }
   .plan-guarantee details {
-    margin: 18px auto 0;
-    max-width: 640px;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin: 0;
+    max-width: none;
+  }
+  .plan-guarantee h3 br {
+    display: none;
+  }
+  .plan-guarantee details[open] {
+    grid-column: 2 / -1;
+    grid-row: 3;
   }
   .plan-guarantee summary {
     display: inline-flex;
@@ -211,8 +244,8 @@
     min-height: 48px;
     padding: 8px 4px;
     list-style: none;
-    color: #e4d9f3;
-    font-size: 14px;
+    color: #c6def2;
+    font-size: 13px;
     line-height: 1.5;
     cursor: pointer;
   }
@@ -232,25 +265,25 @@
     margin: 14px 0 0;
     padding-top: 20px;
     border-top: 1px solid #ffffff20;
-    color: #c9c4d5;
+    color: #bacbdb;
     font-size: 15px;
     line-height: 1.7;
     text-align: left;
   }
   .plan-guarantee summary:focus-visible {
-    outline: 2px solid #bca3df;
+    outline: 2px solid #b6d5f0;
     outline-offset: 3px;
     border-radius: 6px;
   }
   @media (width < 1100px) {
     [data-audience='business'] .pricing-section .pricing-grid article.price-card {
-      padding: 22px 18px;
+      padding: 18px 16px;
     }
     .pricing-section .pricing-grid article.price-card .plan-description {
-      min-height: 80px;
+      min-height: 64px;
     }
     .pricing-section .pricing-grid article.price-card .plan-popular {
-      top: 26px;
+      top: 18px;
       right: 16px;
       padding-inline: 6px;
       font-size: 10px;

@@ -3,7 +3,8 @@ import logoMarkup from '../public/assets/billding-brand.svg?raw';
 
 /** Audience-specific brand entrances. Always releasable and bounded. */
 export async function initBrandIntro() {
-  if (location.hash) return;
+  if (location.hash || document.documentElement.dataset.audience !== 'private' || innerWidth < 1024)
+    return;
   const isPrivate = document.documentElement.dataset.audience === 'private';
   const sessionKey = isPrivate ? 'billding-private-zoom-v1' : 'billding-business-intro-v2';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

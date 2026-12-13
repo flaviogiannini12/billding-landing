@@ -1,5 +1,17 @@
 # Billding: direzione approvata
 
+## Revisione del 13 dicembre — indicazione corrente
+
+Intro: mantenere intatto lo zoom Privati approvato su desktop; nessuna intro sotto1024px e nessuna intro Business su qualsiasi formato, anche usando il parametro replay.
+
+Pulsanti: mantenere il riflesso radiale che segue il puntatore. Rimossa la freccia in entrata e il conseguente spostamento della label. Privati usa fondo viola scurissimo #2B1243, testo bianco e luce viola #8147C6 localizzata sotto al cursore, senza cambiare tutto il pulsante in una tinta chiara. Business conserva il suo materiale.
+
+Servizi desktop: tre righe grandi e asimmetriche, con un segno curvo viola discreto dietro alla tipografia, ispirate alla composizione dello screenshot del cliente. Le righe entrano in ordine e si aggiungono; nessuna sparisce mentre si risale nella sezione. La sequenza si azzera solo quando tutta la sezione è fuori dal viewport e riparte a una nuova visita. Ingresso a soglie dello scroll con completamento del singolo movimento, nessun rewind mentre si sta leggendo. Mobile resta invariato.
+
+Testate desktop: impaginazione editoriale, titolo a sinistra e sei marchi piccoli in un’unica riga tra due regole sottili; link e copy originali. Consulenti desktop: quattro foto reali circolari affiancate e sulla stessa linea, nomi sotto, copy e CTA a sinistra. Modifiche comuni anche Business.
+
+Verifiche locali Chromium1440×960/390×844: desktop Privati mostra il logo, mobile Privati e Business su entrambi i formati non mostrano overlay; CTA viola con gradiente radiale nel punto hover e nessuna freccia; scroll inverso interno conserva opacity1 delle righe, uscita completa porta tutte a0 e rientro riparte; testate in riga e foto allineate. Nessun errore console o overflow mobile osservato. Nessuna certificazione di frame rate; reduced motion letto nel sorgente, contenuti statici mantenuti. Build TypeScript/Vite/prerender e formattazione come controllo finale.
+
 ## Rifinitura desktop — una voce alla volta
 
 L’ultimo feedback elimina tutte le anticipazioni sbiadite: nessuna copia fantasma nel markup. Su desktop animato un solo spazio tipografico mostra Luce e gas, poi Internet e TV, poi Assicurazioni. Ogni voce entra dal basso con inclinazione prospettica lieve, rimane leggibile ed esce prima dell’ingresso successivo. Lo scroll controlla la sequenza con scrub da 0,65 s, senza autoplay o cattura della rotellina. Il titolo si ritira insieme all’ultima voce, mentre la sezione delle testate entra nel frame per raccordare i due momenti senza stacco di fondale.

@@ -3,7 +3,9 @@
   --business-text: #f5f5f7;
   --business-copy: #d1d1d6;
   --business-secondary: #b0aeb9;
-  --business-emphasis: #c7c7cc;
+  --business-emphasis: #aa73ff;
+  --business-link: #b784ff;
+  --business-detail: #c7c7cc;
 }
 .nav-links a::after {
   content: none;
@@ -24,13 +26,13 @@
 }
 [data-audience='business'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']),
 [data-audience='business'] .nav-actions > .login:is(:hover, :focus-visible) {
-  color: #fff;
+  color: var(--business-link);
 }
 .hero .text-button {
   transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-audience='business'] .hero .text-button:is(:hover, :focus-visible) {
-  color: #fff;
+  color: var(--business-link);
 }
 [data-audience='business'] .hero .text-button .lucide {
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,7 +131,7 @@
 }
 [data-audience='business'] .client-copy .text-button:is(:hover, :focus-visible),
 [data-audience='business'] .plan-guarantee summary:is(:hover, :focus-visible) {
-  color: #fff;
+  color: var(--business-link);
 }
 [data-audience='business'] .plan-guarantee > p,
 [data-audience='business'] .plan-guarantee details p {

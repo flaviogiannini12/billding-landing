@@ -4,7 +4,7 @@
   --plan-ink: var(--business-text);
   --plan-muted: var(--business-copy);
   --plan-line: #b6ccdf40;
-  --plan-accent: var(--business-emphasis);
+  --plan-accent: var(--business-detail);
   --plan-control: #e3edf4;
   --plan-control-ink: #242426;
   --plan-control-hover: #ffffff;
@@ -14,7 +14,7 @@
   --plan-ink: var(--business-text);
   --plan-muted: var(--business-copy);
   --plan-line: #d1e4f23d;
-  --plan-accent: var(--business-emphasis);
+  --plan-accent: var(--business-detail);
   --plan-control: #f0f6fb;
   --plan-control-ink: #242426;
   --plan-control-hover: #d5e6f4;

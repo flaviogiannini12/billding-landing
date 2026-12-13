@@ -1,6 +1,10 @@
 # Billding: direzione approvata
 
-## Testi Business neutri — indicazione corrente
+## Viola Billding deciso nel Business — indicazione corrente
+
+L'utente ha scelto esplicitamente «Viola Billding più deciso e saturo, adatto al fondo scuro» per le parole evidenziate. Accento #aa73ff su azienda, perfetto, titoli di sezione, servizi e le tue utenze; hover dei link #b784ff con maggior margine di contrasto sul glass. Il primo supera4,75:1 sul punto chiaro #292337 e5,57:1 sul fondo #181629. I corpi restano chiari e neutri, il verde resta semantico; testi dei piani, dettagli dei passaggi e superfici chiare conservano i colori leggibili già impostati. Lo sfondo approvato e la geometria restano invariati. La direzione neutra senza colore è stata rifiutata.
+
+## Testi Business neutri — revisione precedente
 
 Rifiutata la palette testuale azzurra/ghiaccio. Il Business usa ora quattro ruoli condivisi: bianco morbido #f5f5f7 per titoli e cifre, #d1d1d6 per testo e link, #b0aeb9 per etichette e metadati, argento neutro #c7c7cc per enfasi. Nessun azzurro o lavanda nei titoli. Nav e Accedi passano dal tono del corpo al bianco con l'hover già approvato. Le parole dell'hero, servizi, titoli di sezione, recensioni, passaggi e consulenza condividono questi ruoli; il monitoraggio usa il token effettivo --monitor-copy. Il verde resta funzionale a risparmio e successo. Piani scuri con testi neutri, Premium con inchiostro grafite sul suo fondo chiaro. Fondali, materiali, geometria, intro/transizione, posizioni dei numeri e Privati invariati. FAQ, demo di prodotto e footer chiari conservano la propria gerarchia scura.
 

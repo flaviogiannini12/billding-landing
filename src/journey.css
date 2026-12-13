@@ -187,8 +187,8 @@
   --journey-ink: var(--business-text);
   --journey-muted: var(--business-secondary);
   --journey-rule: #ffffff20;
-  --journey-accent: var(--business-emphasis);
-  --journey-current: var(--business-emphasis);
+  --journey-accent: var(--business-detail);
+  --journey-current: var(--business-detail);
 }
 [data-audience='business'] .service-journey .feature-visual {
   background: #242236;

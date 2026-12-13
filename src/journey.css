@@ -5,6 +5,7 @@
   --journey-muted: #797e89;
   --journey-rule: #e2e5e9;
   --journey-accent: #607c71;
+  --journey-current: #632c9b;
   padding-block: 68px 60px;
   background: var(--journey-ground);
 }
@@ -81,8 +82,8 @@
 }
 .journey-step.is-current .journey-number {
   color: var(--journey-ground);
-  background: var(--journey-ink);
-  border-color: var(--journey-ink);
+  background: var(--journey-current);
+  border-color: var(--journey-current);
 }
 .journey-step.is-complete .journey-number {
   color: var(--journey-accent);
@@ -187,6 +188,7 @@
   --journey-muted: #9297ad;
   --journey-rule: #ffffff20;
   --journey-accent: #b7c8dc;
+  --journey-current: #c2d3e2;
 }
 [data-audience='business'] .service-journey .feature-visual {
   background: #242236;

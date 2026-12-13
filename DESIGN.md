@@ -1,8 +1,16 @@
 # Billding: direzione approvata
 
-## Business grafite/blu, piani e protezione nella stessa vista — indicazione corrente
+## Fondale Business approvato, accenti dei testi e contatori — indicazione corrente
 
-La palette Business viene ripulita dal mezzo violetto rifiutato: fondi grafite#111922/#0c131d, profondità blu inchiostro#1c2a39 e accenti ghiaccio#b6d2e8. L'hero conserva il gradiente ampio e minimale e l'header conserva il materiale traslucido. Pro usa#28435c, Premium argento#dbe3eb, Basic resta trasparente a contorno. Lo stesso vocabolario raggiunge servizi, testate, illustrazioni di funzione, recensioni, banner app, hover e varianti mobili condivise. Il marchio originale e la palette Privati restano quelli approvati. Anche il theme-color Business usa#111922.
+Il cliente ha chiarito che la revisione cromatica riguarda i testi, non i fondali: ripristinati il gradiente Business precedente (#12121f/#292337/#171521 con luce #45314f65), i fondi di sezione #181629 e il materiale glass dell'header. Restano gli accenti testuali ghiaccio #b6d2e8/#c2d3e2, il Pro blu e Premium argento, la compattezza dei piani e la protezione orizzontale già approvati. Anche la transizione usa di nuovo il fondale originale; theme-color #181629.
+
+Da1024px il Business riprende altezza, padding inferiore e margine dei contatori del Privati: min(870px,100svh), fascia finale in flusso e margine8px. La posizione iniziale del copy Business è conservata a156px; rimossi i32px inferiori e il margine64px che rendevano i numeri dipendenti dall'altezza minima fissa. Il Privati resta invariato. Accedi condivide hover/focus cromatico e transizione260ms degli altri link dell'header, viola Privati e ghiaccio Business. Il numero del passaggio attivo usa viola Billding #632c9b sul Privati e ghiaccio #c2d3e2 sul Business, con dimensioni e percorso originali.
+
+Verifica locale: su1366×768 e1024×768 le due fasce hanno le stesse coordinate y659,5–768px, con etichette interamente visibili entro760px. Su1280×720 entrambe occupano y611,5–720px, etichette entro712px. Hover Accedi osservato in entrambi i temi, marker01 viola osservato nel percorso Privati. Mobile390×844 senza overflow, intro assente e disposizione conservata. Nessun errore console osservato; formattazione e build con TypeScript e prerender superate.
+
+## Revisione precedente: piani e protezione nella stessa vista
+
+La revisione precedente aveva esteso la palette ai fondi: tale estensione è superata dall'indicazione corrente sopra. Pro usa#28435c, Premium argento#dbe3eb, Basic resta trasparente a contorno. Il marchio originale e la palette Privati restano quelli approvati.
 
 Piani desktop: contenitore1000px, padding18px, descrizioni e note senza altezza vuota eccessiva, CTA da44px, voci e condizioni complete. Il titolo diventa una riga; la sezione ha36px di spazio sopra e44px sotto. La garanzia segue le card dopo14px in una fascia da circa82px: scudo, titolo e testo a sinistra, dettagli rimborso a destra. Le condizioni aperte occupano la riga successiva a tutta larghezza utile. In mobile rimane la disposizione già validata. Nessun prezzo, claim o beneficio viene riscritto.
 

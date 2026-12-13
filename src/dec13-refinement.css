@@ -3,13 +3,16 @@
   content: none;
   display: none;
 }
-.nav-links a {
+.nav-links a,
+.nav-actions > .login {
   transition: color 260ms ease;
 }
-[data-audience='private'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']) {
+[data-audience='private'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']),
+[data-audience='private'] .nav-actions > .login:is(:hover, :focus-visible) {
   color: #632c9b;
 }
-[data-audience='business'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']) {
+[data-audience='business'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']),
+[data-audience='business'] .nav-actions > .login:is(:hover, :focus-visible) {
   color: #b6d2e8;
 }
 .hero .text-button {
@@ -47,21 +50,8 @@
 }
 :root {
   --business-surface:
-    radial-gradient(ellipse at 82% 18%, #3556745c, transparent 70%),
-    linear-gradient(125deg, #0d141d 0%, #1c2a39 55%, #111b27 100%);
-}
-[data-audience='business'] {
-  --business-bg: #111922;
-  --night: #0c131d;
-  background: #111922;
-}
-[data-audience='business'] .site-header {
-  background: linear-gradient(125deg, #1d2b3dde, #1d2b3db3);
-  border-color: #c3d6e52b;
-}
-[data-audience='business'] .audience-switch {
-  background: #0e1826;
-  border-color: #c3d6e52b;
+    radial-gradient(ellipse at 82% 18%, #45314f65, transparent 70%),
+    linear-gradient(125deg, #12121f 0%, #292337 55%, #171521 100%);
 }
 [data-audience='business'] .hero-assurances,
 [data-audience='business'] .hero-stats .stat > span {
@@ -75,49 +65,48 @@
   color: #d9e3ed;
 }
 [data-audience='business'] .service-scroll {
-  --service-ground: #111922;
   --service-ink: #f3f7fb;
   --service-accent: #accce9;
   --service-separator: #71849a;
-}
-[data-audience='business'] .press-v2,
-[data-audience='business'] .how-section,
-[data-audience='business'] .monitoring-section,
-[data-audience='business'] .service-directory,
-[data-audience='business'] .client-section,
-[data-audience='business'] .providers-section,
-[data-audience='business'] .expert-section {
-  background-color: #111922;
-}
-[data-audience='business'] .pricing-section {
-  background: #0c131d;
 }
 [data-audience='business'] .section-heading h2 span,
 [data-audience='business'] .client-copy h2 span {
   color: #acbfce;
 }
-[data-audience='business'] .client-tile,
-[data-audience='business'] .feature-visual {
-  background: #1b2939;
-  border-color: #c3d6e51c;
-}
 [data-audience='business'] .client-tile > span:last-child {
   color: #d0dce7;
-}
-[data-audience='business'] .app-compact {
-  background: #192634;
-  border-color: #c3d6e51c;
 }
 [data-audience='business'] .monitoring-section {
   --monitor-muted: #aabbcc;
   --monitor-ink: #f3f7fb;
   --monitor-purple: #abcce7;
   --monitor-secondary: #70869d;
-  --monitor-surface: #1b2939;
 }
 [data-audience='business'] .hero.hero-business,
 [data-audience='business'] .business-atmosphere {
   background: var(--business-surface);
+}
+/* Match the approved Private counter band; the Business copy keeps its top inset. */
+@media (min-width: 1024px) {
+  [data-audience='business'] .hero.hero-business {
+    min-height: min(870px, 100svh);
+    padding: 122px 0 0;
+    justify-content: space-between;
+  }
+  .hero-business .hero-grid {
+    padding: 34px 0 10px;
+  }
+  .hero-business .hero-stats {
+    margin-top: 8px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  [data-audience='business'] .hero.hero-business {
+    padding-top: 108px;
+  }
+  .hero-business .hero-grid {
+    padding-top: 48px;
+  }
 }
 [data-audience='business'] .action,
 [data-audience='business'] .featured-plan .action {

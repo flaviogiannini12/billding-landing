@@ -184,11 +184,11 @@
 }
 [data-audience='business'] .service-journey {
   --journey-ground: #181629;
-  --journey-ink: #e6eaf5;
-  --journey-muted: #9297ad;
+  --journey-ink: var(--business-text);
+  --journey-muted: var(--business-secondary);
   --journey-rule: #ffffff20;
-  --journey-accent: #b7c8dc;
-  --journey-current: #c2d3e2;
+  --journey-accent: var(--business-emphasis);
+  --journey-current: var(--business-emphasis);
 }
 [data-audience='business'] .service-journey .feature-visual {
   background: #242236;

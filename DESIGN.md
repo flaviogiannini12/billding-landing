@@ -1,6 +1,12 @@
 # Billding: direzione approvata
 
-## Fondale Business approvato, accenti dei testi e contatori — indicazione corrente
+## Testi Business neutri — indicazione corrente
+
+Rifiutata la palette testuale azzurra/ghiaccio. Il Business usa ora quattro ruoli condivisi: bianco morbido #f5f5f7 per titoli e cifre, #d1d1d6 per testo e link, #b0aeb9 per etichette e metadati, argento neutro #c7c7cc per enfasi. Nessun azzurro o lavanda nei titoli. Nav e Accedi passano dal tono del corpo al bianco con l'hover già approvato. Le parole dell'hero, servizi, titoli di sezione, recensioni, passaggi e consulenza condividono questi ruoli; il monitoraggio usa il token effettivo --monitor-copy. Il verde resta funzionale a risparmio e successo. Piani scuri con testi neutri, Premium con inchiostro grafite sul suo fondo chiaro. Fondali, materiali, geometria, intro/transizione, posizioni dei numeri e Privati invariati. FAQ, demo di prodotto e footer chiari conservano la propria gerarchia scura.
+
+Verifica su1366×768: titoli e corpi seguono i quattro ruoli anche nelle sezioni inferiori; Accedi passa a bianco. Contatori ancora y659,5–768px. Demo conservate con testo scuro, FAQ con inchiostro scuro e piani con superfici originali. Su390×844 stessi ruoli, Premium scuro su argento, nessun overflow o errore console osservato. I quattro ruoli superano4,5:1 sui fondi #292337/#181629 e sul Pro #28435c; il minimo è4,69:1 per il testo secondario sul Pro.
+
+## Fondale Business approvato e contatori — revisione precedente
 
 Il cliente ha chiarito che la revisione cromatica riguarda i testi, non i fondali: ripristinati il gradiente Business precedente (#12121f/#292337/#171521 con luce #45314f65), i fondi di sezione #181629 e il materiale glass dell'header. Restano gli accenti testuali ghiaccio #b6d2e8/#c2d3e2, il Pro blu e Premium argento, la compattezza dei piani e la protezione orizzontale già approvati. Anche la transizione usa di nuovo il fondale originale; theme-color #181629.
 

@@ -1,4 +1,10 @@
 /* Keep the approved pointer-following reflection; remove travelling arrows. */
+[data-audience='business'] {
+  --business-text: #f5f5f7;
+  --business-copy: #d1d1d6;
+  --business-secondary: #b0aeb9;
+  --business-emphasis: #c7c7cc;
+}
 .nav-links a::after {
   content: none;
   display: none;
@@ -11,15 +17,20 @@
 [data-audience='private'] .nav-actions > .login:is(:hover, :focus-visible) {
   color: #632c9b;
 }
+[data-audience='business'] .nav-glass .nav-links,
+[data-audience='business'] .nav-actions > .login,
+[data-audience='business'] .hero .text-button {
+  color: var(--business-copy);
+}
 [data-audience='business'] .nav-links a:is(:hover, :focus-visible, [aria-current='location']),
 [data-audience='business'] .nav-actions > .login:is(:hover, :focus-visible) {
-  color: #b6d2e8;
+  color: #fff;
 }
 .hero .text-button {
   transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-audience='business'] .hero .text-button:is(:hover, :focus-visible) {
-  color: #b6d2e8;
+  color: #fff;
 }
 [data-audience='business'] .hero .text-button .lucide {
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,32 +66,77 @@
 }
 [data-audience='business'] .hero-assurances,
 [data-audience='business'] .hero-stats .stat > span {
-  color: #b6c8d8;
+  color: var(--business-secondary);
+}
+[data-audience='business'] .hero-business h1,
+[data-audience='business'] .hero-stats .stat strong {
+  color: var(--business-text);
 }
 [data-audience='business'] .hero-business h1 em {
-  color: #c2d3e2;
-  -webkit-text-fill-color: #c2d3e2;
+  color: var(--business-emphasis);
+  -webkit-text-fill-color: var(--business-emphasis);
 }
 [data-audience='business'] .hero-business .hero-description {
-  color: #d9e3ed;
+  color: var(--business-copy);
 }
 [data-audience='business'] .service-scroll {
-  --service-ink: #f3f7fb;
-  --service-accent: #accce9;
-  --service-separator: #71849a;
+  --service-ink: var(--business-text);
+  --service-accent: var(--business-emphasis);
+  --service-separator: var(--business-secondary);
 }
-[data-audience='business'] .section-heading h2 span,
-[data-audience='business'] .client-copy h2 span {
-  color: #acbfce;
+[data-audience='business'] :is(.press-v2, .how-section, .pricing-section) .section-heading h2,
+[data-audience='business'] .client-copy h2,
+[data-audience='business'] .monitoring-copy h2,
+[data-audience='business'] .advisor-copy h2,
+[data-audience='business'] .app-compact h2 {
+  color: var(--business-text);
+}
+[data-audience='business'] :is(.press-v2, .how-section, .pricing-section) .section-heading h2 span,
+[data-audience='business'] .client-copy h2 span,
+[data-audience='business'] .monitoring-copy h2 span,
+[data-audience='business'] .advisor-copy h2 span {
+  color: var(--business-emphasis);
+}
+[data-audience='business'] :is(.press-v2, .how-section, .providers-section) .section-heading > p,
+[data-audience='business'] .feature-copy > p,
+[data-audience='business'] .feature-details > li,
+[data-audience='business'] .monitoring-copy > p,
+[data-audience='business'] .client-copy p,
+[data-audience='business'] .advisor-copy p,
+[data-audience='business'] .app-compact p {
+  color: var(--business-copy);
+}
+[data-audience='business']
+  :is(.press-v2, .how-section, .monitoring-section, .client-section)
+  .eyebrow,
+[data-audience='business'] .client-attribution,
+[data-audience='business'] .advisor-signoff,
+[data-audience='business'] .providers-section p {
+  color: var(--business-secondary);
 }
 [data-audience='business'] .client-tile > span:last-child {
-  color: #d0dce7;
+  color: var(--business-copy);
 }
-[data-audience='business'] .monitoring-section {
-  --monitor-muted: #aabbcc;
-  --monitor-ink: #f3f7fb;
-  --monitor-purple: #abcce7;
-  --monitor-secondary: #70869d;
+[data-audience='business'] .client-tile > strong,
+[data-audience='business'] .monitor-card,
+[data-audience='business'] .plan-guarantee h3 {
+  color: var(--business-text);
+}
+[data-audience='business'] .client-copy .text-button,
+[data-audience='business'] .plan-guarantee summary {
+  color: var(--business-copy);
+  transition: color 260ms ease;
+}
+[data-audience='business'] .client-copy .text-button:is(:hover, :focus-visible),
+[data-audience='business'] .plan-guarantee summary:is(:hover, :focus-visible) {
+  color: #fff;
+}
+[data-audience='business'] .plan-guarantee > p,
+[data-audience='business'] .plan-guarantee details p {
+  color: var(--business-copy);
+}
+[data-audience='business'] .monitoring-story {
+  --monitor-copy: var(--business-secondary);
 }
 [data-audience='business'] .hero.hero-business,
 [data-audience='business'] .business-atmosphere {

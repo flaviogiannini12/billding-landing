@@ -1,30 +1,30 @@
 /* Compact tiers in the Business graphite, deep-blue and silver palette. */
 .pricing-section [data-plan='basic'] {
   --plan-ground: transparent;
-  --plan-ink: #f2f6fa;
-  --plan-muted: #c9d6e0;
+  --plan-ink: var(--business-text);
+  --plan-muted: var(--business-copy);
   --plan-line: #b6ccdf40;
-  --plan-accent: #c1e0e0;
+  --plan-accent: var(--business-emphasis);
   --plan-control: #e3edf4;
-  --plan-control-ink: #233e51;
+  --plan-control-ink: #242426;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='pro'] {
   --plan-ground: #28435c;
-  --plan-ink: #f7fbff;
-  --plan-muted: #d3e2ef;
+  --plan-ink: var(--business-text);
+  --plan-muted: var(--business-copy);
   --plan-line: #d1e4f23d;
-  --plan-accent: #c8e0f2;
+  --plan-accent: var(--business-emphasis);
   --plan-control: #f0f6fb;
-  --plan-control-ink: #243f58;
+  --plan-control-ink: #242426;
   --plan-control-hover: #d5e6f4;
 }
 .pricing-section [data-plan='premium'] {
   --plan-ground: #dbe3eb;
-  --plan-ink: #202b38;
-  --plan-muted: #48586a;
+  --plan-ink: #242426;
+  --plan-muted: #505057;
   --plan-line: #52657d40;
-  --plan-accent: #405671;
+  --plan-accent: #505057;
   --plan-control: #263648;
   --plan-control-ink: #fff;
   --plan-control-hover: #405a74;

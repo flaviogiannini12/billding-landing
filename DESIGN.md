@@ -1,5 +1,17 @@
 # Billding: direzione approvata
 
+## Prima visita, scala tipografica e switch — ultima indicazione del 13 dicembre
+
+I servizi restano in due righe, ma occupano ora quasi tutta la larghezza utile: prima riga fino a164px, seconda fino a130px, contenitore massimo1480px. L'emersione a soglie dello scroll è solo alla prima lettura completata. `billding-service-reading-complete-v1` in localStorage è condiviso dalle due landing e persiste tra visite. Al completamento il trigger viene distrutto e l'area da220svh diventa una sezione ordinaria da78svh, massimo800px. La posizione sullo schermo delle parole viene conservata durante la rimozione dello spazio consumato; se la scena è stata saltata, si conserva la posizione della sezione successiva. Niente replay risalendo né nuovo percorso interattivo dopo refresh o switch. Movimento ridotto e assenza di JS lasciano contenuto statico leggibile.
+
+Eliminati i banner incrociati dal rendering di entrambe le landing e rimossa la funzione che li generava. Nessuna linea sopra o sotto le testate. L'hover di Come funziona nell'hero Privati usa#632c9b, identico a500 euro. Business conserva il materiale del pulsante, con riflesso più evidente e incremento di luminosità moderato; il fondale hero usa un gradiente ampio antracite/melanzana senza fotografie, griglie o linee.
+
+I piani desktop/tablet hanno contenitore1080px, padding24px, intervalli ridotti e superfici Basic trasparente a contorno, Pro viola, Premium argento blu. Prezzi, condizioni, voci e CTA sono conservati. Il banner app resta una fascia orizzontale: sostituite le icone disegnate con i badge ufficiali italiani locali, non alterati. Provenienza in `public/assets/store-badges/SOURCES.md`.
+
+Solo dopo l'attivazione volontaria dello switch, a partire da768px, il logo appare centrato sul fondo della destinazione e si riduce fino alle coordinate reali del marchio nell'header. Privati bianco, Business con lo stesso gradiente dell'hero. La transizione non parte da link esterni, ricaricamenti o normali accessi; Privati conserva il suo ingresso desktop preesistente. Nessuna nuova intro su telefono. Escape, cambio preferenza movimento, resize e timeout rilasciano visibilità, scroll e inert. Gutter stabile durante il viaggio del logo.
+
+QA locale1440×960: servizi2112→749px, posizione delle parole mantenuta entro1px, refresh statico con tutte le voci visibili; tre piani349×518px; nessun banner, bordo testate0px; badge caricati; hover Come funziona e500 euro entrambi rgb(99,44,155). Switch osservato in entrambi i temi e su820×1180; accesso Business diretto senza overlay; su390×844 anche lo switch non crea intro e nessun overflow. Nessun errore console osservato. Controlli finali: TypeScript, formattazione e build/prerender.
+
 ## Composizione tipografica compatta — direzione corrente del 13 dicembre
 
 Il cliente ha rifiutato il marchio tridimensionale e ha chiarito che non vuole una moodboard fotografica o illustrata. Il capitolo desktop è solo tipografico: Luce, Gas, Internet, Wi-Fi, Assicurazioni e TV sono sei voci distinte. Nessun accorpamento Luce/Gas o Internet/TV, nessun logo, fotografia, icona, riquadro o nuovo claim nel capitolo. Il foglio fotografico generato durante l'esplorazione è stato scartato: non è salvato negli asset del progetto e non deve essere pubblicato.

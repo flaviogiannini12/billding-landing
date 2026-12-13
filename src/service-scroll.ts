@@ -1,4 +1,14 @@
-/** Desktop reading sequence: services first, then the original press links. */
+const seenKey = 'billding-service-reading-complete-v1';
+let completedInMemory = false;
+const hasCompleted = () => {
+  try {
+    return completedInMemory || localStorage.getItem(seenKey) === '1';
+  } catch {
+    return completedInMemory;
+  }
+};
+
+/** A first-visit reading sequence that becomes an ordinary section on completion. */
 export async function initServiceScroll() {
   const scene = document.querySelector<HTMLElement>('.service-scroll');
   const press = document.querySelector<HTMLElement>('#parlano-di-noi');
@@ -14,17 +24,20 @@ export async function initServiceScroll() {
       media.add(
         '(min-width:1024px) and (min-height:640px) and (prefers-reduced-motion:no-preference)',
         () => {
-          scene.classList.add('service-scroll-active');
           press.classList.add('press-scroll-active');
           const ink = [...scene.querySelectorAll<HTMLElement>('.service-word-ink')];
+          const stage = scene.querySelector<HTMLElement>('.service-scroll-stage')!;
           const heading = press.querySelector<HTMLElement>('.section-heading')!;
           const logos = [...press.querySelectorAll<HTMLAnchorElement>('.press-logo-wall > a')];
           const reading = gsap.timeline({ paused: true });
-          gsap.set(ink, {
-            y: 12,
-            clipPath: 'inset(0% 100% 0% 0%)',
-            transformOrigin: '0 50%',
-          });
+          const alreadyRead = hasCompleted();
+          scene.classList.toggle('service-scroll-active', !alreadyRead);
+          if (!alreadyRead)
+            gsap.set(ink, {
+              y: 12,
+              clipPath: 'inset(0% 100% 0% 0%)',
+              transformOrigin: '0 50%',
+            });
           ink.forEach((word, index) =>
             reading.to(
               word,
@@ -39,52 +52,70 @@ export async function initServiceScroll() {
           );
           const driver = { value: 0 };
           let reached = 0;
+          let settled = alreadyRead;
+          let progress: ReturnType<typeof ScrollTrigger.create> | undefined;
+          const settle = () => {
+            if (settled) return;
+            settled = true;
+            completedInMemory = true;
+            try {
+              localStorage.setItem(seenKey, '1');
+            } catch {
+              /* Optional storage. */
+            }
+            const stageBounds = stage.getBoundingClientRect();
+            const anchorElement =
+              stageBounds.bottom > 0 && stageBounds.top < innerHeight
+                ? stage
+                : scene.nextElementSibling || stage;
+            const anchor = anchorElement.getBoundingClientRect().top;
+            progress?.kill();
+            scene.classList.remove('service-scroll-active');
+            const root = document.documentElement;
+            const behavior = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            // Preserve the words' position while removing the spent scroll area.
+            scrollTo(0, scrollY + anchorElement.getBoundingClientRect().top - anchor);
+            root.style.scrollBehavior = behavior;
+            ScrollTrigger.refresh();
+          };
           const advance = gsap.quickTo(driver, 'value', {
             duration: 0.85,
             ease: 'power3.out',
-            onUpdate: () => reading.progress(driver.value),
+            onUpdate: () => {
+              reading.progress(driver.value);
+              if (reached === 1 && driver.value > 0.99999) settle();
+            },
           });
           const revealFor = (value: number) => {
+            if (settled) return;
             const count = Math.min(
               ink.length,
               Math.max(0, Math.floor((value - 0.025) / 0.145) + 1),
             );
-            const next = count ? ((count - 1) * 0.32 + 0.28) / reading.duration() : 0;
+            const next =
+              count === ink.length
+                ? 1
+                : count
+                  ? ((count - 1) * 0.32 + 0.28) / reading.duration()
+                  : 0;
             if (next > reached) {
               reached = next;
               advance(next);
             }
           };
-          const progress = ScrollTrigger.create({
-            trigger: scene,
-            start: 'top top',
-            end: 'bottom bottom',
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              revealFor(self.progress);
-            },
-            onRefresh: (self) => revealFor(self.progress),
-          });
-          // Keep completed words while reversing inside the composition. Observe
-          // its content rather than the tall scroll area, so returning to the
-          // hero resets the sequence even if blank section padding is in view.
-          const visibility = new IntersectionObserver(
-            ([entry]) => {
-              if (entry.isIntersecting) {
-                revealFor(progress.progress);
-              } else if (
-                entry.boundingClientRect.top >= innerHeight ||
-                entry.boundingClientRect.bottom <= 0
-              ) {
-                advance.tween.pause();
-                reached = 0;
-                driver.value = 0;
-                reading.progress(0);
-              }
-            },
-            { threshold: 0 },
-          );
-          visibility.observe(scene.querySelector('.service-scroll-stage')!);
+          if (alreadyRead) reading.progress(1);
+          else
+            progress = ScrollTrigger.create({
+              trigger: scene,
+              start: 'top top',
+              end: 'bottom bottom',
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                revealFor(self.progress);
+              },
+              onRefresh: (self) => revealFor(self.progress),
+            });
           const editorial = gsap
             .timeline({
               scrollTrigger: {
@@ -120,7 +151,7 @@ export async function initServiceScroll() {
           press.addEventListener('focusin', revealLinks);
           ScrollTrigger.refresh();
           return () => {
-            visibility.disconnect();
+            progress?.kill();
             advance.tween.kill();
             press.removeEventListener('focusin', revealLinks);
             scene.classList.remove('service-scroll-active');

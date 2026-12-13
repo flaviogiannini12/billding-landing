@@ -3,7 +3,7 @@ import { pages, press, plans, providers, offers, articles, type Audience } from 
 import guide from './guide.html?raw';
 import footer from './footer.html?raw';
 import { icon, onboarding, button } from './ui';
-import { ribbon, clientWall, expertBanner } from './sections';
+import { clientWall, expertBanner } from './sections';
 import { offerPhone } from './phone';
 import { monitoringSection } from './monitoring';
 import { analysisVisual, activationVisual, protectionVisual } from './feature-visuals';
@@ -121,7 +121,7 @@ function pricing(audience: Audience) {
 }
 
 function appSection() {
-  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Un’app, le tue utenze.</h2><p>Gestire elettricità, gas, internet e mobile non è mai stato così facile.</p></div></div><div class="app-downloads"><a class="download-badge" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer">${icon('apple')}<span><small>Scarica su</small>App Store</span></a><a class="download-badge" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer">${icon('play')}<span><small>Disponibile su</small>Google Play</span></a></div></div></section>`;
+  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Un’app, le tue utenze.</h2><p>Gestire elettricità, gas, internet e mobile non è mai stato così facile.</p></div></div><div class="app-downloads"><a class="download-badge download-badge--apple" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48" loading="lazy"></a><a class="download-badge download-badge--google" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-it.png" alt="Disponibile su Google Play" width="185" height="72" loading="lazy"></a></div></div></section>`;
 }
 
 function editorial() {
@@ -138,6 +138,6 @@ function italyCta(audience: Audience) {
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}${ribbon()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${servicesSection(audience)}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${audience === 'private' ? editorial() : ''}${expertBanner()}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
   return localizeMarkup(html);
 }

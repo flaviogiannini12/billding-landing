@@ -1,4 +1,87 @@
 /* Keep the approved pointer-following reflection; remove travelling arrows. */
+[data-audience='private'] .hero .text-button:hover,
+[data-audience='private'] .hero .text-button:focus-visible {
+  color: #632c9b;
+}
+[data-audience='business'] {
+  --business-surface:
+    radial-gradient(ellipse at 82% 18%, #45314f65, transparent 70%),
+    linear-gradient(125deg, #12121f 0%, #292337 55%, #171521 100%);
+}
+[data-audience='business'] .hero.hero-business,
+[data-audience='business'] .business-atmosphere {
+  background: var(--business-surface);
+}
+[data-audience='business'] .action,
+[data-audience='business'] .featured-plan .action {
+  --action-sheen: #8d68ad88;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-audience='business'] .action:hover {
+    filter: brightness(1.08);
+  }
+}
+.action {
+  transition:
+    filter 240ms ease,
+    box-shadow 280ms ease,
+    border-color 280ms ease,
+    background-color 280ms ease;
+}
+.audience-brand-transition {
+  --arrival-ground: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  pointer-events: auto;
+  isolation: isolate;
+}
+.audience-brand-transition::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  opacity: var(--arrival-ground);
+}
+.audience-brand-transition--business::before {
+  background: var(--business-surface);
+}
+.audience-brand-transition > img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+}
+.app-compact .download-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: opacity 180ms ease;
+}
+.app-compact .download-badge:hover {
+  background: transparent;
+  opacity: 0.8;
+  transform: none;
+}
+.app-compact .download-badge--apple img {
+  width: auto;
+  height: 48px;
+}
+.app-compact .download-badge--google img {
+  width: auto;
+  height: 64px;
+}
+.app-compact .app-downloads {
+  align-items: center;
+  gap: 12px;
+}
 .action:hover > .action-label,
 .action:focus-visible > .action-label {
   transform: none;

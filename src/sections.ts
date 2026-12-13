@@ -1,16 +1,5 @@
 import { icon, button, onboarding } from './ui';
 
-export function ribbon() {
-  const messages = ['LE BOLLETTE CAMBIANO. NOI CI SIAMO.', 'MENO PENSIERI. PIÙ RISPARMIO.'];
-  const content = messages
-    .map((message) => `<span>${message}</span><span class="ribbon-spark">✦</span>`)
-    .join('');
-  const group = `<div class="ribbon-group">${content.repeat(2)}</div>`;
-  return `<section class="ribbon-section" tabindex="0" aria-label="Meno pensieri. Più risparmio.">
-    <div class="ribbon-crossing" aria-hidden="true"><div class="ribbon-strip ribbon-back"><div class="ribbon-track">${group}${group}</div></div><div class="ribbon-strip ribbon-front"><div class="ribbon-track">${group}${group}</div></div></div>
-  </section>`;
-}
-
 export function clientWall() {
   const clients = [
     { name: 'Rossana C.', initials: 'RC', quote: 'L’app è geniale e ti aiuta a risparmiare!' },

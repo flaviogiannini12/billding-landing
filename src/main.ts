@@ -83,6 +83,7 @@ import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { sitePath } from './site-path';
 import { initBrandIntro } from './brand-scenes';
+import { initAudienceArrival } from './audience-transition';
 
 import { initMetricCounters } from './metric-counters';
 import { initProFeatureMotion } from './pro-feature-motion';
@@ -98,6 +99,7 @@ document.documentElement.dataset.audience = audience;
 document
   .querySelector('meta[name="theme-color"]')
   ?.setAttribute('content', audience === 'business' ? '#181629' : '#ffffff');
+let audienceSwitchArrival = false;
 try {
   const pending = JSON.parse(sessionStorage.getItem('billding-audience-transition') || 'null');
   sessionStorage.removeItem('billding-audience-transition');
@@ -106,8 +108,11 @@ try {
     Date.now() - pending.at < 5000 &&
     pending.next === Number(audience === 'business')
   ) {
-    document.documentElement.classList.add('audience-arriving');
-    setTimeout(() => document.documentElement.classList.remove('audience-arriving'), 500);
+    audienceSwitchArrival = innerWidth >= 768;
+    if (!audienceSwitchArrival) {
+      document.documentElement.classList.add('audience-arriving');
+      setTimeout(() => document.documentElement.classList.remove('audience-arriving'), 500);
+    }
   }
 } catch {
   /* An unavailable session store leaves normal navigation intact. */
@@ -200,7 +205,7 @@ initMetricCounters();
 void initServiceScroll();
 
 // Vendor motion modules are copied unchanged from the supplied skill.
-void initBrandIntro().finally(() => {
+void (audienceSwitchArrival ? initAudienceArrival() : initBrandIntro()).finally(() => {
   for (const moduleUrl of [sitePath('assets/motion/motion.js')]) {
     const script = document.createElement('script');
     script.type = 'module';

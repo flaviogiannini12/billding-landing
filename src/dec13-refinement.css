@@ -64,8 +64,8 @@
 }
 :root {
   --business-surface:
-    radial-gradient(ellipse at 78% 18%, #60358a33, transparent 65%),
-    linear-gradient(125deg, #100e18 0%, #261b33 58%, #16111e 100%);
+    radial-gradient(ellipse at 78% 18%, #5d68652b, transparent 65%),
+    linear-gradient(125deg, #101313 0%, #262c2b 58%, #171b1a 100%);
 }
 [data-audience='business'] .hero-assurances,
 [data-audience='business'] .hero-stats .stat > span {

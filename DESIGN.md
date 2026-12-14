@@ -1,5 +1,11 @@
 # Billding: direzione approvata
 
+## Fondali grafite e fotografia architettonica — 14 dicembre
+
+L'utente ha approvato definitivamente #632c9b sulle parole Business, identico ai Privati, chiedendo poi un fondale scuro di un'altra famiglia cromatica e una fotografia nello stile delle prime versioni. Ripristinato l'asset originale generato `business-architecture.jpg` nell'hero, reso grafite con filtro CSS grayscale e velatura inferiore per la leggibilità dei contatori. Base antracite #171b1a, pannelli #222827, superfici rialzate #2c3331, profondità #101413 e header glass nella stessa famiglia. Fondali di pagina e monitoraggio coordinati. Il token del fondale per il viaggio del logo passa al gradiente grafite; il reveal finale introduce la fotografia. Testi accentati #632c9b, palette dei piani, copy, dimensioni e motion approvati conservati; Privati invariati.
+
+Verifica locale su1366×768 e390×844: foto visibile con taglio cover, parola azienda sempre rgb(99,44,155), testi e CTA nella posizione approvata, contatori interamente visibili e nessun overflow o errore console osservato. L'asset originale1672×941 è già servito pubblicamente dal sito e viene recuperato dagli asset di progetto anche in build. Non è stato generato o scaricato un nuovo asset.
+
 ## Prova viola identico ai Privati — 14 dicembre
 
 Su richiesta esplicita, le parole accentate Business usano esattamente #632c9b, identico ai Privati: hero, servizi e titoli di sezione, incluse FAQ. Il token --business-word-accent separa questa prova dai colori funzionali di link, focus, controlli e stati. Fondi e piani restano quelli della revisione completa. È una prova visiva: questa tinta scura ha contrasto inferiore sul fondale Business rispetto al precedente accento luminoso.

@@ -99,7 +99,7 @@ const audience: Audience = location.pathname
 document.documentElement.dataset.audience = audience;
 document
   .querySelector('meta[name="theme-color"]')
-  ?.setAttribute('content', audience === 'business' ? '#17121f' : '#ffffff');
+  ?.setAttribute('content', audience === 'business' ? '#171b1a' : '#ffffff');
 let audienceSwitchArrival = false;
 try {
   const pending = JSON.parse(sessionStorage.getItem('billding-audience-transition') || 'null');

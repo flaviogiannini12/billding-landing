@@ -1,10 +1,10 @@
 /* One Business palette across the full page; Private keeps its approved theme. */
 [data-audience='business'] {
-  --business-bg: #17121f;
-  --business-panel: #241a31;
-  --business-raised: #2e203d;
-  --business-rule: #d1c4e02b;
-  --night: #100e18;
+  --business-bg: #171b1a;
+  --business-panel: #222827;
+  --business-raised: #2c3331;
+  --business-rule: #c7d2ce2b;
+  --night: #101413;
   --mobile-ground: var(--business-bg);
   --mobile-secondary: var(--business-secondary);
   background: var(--business-bg);
@@ -12,11 +12,18 @@
 }
 [data-audience='business'] .nav-glass,
 [data-audience='business'] .over-light .nav-glass {
-  background: linear-gradient(145deg, #38234baa, #21152980 55%, #3f2a5575);
+  background: linear-gradient(145deg, #36403caa, #1d242180 55%, #3b454175);
   border-color: var(--business-rule);
 }
 [data-audience='business'] .service-scroll {
   --service-ground: var(--business-bg);
+}
+/* Restore the early architectural scene, rendered as neutral graphite. */
+[data-audience='business'] .business-atmosphere {
+  background:
+    linear-gradient(180deg, #12171614 0%, #14191855 58%, #171b1a 100%),
+    url('/assets/generated/business-architecture.jpg') center / cover no-repeat;
+  filter: grayscale(1);
 }
 [data-audience='business']
   :is(
@@ -40,15 +47,15 @@
   background: var(--business-panel);
 }
 [data-audience='business'] .service-journey .visual-1 {
-  background: #211b2c;
+  background: #202725;
 }
 [data-audience='business'] .service-journey .visual-2 {
-  background: #271b38;
+  background: #252b2b;
 }
 [data-audience='business'] .monitoring-story {
   --monitor-surface: var(--business-panel);
   --monitor-stroke: var(--business-rule);
-  --monitor-quiet: #85748f;
+  --monitor-quiet: #7d8b86;
 }
 [data-audience='business'] .client-tile,
 [data-audience='business'] .client-section.has-mobile-review-rail .client-tile {
@@ -79,7 +86,7 @@
   color: var(--business-emphasis);
 }
 [data-audience='business'] .pricing-section {
-  background: radial-gradient(ellipse at 50% 0%, #4923711a, transparent 70%), var(--night);
+  background: radial-gradient(ellipse at 50% 0%, #52675c1a, transparent 70%), var(--night);
 }
 [data-audience='business'] .service-directory-head > span {
   color: var(--business-copy);

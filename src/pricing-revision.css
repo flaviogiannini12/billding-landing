@@ -1,35 +1,35 @@
-/* Midnight, amethyst and pearl: one purple family, three distinct tiers. */
+/* Graphite, midnight blue and silver: one Business palette, three clear tiers. */
 .pricing-section [data-plan='basic'] {
   --plan-ground: transparent;
   --plan-ink: var(--business-text);
   --plan-muted: var(--business-copy);
-  --plan-line: #d1c4e038;
+  --plan-line: #c4d2e338;
   --plan-accent: var(--business-detail);
-  --plan-control: #f5f2f8;
-  --plan-control-ink: #281c36;
+  --plan-control: #f2f5fa;
+  --plan-control-ink: #14243a;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='pro'] {
   --plan-ground:
-    radial-gradient(ellipse at 10% 0%, #9c62d526, transparent 60%),
-    linear-gradient(145deg, #51298b, #351e59);
-  --plan-ink: #fcfaff;
-  --plan-muted: #e0d5ee;
-  --plan-line: #bd9ce54d;
-  --plan-accent: #ded0f1;
-  --plan-control: #f5f2f8;
-  --plan-control-ink: #351e59;
+    radial-gradient(ellipse at 10% 0%, #609fff26, transparent 60%),
+    linear-gradient(145deg, #173b6d, #10243d);
+  --plan-ink: #f7fbff;
+  --plan-muted: #d3e2f5;
+  --plan-line: #95bbef4d;
+  --plan-accent: #c2d9f7;
+  --plan-control: #f2f5fa;
+  --plan-control-ink: #10243d;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='premium'] {
-  --plan-ground: #e9e4ed;
-  --plan-ink: #2b2234;
-  --plan-muted: #5b5065;
-  --plan-line: #65527338;
-  --plan-accent: #655273;
-  --plan-control: #281c36;
+  --plan-ground: #e5e9ef;
+  --plan-ink: #202a36;
+  --plan-muted: #4c596b;
+  --plan-line: #52657b38;
+  --plan-accent: #52657b;
+  --plan-control: #14243a;
   --plan-control-ink: #fff;
-  --plan-control-hover: #46305c;
+  --plan-control-hover: #254568;
 }
 .pricing-section.has-pricing-revision > .container > .guarantee-card {
   display: none;
@@ -191,9 +191,9 @@
     max-width: none;
     margin: 14px 0 0;
     padding: 16px 18px;
-    border: 1px solid #d1c4e024;
+    border: 1px solid #c4d2e324;
     border-radius: 12px;
-    background: #e0d4f205;
+    background: #d4e4f205;
     color: #f3f7fb;
     text-align: left;
   }

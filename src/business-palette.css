@@ -1,26 +1,26 @@
 /* One Business palette across the full page; Private keeps its approved theme. */
 [data-audience='business'] {
-  --business-bg: #1c1c1c;
-  --business-panel: #272727;
-  --business-raised: #333333;
+  --business-bg: #141414;
+  --business-panel: #232323;
+  --business-raised: #2e2e2e;
   --business-rule: #d0d0d02b;
-  --night: #151515;
+  --night: #101010;
   --mobile-ground: var(--business-bg);
   --mobile-secondary: var(--business-secondary);
   background: linear-gradient(
     180deg,
-    #1c1c1c 0%,
-    #1c1c1c 15%,
-    #242424 38%,
-    #191919 63%,
-    #242424 83%,
-    #1c1c1c 100%
+    #141414 0%,
+    #141414 15%,
+    #1d1d1d 38%,
+    #151515 63%,
+    #1d1d1d 83%,
+    #141414 100%
   );
   color: var(--business-text);
 }
 [data-audience='business'] .nav-glass,
 [data-audience='business'] .over-light .nav-glass {
-  background: linear-gradient(145deg, #3c3c3caa, #22222280 55%, #44444475);
+  background: linear-gradient(145deg, #333333aa, #1c1c1c80 55%, #38383875);
   border-color: var(--business-rule);
 }
 [data-audience='business'] .service-scroll {
@@ -29,7 +29,7 @@
 /* Restore the early architectural scene, rendered as neutral graphite. */
 [data-audience='business'] .business-atmosphere {
   background:
-    linear-gradient(180deg, #16161614 0%, #19191955 58%, #1c1c1c 100%),
+    linear-gradient(180deg, #14141430 0%, #14141470 58%, #141414 100%),
     url('/assets/generated/business-architecture.jpg') center / cover no-repeat;
   filter: grayscale(1);
 }
@@ -90,7 +90,7 @@
   border-color: var(--business-rule);
 }
 [data-audience='business'] .app-compact-icon {
-  background: #b778ff14;
+  background: #70adff14;
   color: var(--business-emphasis);
 }
 [data-audience='business'] .pricing-section {
@@ -109,13 +109,13 @@
   border-color: var(--business-emphasis);
 }
 [data-audience='business'] .utility-chip:first-child {
-  background: #f5f2f8;
-  color: #281c36;
-  border-color: #f5f2f8;
+  background: #f2f5fa;
+  color: #14243a;
+  border-color: #f2f5fa;
 }
 [data-audience='business'] .utility-chip:first-child:hover {
-  background: #e4d7f3;
-  border-color: #e4d7f3;
+  background: #d8e8fc;
+  border-color: #d8e8fc;
 }
 [data-audience='business'] .mobile-counter-value {
   color: var(--business-emphasis);
@@ -135,7 +135,7 @@
   border-color: var(--business-rule);
 }
 [data-audience='business'] .mss-step[data-state='current'] .mss-marker {
-  color: #17121f;
+  color: #14243a;
   background: var(--business-emphasis);
   border-color: var(--business-emphasis);
 }
@@ -186,7 +186,7 @@
 }
 [data-audience='business'] .faq-item[open] .faq-plus {
   background: var(--business-emphasis);
-  color: #17121f;
+  color: #14243a;
 }
 [data-audience='business'] .mobile-faq-toggle {
   color: var(--business-copy);
@@ -197,9 +197,9 @@
   background: var(--business-panel);
 }
 [data-audience='business'] .mobile-support > .action {
-  --action-bg: #f5f2f8;
-  --action-ink: #281c36;
-  --action-border: #f5f2f8;
+  --action-bg: #f2f5fa;
+  --action-ink: #14243a;
+  --action-border: #f2f5fa;
   background: var(--action-bg);
   color: var(--action-ink);
   border-color: var(--action-border);
@@ -274,6 +274,6 @@
   outline-color: var(--business-link);
 }
 [data-audience='business'] ::selection {
-  color: #17121f;
-  background: #c58fff;
+  color: #14243a;
+  background: #a4ceff;
 }

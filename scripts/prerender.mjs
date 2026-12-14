@@ -17,7 +17,7 @@ try {
       .replace(/<title>.*?<\/title>/, `<title>${pages[audience].title}</title>`)
       .replace(
         /(<meta\s+name="theme-color"\s+content=")[^"]*(")/,
-        `$1${audience === 'business' ? '#1c1c1c' : '#ffffff'}$2`,
+        `$1${audience === 'business' ? '#141414' : '#ffffff'}$2`,
       )
       .replace(
         /(<meta\s+name="description"\s+content=")[^"]*(")/,

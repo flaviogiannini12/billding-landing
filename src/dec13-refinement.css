@@ -1,12 +1,12 @@
 /* Keep the approved pointer-following reflection; remove travelling arrows. */
 [data-audience='business'] {
-  --business-text: #f5f5f7;
-  --business-copy: #d1d1d6;
-  --business-secondary: #b0aeb9;
-  --business-emphasis: #b778ff;
-  --business-word-accent: #632c9b;
-  --business-link: #c58fff;
-  --business-detail: #d1c9dd;
+  --business-text: #f5f7fa;
+  --business-copy: #d5d9df;
+  --business-secondary: #afb6c0;
+  --business-emphasis: #70adff;
+  --business-word-accent: #70adff;
+  --business-link: #a4ceff;
+  --business-detail: #c4d2e3;
 }
 .nav-links a::after {
   content: none;
@@ -64,8 +64,8 @@
 }
 :root {
   --business-surface:
-    radial-gradient(ellipse at 78% 18%, #6666662b, transparent 65%),
-    linear-gradient(125deg, #101010 0%, #292929 58%, #1c1c1c 100%);
+    radial-gradient(ellipse at 78% 18%, #55555526, transparent 65%),
+    linear-gradient(125deg, #101010 0%, #202020 58%, #141414 100%);
 }
 [data-audience='business'] .hero-assurances,
 [data-audience='business'] .hero-stats .stat > span {
@@ -169,7 +169,7 @@
 }
 [data-audience='business'] .action,
 [data-audience='business'] .featured-plan .action {
-  --action-sheen: #b38bdf70;
+  --action-sheen: #70adff70;
 }
 @media (hover: hover) and (pointer: fine) {
   [data-audience='business'] .action:hover {
@@ -320,6 +320,6 @@
     border-color: #ffffff20;
   }
   [data-audience='business'] .advisor-contact-faces img {
-    border-color: #181629;
+    border-color: #141414;
   }
 }

@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Business grafite e blu — indicazione corrente del 14 dicembre
+
+L'utente ha abbandonato il viola nella palette Business, chiedendo fondo grigio più scuro, scritte chiare e accenti armonizzati sul blu. Base neutra #141414 con gradiente continuo fino a #1d1d1d; pannelli #232323 e header grigio traslucido. Fotografia architettonica conservata con velatura più scura, senza dominanti cromatiche. Parole e accenti #70adff, hover #a4ceff, corpo #d5d9df e secondario #afb6c0. Pro blu notte #173b6d→#10243d, Premium argento #e5e9ef, controlli con inchiostro navy. Riflesso CTA, stati, focus, selezione e contatti coordinati alla stessa palette. Il marchio originale conserva i suoi colori; Privati invariati. Nessun cambio a struttura, testi, prezzi, dimensioni o animazioni.
+
 ## Argento scuro neutro e gradiente continuo — 14 dicembre
 
 Rifiutata la dominante verde dei fondali. Tutti i nuovi grigi di fondo hanno canali RGB identici: #1c1c1c, #242424, #191919; pannelli #272727 e superfici rialzate #333333. Un solo gradiente verticale attraversa l'intera pagina Business, con sezioni, piani esterni, download e footer trasparenti sullo stesso fondale per eliminare gli stacchi tra bande. Header glass e transizione logo usano gradienti grigi neutri; fotografia architettonica conservata con dissolvenza finale #1c1c1c. Accento parole #632c9b e piani già approvati conservati. Privati invariati.

@@ -1,4 +1,13 @@
 /* One Business palette across the full page; Private keeps its approved theme. */
+[data-audience='business'] .italy-cta .action {
+  --action-bg: #f3f6f4;
+  --action-ink: #1c352a;
+  --action-border: #f3f6f4;
+  --action-hover: #dcece2;
+  --action-sheen: #92c9ae70;
+  --action-hover-edge: #92c9ae4a;
+  color: var(--action-ink);
+}
 [data-audience='business'] .italy-cta .italy-frame,
 [data-audience='business'] .italy-cta .italy-photo {
   background: #141414;

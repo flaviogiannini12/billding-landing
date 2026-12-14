@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Mappa Privati rifinita — 14 dicembre
+
+Dopo l'approvazione della mappa Business, l'utente ha chiesto lo stesso affinamento sui Privati. La mappa Privati conserva il proprio capitolo scuro nella landing chiara: fondo inchiostro viola #16121e, luci argento con lieve riflesso lavanda, fusione screen e dissolvenza verticale come nel Business. Ombra locale del copy per mantenerne la leggibilità. Fotografia, inquadratura, tempi, espansione con scroll e CTA restano invariati. Tutte le nuove regole sono circoscritte a data-audience=private; Business invariato.
+
 ## Mappa Business coordinata al verde — 14 dicembre
 
 Richiesta la rimozione della dominante blu/viola della mappa Business. Trattamento CSS dedicato della fotografia esistente: desaturazione, viraggio verde tenue, fusione screen sul fondale neutro #141414 e dissolvenza verticale dei bordi. Ombra del testo anch'essa neutra. Fotografia, inquadratura e animazione restano quelle approvate; nessun asset modificato e mappa Privati invariata.

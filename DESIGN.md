@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Mappa Business coordinata al verde — 14 dicembre
+
+Richiesta la rimozione della dominante blu/viola della mappa Business. Trattamento CSS dedicato della fotografia esistente: desaturazione, viraggio verde tenue, fusione screen sul fondale neutro #141414 e dissolvenza verticale dei bordi. Ombra del testo anch'essa neutra. Fotografia, inquadratura e animazione restano quelle approvate; nessun asset modificato e mappa Privati invariata.
+
 ## Verde eucalipto e bosco, fondi grafite — indicazione corrente
 
 L'utente ha rifiutato il blu, chiedendo ricerca e un verde non lime ispirato, senza copia esatta, al risparmio480€ (#b7d9c8). Confrontate le famiglie Jade/Sage di Radix e le scale green/teal IBM: https://www.radix-ui.com/colors/docs/palette-composition/scales e https://www.ibm.com/design/language/color/. Scelto accento personalizzato eucalipto #92c9ae, più definito del riferimento ma privo della componente gialla del lime; hover #b5dfc7. Pro bosco #234c3e→#16372e, Premium argento neutro #e7e9e8 con inchiostro verde scuro. Il fondo grigio neutro, il gradiente continuo, la fotografia e i Privati restano invariati. Accenti, focus, selezione, chip, piani e riflessi CTA condividono la famiglia verde. Contrasto calcolato: accento sul fondo più chiaro #1d1d1d 8,98:1; testo Pro #d8e9df sul punto chiaro stimato #315c49 6,03:1; secondario Premium5,40:1.

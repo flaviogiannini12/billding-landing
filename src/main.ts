@@ -22,6 +22,7 @@ import './service-scroll.css';
 import './revolut-revision.css';
 import './pricing-revision.css';
 import './dec13-refinement.css';
+import './business-palette.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -98,7 +99,7 @@ const audience: Audience = location.pathname
 document.documentElement.dataset.audience = audience;
 document
   .querySelector('meta[name="theme-color"]')
-  ?.setAttribute('content', audience === 'business' ? '#181629' : '#ffffff');
+  ?.setAttribute('content', audience === 'business' ? '#17121f' : '#ffffff');
 let audienceSwitchArrival = false;
 try {
   const pending = JSON.parse(sessionStorage.getItem('billding-audience-transition') || 'null');

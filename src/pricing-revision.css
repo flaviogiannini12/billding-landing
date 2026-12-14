@@ -1,33 +1,35 @@
-/* Compact tiers in the Business graphite, deep-blue and silver palette. */
+/* Midnight, amethyst and pearl: one purple family, three distinct tiers. */
 .pricing-section [data-plan='basic'] {
   --plan-ground: transparent;
   --plan-ink: var(--business-text);
   --plan-muted: var(--business-copy);
-  --plan-line: #b6ccdf40;
+  --plan-line: #d1c4e038;
   --plan-accent: var(--business-detail);
-  --plan-control: #e3edf4;
-  --plan-control-ink: #242426;
+  --plan-control: #f5f2f8;
+  --plan-control-ink: #281c36;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='pro'] {
-  --plan-ground: #28435c;
-  --plan-ink: var(--business-text);
-  --plan-muted: var(--business-copy);
-  --plan-line: #d1e4f23d;
-  --plan-accent: var(--business-detail);
-  --plan-control: #f0f6fb;
-  --plan-control-ink: #242426;
-  --plan-control-hover: #d5e6f4;
+  --plan-ground:
+    radial-gradient(ellipse at 10% 0%, #9c62d526, transparent 60%),
+    linear-gradient(145deg, #51298b, #351e59);
+  --plan-ink: #fcfaff;
+  --plan-muted: #e0d5ee;
+  --plan-line: #bd9ce54d;
+  --plan-accent: #ded0f1;
+  --plan-control: #f5f2f8;
+  --plan-control-ink: #351e59;
+  --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='premium'] {
-  --plan-ground: #dbe3eb;
-  --plan-ink: #242426;
-  --plan-muted: #505057;
-  --plan-line: #52657d40;
-  --plan-accent: #505057;
-  --plan-control: #263648;
+  --plan-ground: #e9e4ed;
+  --plan-ink: #2b2234;
+  --plan-muted: #5b5065;
+  --plan-line: #65527338;
+  --plan-accent: #655273;
+  --plan-control: #281c36;
   --plan-control-ink: #fff;
-  --plan-control-hover: #405a74;
+  --plan-control-hover: #46305c;
 }
 .pricing-section.has-pricing-revision > .container > .guarantee-card {
   display: none;
@@ -189,9 +191,9 @@
     max-width: none;
     margin: 14px 0 0;
     padding: 16px 18px;
-    border: 1px solid #b6ccdf24;
+    border: 1px solid #d1c4e024;
     border-radius: 12px;
-    background: #d2e5f205;
+    background: #e0d4f205;
     color: #f3f7fb;
     text-align: left;
   }
@@ -271,7 +273,7 @@
     text-align: left;
   }
   .plan-guarantee summary:focus-visible {
-    outline: 2px solid #b6d5f0;
+    outline: 2px solid var(--business-link);
     outline-offset: 3px;
     border-radius: 6px;
   }

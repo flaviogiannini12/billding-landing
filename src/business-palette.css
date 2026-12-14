@@ -1,0 +1,262 @@
+/* One Business palette across the full page; Private keeps its approved theme. */
+[data-audience='business'] {
+  --business-bg: #17121f;
+  --business-panel: #241a31;
+  --business-raised: #2e203d;
+  --business-rule: #d1c4e02b;
+  --night: #100e18;
+  --mobile-ground: var(--business-bg);
+  --mobile-secondary: var(--business-secondary);
+  background: var(--business-bg);
+  color: var(--business-text);
+}
+[data-audience='business'] .nav-glass,
+[data-audience='business'] .over-light .nav-glass {
+  background: linear-gradient(145deg, #38234baa, #21152980 55%, #3f2a5575);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .service-scroll {
+  --service-ground: var(--business-bg);
+}
+[data-audience='business']
+  :is(
+    .press-v2,
+    .how-section,
+    .monitoring-section,
+    .service-directory,
+    .providers-section,
+    .client-section,
+    .expert-section,
+    .faq-section,
+    .mobile-counters
+  ) {
+  background-color: var(--business-bg);
+}
+[data-audience='business'] .service-journey {
+  --journey-ground: var(--business-bg);
+  --journey-rule: var(--business-rule);
+}
+[data-audience='business'] .service-journey .feature-visual {
+  background: var(--business-panel);
+}
+[data-audience='business'] .service-journey .visual-1 {
+  background: #211b2c;
+}
+[data-audience='business'] .service-journey .visual-2 {
+  background: #271b38;
+}
+[data-audience='business'] .monitoring-story {
+  --monitor-surface: var(--business-panel);
+  --monitor-stroke: var(--business-rule);
+  --monitor-quiet: #85748f;
+}
+[data-audience='business'] .client-tile,
+[data-audience='business'] .client-section.has-mobile-review-rail .client-tile {
+  background: var(--business-panel);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .client-section.has-mobile-review-rail .client-tile > strong {
+  color: var(--business-text);
+}
+[data-audience='business'] .client-section.has-mobile-review-rail .client-tile > span:last-child {
+  color: var(--business-copy);
+}
+[data-audience='business'] .mobile-review-controls > a {
+  color: var(--business-copy);
+}
+[data-audience='business'] .mobile-review-controls > a:is(:hover, :focus-visible) {
+  color: var(--business-link);
+}
+[data-audience='business'] .review-portrait-disclosure {
+  color: var(--business-secondary);
+}
+[data-audience='business'] .app-compact {
+  background: var(--business-panel);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .app-compact-icon {
+  background: #b778ff14;
+  color: var(--business-emphasis);
+}
+[data-audience='business'] .pricing-section {
+  background: radial-gradient(ellipse at 50% 0%, #4923711a, transparent 70%), var(--night);
+}
+[data-audience='business'] .service-directory-head > span {
+  color: var(--business-copy);
+}
+[data-audience='business'] .utility-chip {
+  color: var(--business-copy);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .utility-chip:hover {
+  background: var(--business-panel);
+  color: var(--business-text);
+  border-color: var(--business-emphasis);
+}
+[data-audience='business'] .utility-chip:first-child {
+  background: #f5f2f8;
+  color: #281c36;
+  border-color: #f5f2f8;
+}
+[data-audience='business'] .utility-chip:first-child:hover {
+  background: #e4d7f3;
+  border-color: #e4d7f3;
+}
+[data-audience='business'] .mobile-counter-value {
+  color: var(--business-emphasis);
+}
+[data-audience='business'] .mobile-counters dt {
+  color: var(--business-copy);
+}
+[data-audience='business'] .mss-copy h3 {
+  color: var(--business-text);
+}
+[data-audience='business'] .mss-copy p {
+  color: var(--business-copy);
+}
+[data-audience='business'] .mss-marker {
+  color: var(--business-secondary);
+  background: var(--business-panel);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .mss-step[data-state='current'] .mss-marker {
+  color: #17121f;
+  background: var(--business-emphasis);
+  border-color: var(--business-emphasis);
+}
+[data-audience='business'] .mss-connector {
+  background: var(--business-rule);
+}
+[data-audience='business'] .mss-connector > i {
+  background: var(--business-emphasis);
+}
+/* FAQ keeps its disclosure behavior and geometry, now on the Business surface. */
+[data-audience='business'] .faq-section {
+  color: var(--business-text);
+}
+[data-audience='business'] .faq-intro h2,
+[data-audience='business'] .faq-item summary,
+[data-audience='business'] .support-link b,
+[data-audience='business'] .mobile-support h3 {
+  color: var(--business-text);
+}
+[data-audience='business'] .faq-intro h2 span,
+[data-audience='business'] .support-link small {
+  color: var(--business-emphasis);
+}
+[data-audience='business'] .faq-intro > p,
+[data-audience='business'] .faq-answer p,
+[data-audience='business'] .mobile-support > p {
+  color: var(--business-copy);
+}
+[data-audience='business'] .faq-intro .eyebrow,
+[data-audience='business'] .faq-number,
+[data-audience='business'] .support-link .portrait-disclosure {
+  color: var(--business-secondary);
+}
+[data-audience='business'] .faq-item,
+[data-audience='business'] .faq-item:first-child {
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .faq-list .faq-item[open] {
+  background: transparent;
+}
+[data-audience='business'] .faq-plus,
+[data-audience='business'] .faq-item:hover .faq-plus {
+  background: var(--business-raised);
+  color: var(--business-emphasis);
+  border-color: var(--business-rule);
+}
+[data-audience='business'] .faq-item[open] .faq-plus {
+  background: var(--business-emphasis);
+  color: #17121f;
+}
+[data-audience='business'] .mobile-faq-toggle {
+  color: var(--business-copy);
+  border-color: var(--business-rule);
+  background: transparent;
+}
+[data-audience='business'] .mobile-faq-toggle:active {
+  background: var(--business-panel);
+}
+[data-audience='business'] .mobile-support > .action {
+  --action-bg: #f5f2f8;
+  --action-ink: #281c36;
+  --action-border: #f5f2f8;
+  background: var(--action-bg);
+  color: var(--action-ink);
+  border-color: var(--action-border);
+}
+/* The original white wordmark is already included by the shared footer. */
+[data-audience='business'] .footer,
+[data-audience='business'] .asset-credits {
+  background: var(--night);
+  color: var(--business-copy);
+}
+[data-audience='business'] .footer-logo--light {
+  display: none;
+}
+[data-audience='business'] .footer-logo--dark {
+  display: block;
+  width: 92px;
+  height: auto;
+}
+[data-audience='business'] .footer-col-title,
+[data-audience='business'] .mobile-footer-group > summary {
+  color: var(--business-text);
+}
+[data-audience='business'] .footer-brand p,
+[data-audience='business'] .footer-bottom,
+[data-audience='business'] .footer-bottom p {
+  color: var(--business-secondary);
+}
+[data-audience='business'] .footer a {
+  color: var(--business-copy);
+  transition: color 260ms ease;
+}
+[data-audience='business'] .footer a:is(:hover, :focus-visible) {
+  color: var(--business-link);
+}
+[data-audience='business']
+  :is(
+    .footer,
+    .footer-featured,
+    .footer-bottom,
+    .mobile-footer-group,
+    .footer-is-compact .mobile-footer-social
+  ) {
+  border-color: var(--business-rule);
+}
+[data-audience='business'] dialog.mobile-menu[open] {
+  background: var(--business-panel);
+  color: var(--business-text);
+}
+[data-audience='business'] .mobile-menu-start {
+  background: var(--business-raised);
+}
+[data-audience='business'] .help-button {
+  background: var(--business-panel);
+  color: var(--business-emphasis);
+  border-color: var(--business-rule);
+}
+[data-audience='business']
+  :is(
+    .faq-item summary,
+    .mobile-plan-tabs button,
+    .mobile-plan-card,
+    .mobile-guarantee summary,
+    .mobile-faq-toggle,
+    .mobile-footer-group > summary,
+    .mobile-review-controls a,
+    .mobile-review-controls button,
+    .mobile-menu-toggle,
+    .mobile-menu a,
+    .mobile-menu button,
+    .audience-drag
+  ):focus-visible {
+  outline-color: var(--business-link);
+}
+[data-audience='business'] ::selection {
+  color: #17121f;
+  background: #c58fff;
+}

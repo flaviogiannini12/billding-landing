@@ -1,6 +1,16 @@
 # Billding: direzione approvata
 
-## Viola Billding deciso nel Business — indicazione corrente
+## Pro ametista e Business notte — direzione del 14 dicembre
+
+Chiarimento dell'utente: la revisione riguarda l'intera landing Business, non solo il Pro. `business-palette.css` applica la stessa palette a header, fondi, servizi, demo esterne, monitoraggio, recensioni, FAQ, download, consulenza e footer. Base #17121f, pannelli #241a31, superfici rialzate #2e203d, profondità #100e18, bordi #d1c4e02b. FAQ e footer diventano scuri; il footer usa il marchio bianco originale già incluso, con segno viola originale. Anche navigazione e menu mobile, focus, selezione, chip e counter seguono i token. Le demo bianche e il Premium perla mantengono il proprio testo scuro. Struttura, dimensioni, copy e motion restano quelli approvati; Privati invariato.
+
+Verifiche locali: desktop1366×768, card325×411px come prima e fascia di protezione82px interamente visibile dopo l'ancora piani. Nuovo fondale nell'hero, testo di enfasi #b778ff e contatori separati e interamente leggibili. FAQ aperte/chiuse e footer scuri, marchio bianco originale visibile. Mobile390×844: Pro con lo stesso materiale ametista, menu aperto/chiuso funzionante, FAQ e contatti leggibili, footer e focus coordinati, nessun overflow o errore console osservato. Controllo Privati: hero bianco, accento #632c9b, FAQ/footer chiari e marchio scuro invariati. Sul punto più chiaro Pro stimato #5c3196: titolo8,68:1, corpo6,39:1; Premium perla: titolo12,15:1 e corpo6,04:1. Lo stato completato dei passaggi e i valori del risparmio conservano il verde semantico. Theme-color Business #17121f.
+
+L'utente ha dato carta bianca sulla palette, rifiutando il Pro blu e chiedendo Business scuro con fondale atmosferico vicino al riferimento Revolut, nella famiglia del viola, con accenti netti come nei Privati. Il fondale Business è notte/prugna (#100e18/#261b33/#16111e) con una luce ampia #60358a33, priva di linee o immagini. Lo stesso token serve alla transizione del logo, conservandone il raccordo. Le parole evidenziate usano viola #b778ff e hover #c58fff; il corpo resta leggibile e il verde funzionale è conservato.
+
+Il Pro usa ametista profondo, gradiente #51298b→#351e59 con luce discreta, testo #fcfaff e secondario #e0d5ee. Basic resta a contorno; Premium diventa perla #e9e4ed con inchiostro prugna. Controlli, bordi e riflesso dei pulsanti condividono la stessa famiglia cromatica: eliminati gli azzurri di card, pulsanti e hover. Nessuna modifica a dimensioni, prezzi, copy, ordine dei contenuti o movimento. Privati chiaro conservato. I token dei piani alimentano sia le card desktop sia quelle mobili.
+
+## Viola Billding deciso nel Business — revisione precedente
 
 L'utente ha scelto esplicitamente «Viola Billding più deciso e saturo, adatto al fondo scuro» per le parole evidenziate. Accento #aa73ff su azienda, perfetto, titoli di sezione, servizi e le tue utenze; hover dei link #b784ff con maggior margine di contrasto sul glass. Il primo supera4,75:1 sul punto chiaro #292337 e5,57:1 sul fondo #181629. I corpi restano chiari e neutri, il verde resta semantico; testi dei piani, dettagli dei passaggi e superfici chiare conservano i colori leggibili già impostati. Lo sfondo approvato e la geometria restano invariati. La direzione neutra senza colore è stata rifiutata.
 

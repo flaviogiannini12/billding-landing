@@ -3,9 +3,9 @@
   --business-text: #f5f5f7;
   --business-copy: #d1d1d6;
   --business-secondary: #b0aeb9;
-  --business-emphasis: #aa73ff;
-  --business-link: #b784ff;
-  --business-detail: #c7c7cc;
+  --business-emphasis: #b778ff;
+  --business-link: #c58fff;
+  --business-detail: #d1c9dd;
 }
 .nav-links a::after {
   content: none;
@@ -63,8 +63,8 @@
 }
 :root {
   --business-surface:
-    radial-gradient(ellipse at 82% 18%, #45314f65, transparent 70%),
-    linear-gradient(125deg, #12121f 0%, #292337 55%, #171521 100%);
+    radial-gradient(ellipse at 78% 18%, #60358a33, transparent 65%),
+    linear-gradient(125deg, #100e18 0%, #261b33 58%, #16111e 100%);
 }
 [data-audience='business'] .hero-assurances,
 [data-audience='business'] .hero-stats .stat > span {
@@ -168,7 +168,7 @@
 }
 [data-audience='business'] .action,
 [data-audience='business'] .featured-plan .action {
-  --action-sheen: #7eafcf88;
+  --action-sheen: #b38bdf70;
 }
 @media (hover: hover) and (pointer: fine) {
   [data-audience='business'] .action:hover {

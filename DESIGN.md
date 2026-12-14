@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Prova viola identico ai Privati — 14 dicembre
+
+Su richiesta esplicita, le parole accentate Business usano esattamente #632c9b, identico ai Privati: hero, servizi e titoli di sezione, incluse FAQ. Il token --business-word-accent separa questa prova dai colori funzionali di link, focus, controlli e stati. Fondi e piani restano quelli della revisione completa. È una prova visiva: questa tinta scura ha contrasto inferiore sul fondale Business rispetto al precedente accento luminoso.
+
 ## Pro ametista e Business notte — direzione del 14 dicembre
 
 Chiarimento dell'utente: la revisione riguarda l'intera landing Business, non solo il Pro. `business-palette.css` applica la stessa palette a header, fondi, servizi, demo esterne, monitoraggio, recensioni, FAQ, download, consulenza e footer. Base #17121f, pannelli #241a31, superfici rialzate #2e203d, profondità #100e18, bordi #d1c4e02b. FAQ e footer diventano scuri; il footer usa il marchio bianco originale già incluso, con segno viola originale. Anche navigazione e menu mobile, focus, selezione, chip e counter seguono i token. Le demo bianche e il Premium perla mantengono il proprio testo scuro. Struttura, dimensioni, copy e motion restano quelli approvati; Privati invariato.

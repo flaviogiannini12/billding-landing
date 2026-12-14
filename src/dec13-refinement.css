@@ -4,6 +4,7 @@
   --business-copy: #d1d1d6;
   --business-secondary: #b0aeb9;
   --business-emphasis: #b778ff;
+  --business-word-accent: #632c9b;
   --business-link: #c58fff;
   --business-detail: #d1c9dd;
 }
@@ -75,15 +76,15 @@
   color: var(--business-text);
 }
 [data-audience='business'] .hero-business h1 em {
-  color: var(--business-emphasis);
-  -webkit-text-fill-color: var(--business-emphasis);
+  color: var(--business-word-accent);
+  -webkit-text-fill-color: var(--business-word-accent);
 }
 [data-audience='business'] .hero-business .hero-description {
   color: var(--business-copy);
 }
 [data-audience='business'] .service-scroll {
   --service-ink: var(--business-text);
-  --service-accent: var(--business-emphasis);
+  --service-accent: var(--business-word-accent);
   --service-separator: var(--business-secondary);
 }
 [data-audience='business'] :is(.press-v2, .how-section, .pricing-section) .section-heading h2,
@@ -97,7 +98,7 @@
 [data-audience='business'] .client-copy h2 span,
 [data-audience='business'] .monitoring-copy h2 span,
 [data-audience='business'] .advisor-copy h2 span {
-  color: var(--business-emphasis);
+  color: var(--business-word-accent);
 }
 [data-audience='business'] :is(.press-v2, .how-section, .providers-section) .section-heading > p,
 [data-audience='business'] .feature-copy > p,

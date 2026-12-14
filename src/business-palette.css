@@ -140,7 +140,9 @@
 [data-audience='business'] .mobile-support h3 {
   color: var(--business-text);
 }
-[data-audience='business'] .faq-intro h2 span,
+[data-audience='business'] .faq-intro h2 span {
+  color: var(--business-word-accent);
+}
 [data-audience='business'] .support-link small {
   color: var(--business-emphasis);
 }

@@ -1,12 +1,12 @@
 /* Keep the approved pointer-following reflection; remove travelling arrows. */
 [data-audience='business'] {
-  --business-text: #f5f7fa;
-  --business-copy: #d5d9df;
-  --business-secondary: #afb6c0;
-  --business-emphasis: #70adff;
-  --business-word-accent: #70adff;
-  --business-link: #a4ceff;
-  --business-detail: #c4d2e3;
+  --business-text: #f5f8f6;
+  --business-copy: #d7ddd9;
+  --business-secondary: #b3bdb7;
+  --business-emphasis: #92c9ae;
+  --business-word-accent: #92c9ae;
+  --business-link: #b5dfc7;
+  --business-detail: #cadbd1;
 }
 .nav-links a::after {
   content: none;
@@ -169,7 +169,7 @@
 }
 [data-audience='business'] .action,
 [data-audience='business'] .featured-plan .action {
-  --action-sheen: #70adff70;
+  --action-sheen: #92c9ae70;
 }
 @media (hover: hover) and (pointer: fine) {
   [data-audience='business'] .action:hover {

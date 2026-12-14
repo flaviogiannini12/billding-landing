@@ -90,7 +90,7 @@
   border-color: var(--business-rule);
 }
 [data-audience='business'] .app-compact-icon {
-  background: #70adff14;
+  background: #92c9ae14;
   color: var(--business-emphasis);
 }
 [data-audience='business'] .pricing-section {
@@ -109,13 +109,13 @@
   border-color: var(--business-emphasis);
 }
 [data-audience='business'] .utility-chip:first-child {
-  background: #f2f5fa;
-  color: #14243a;
-  border-color: #f2f5fa;
+  background: #f3f6f4;
+  color: #1c352a;
+  border-color: #f3f6f4;
 }
 [data-audience='business'] .utility-chip:first-child:hover {
-  background: #d8e8fc;
-  border-color: #d8e8fc;
+  background: #dcece2;
+  border-color: #dcece2;
 }
 [data-audience='business'] .mobile-counter-value {
   color: var(--business-emphasis);
@@ -135,7 +135,7 @@
   border-color: var(--business-rule);
 }
 [data-audience='business'] .mss-step[data-state='current'] .mss-marker {
-  color: #14243a;
+  color: #1c352a;
   background: var(--business-emphasis);
   border-color: var(--business-emphasis);
 }
@@ -186,7 +186,7 @@
 }
 [data-audience='business'] .faq-item[open] .faq-plus {
   background: var(--business-emphasis);
-  color: #14243a;
+  color: #1c352a;
 }
 [data-audience='business'] .mobile-faq-toggle {
   color: var(--business-copy);
@@ -197,9 +197,9 @@
   background: var(--business-panel);
 }
 [data-audience='business'] .mobile-support > .action {
-  --action-bg: #f2f5fa;
-  --action-ink: #14243a;
-  --action-border: #f2f5fa;
+  --action-bg: #f3f6f4;
+  --action-ink: #1c352a;
+  --action-border: #f3f6f4;
   background: var(--action-bg);
   color: var(--action-ink);
   border-color: var(--action-border);
@@ -274,6 +274,6 @@
   outline-color: var(--business-link);
 }
 [data-audience='business'] ::selection {
-  color: #14243a;
-  background: #a4ceff;
+  color: #1c352a;
+  background: #b5dfc7;
 }

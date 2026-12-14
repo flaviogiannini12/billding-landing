@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Verde eucalipto e bosco, fondi grafite — indicazione corrente
+
+L'utente ha rifiutato il blu, chiedendo ricerca e un verde non lime ispirato, senza copia esatta, al risparmio480€ (#b7d9c8). Confrontate le famiglie Jade/Sage di Radix e le scale green/teal IBM: https://www.radix-ui.com/colors/docs/palette-composition/scales e https://www.ibm.com/design/language/color/. Scelto accento personalizzato eucalipto #92c9ae, più definito del riferimento ma privo della componente gialla del lime; hover #b5dfc7. Pro bosco #234c3e→#16372e, Premium argento neutro #e7e9e8 con inchiostro verde scuro. Il fondo grigio neutro, il gradiente continuo, la fotografia e i Privati restano invariati. Accenti, focus, selezione, chip, piani e riflessi CTA condividono la famiglia verde. Contrasto calcolato: accento sul fondo più chiaro #1d1d1d 8,98:1; testo Pro #d8e9df sul punto chiaro stimato #315c49 6,03:1; secondario Premium5,40:1.
+
 ## Business grafite e blu — indicazione corrente del 14 dicembre
 
 L'utente ha abbandonato il viola nella palette Business, chiedendo fondo grigio più scuro, scritte chiare e accenti armonizzati sul blu. Base neutra #141414 con gradiente continuo fino a #1d1d1d; pannelli #232323 e header grigio traslucido. Fotografia architettonica conservata con velatura più scura, senza dominanti cromatiche. Parole e accenti #70adff, hover #a4ceff, corpo #d5d9df e secondario #afb6c0. Pro blu notte #173b6d→#10243d, Premium argento #e5e9ef, controlli con inchiostro navy. Riflesso CTA, stati, focus, selezione e contatti coordinati alla stessa palette. Il marchio originale conserva i suoi colori; Privati invariati. Nessun cambio a struttura, testi, prezzi, dimensioni o animazioni.

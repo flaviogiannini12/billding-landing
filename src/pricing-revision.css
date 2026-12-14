@@ -1,35 +1,35 @@
-/* Graphite, midnight blue and silver: one Business palette, three clear tiers. */
+/* Graphite, forest and silver: a calm green palette, without lime. */
 .pricing-section [data-plan='basic'] {
   --plan-ground: transparent;
   --plan-ink: var(--business-text);
   --plan-muted: var(--business-copy);
-  --plan-line: #c4d2e338;
+  --plan-line: #cadbd138;
   --plan-accent: var(--business-detail);
-  --plan-control: #f2f5fa;
-  --plan-control-ink: #14243a;
+  --plan-control: #f3f6f4;
+  --plan-control-ink: #1c352a;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='pro'] {
   --plan-ground:
-    radial-gradient(ellipse at 10% 0%, #609fff26, transparent 60%),
-    linear-gradient(145deg, #173b6d, #10243d);
-  --plan-ink: #f7fbff;
-  --plan-muted: #d3e2f5;
-  --plan-line: #95bbef4d;
-  --plan-accent: #c2d9f7;
-  --plan-control: #f2f5fa;
-  --plan-control-ink: #10243d;
+    radial-gradient(ellipse at 10% 0%, #8ac4a526, transparent 60%),
+    linear-gradient(145deg, #234c3e, #16372e);
+  --plan-ink: #f5fbf7;
+  --plan-muted: #d8e9df;
+  --plan-line: #91c6aa4d;
+  --plan-accent: #c7e2d3;
+  --plan-control: #f3f6f4;
+  --plan-control-ink: #16372e;
   --plan-control-hover: #ffffff;
 }
 .pricing-section [data-plan='premium'] {
-  --plan-ground: #e5e9ef;
-  --plan-ink: #202a36;
-  --plan-muted: #4c596b;
-  --plan-line: #52657b38;
-  --plan-accent: #52657b;
-  --plan-control: #14243a;
+  --plan-ground: #e7e9e8;
+  --plan-ink: #26342e;
+  --plan-muted: #506157;
+  --plan-line: #5c706338;
+  --plan-accent: #5c7063;
+  --plan-control: #1c352a;
   --plan-control-ink: #fff;
-  --plan-control-hover: #254568;
+  --plan-control-hover: #305742;
 }
 .pricing-section.has-pricing-revision > .container > .guarantee-card {
   display: none;
@@ -191,9 +191,9 @@
     max-width: none;
     margin: 14px 0 0;
     padding: 16px 18px;
-    border: 1px solid #c4d2e324;
+    border: 1px solid #cadbd124;
     border-radius: 12px;
-    background: #d4e4f205;
+    background: #d4e8db05;
     color: #f3f7fb;
     text-align: left;
   }

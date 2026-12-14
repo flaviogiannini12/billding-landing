@@ -1,5 +1,9 @@
 # Billding: direzione approvata
 
+## Argento scuro neutro e gradiente continuo — 14 dicembre
+
+Rifiutata la dominante verde dei fondali. Tutti i nuovi grigi di fondo hanno canali RGB identici: #1c1c1c, #242424, #191919; pannelli #272727 e superfici rialzate #333333. Un solo gradiente verticale attraversa l'intera pagina Business, con sezioni, piani esterni, download e footer trasparenti sullo stesso fondale per eliminare gli stacchi tra bande. Header glass e transizione logo usano gradienti grigi neutri; fotografia architettonica conservata con dissolvenza finale #1c1c1c. Accento parole #632c9b e piani già approvati conservati. Privati invariati.
+
 ## Fondali grafite e fotografia architettonica — 14 dicembre
 
 L'utente ha approvato definitivamente #632c9b sulle parole Business, identico ai Privati, chiedendo poi un fondale scuro di un'altra famiglia cromatica e una fotografia nello stile delle prime versioni. Ripristinato l'asset originale generato `business-architecture.jpg` nell'hero, reso grafite con filtro CSS grayscale e velatura inferiore per la leggibilità dei contatori. Base antracite #171b1a, pannelli #222827, superfici rialzate #2c3331, profondità #101413 e header glass nella stessa famiglia. Fondali di pagina e monitoraggio coordinati. Il token del fondale per il viaggio del logo passa al gradiente grafite; il reveal finale introduce la fotografia. Testi accentati #632c9b, palette dei piani, copy, dimensioni e motion approvati conservati; Privati invariati.

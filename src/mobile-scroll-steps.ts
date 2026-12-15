@@ -12,9 +12,9 @@ const bellIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path 
 
 function artworks() {
   return [
-    `<div class="mss-art mss-file"><div class="mss-document-head"><span class="mss-file-icon">${documentIcon}</span><strong>bolletta-luce.pdf</strong><span class="mss-done">${checkIcon}</span></div><div class="mss-document-lines"><i></i><i></i></div><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl><div class="mss-result">${checkIcon}<span>Dati letti. Al confronto pensiamo noi.</span></div></div>`,
-    `<div class="mss-art mss-offers"><div class="mss-offers-heading"><strong>8 offerte migliorative</strong><span>Risparmio stimato</span></div><div class="mss-offer-row"><img src="/assets/enel.jI6XDgNT.svg" alt=""><div><strong>502 <small>€</small></strong><span>all’anno</span></div></div><div class="mss-offer-row"><img src="/assets/eon.haC3O3VG.png" alt=""><div><strong>438 <small>€</small></strong><span>all’anno</span></div></div><p class="mss-offer-note">Sui tuoi consumi. Il cambio, solo se approvi.</p></div>`,
-    `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>La tariffa sta cambiando.</strong><p>Ti avvisiamo in tempo per valutare una nuova offerta.</p></div></div><div class="mss-result">${checkIcon}<span>Decidi tu se cambiare.</span></div></div>`,
+    `<div class="mss-art mss-file"><div class="mss-document-head"><span class="mss-file-icon">${documentIcon}</span><strong>La tua bolletta</strong><span class="mss-done">${checkIcon}</span></div><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl></div>`,
+    `<div class="mss-art mss-offers"><div class="mss-offers-heading"><strong>Risparmio annuo stimato</strong></div><div class="mss-offer-row"><img src="/assets/enel.jI6XDgNT.svg" alt=""><div><strong>502 <small>€</small></strong><span>all’anno</span></div></div></div>`,
+    `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>Ti avvisiamo prima dei rincari.</strong></div></div></div>`,
   ];
 }
 /** A natural vertical sequence retains previous steps; motion traces its connectors. */

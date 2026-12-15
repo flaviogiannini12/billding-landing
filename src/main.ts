@@ -24,6 +24,7 @@ import './pricing-revision.css';
 import './dec13-refinement.css';
 import './business-palette.css';
 import './mobile-release.css';
+import './mobile-italy-refinement.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -84,6 +85,7 @@ import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { initMobileServices } from './mobile-services';
+import { initMobileBusinessItaly } from './mobile-business-italy';
 import { sitePath } from './site-path';
 import { compactMobileMedia } from './media';
 import { arriveMobileAudience } from './mobile-audience-transition';
@@ -188,6 +190,7 @@ initMobileExperience();
 initMobileProductHero();
 initMobileCounters(audience);
 initMobileServices();
+initMobileBusinessItaly(audience);
 initMobileReview();
 initFaqMotion();
 initMobilePricing();

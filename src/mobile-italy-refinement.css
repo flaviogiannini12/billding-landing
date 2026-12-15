@@ -1,0 +1,163 @@
+.mobile-business-italy {
+  display: none;
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .mobile-business-italy {
+    display: block;
+    position: relative;
+    background: #141414;
+    color: #f5f8f6;
+    overflow-anchor: none;
+  }
+  .mobile-italy-sticky {
+    position: relative;
+    height: max(580px, 85svh);
+    overflow: clip;
+  }
+  .mobile-italy-frame {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    isolation: isolate;
+    overflow: hidden;
+    background: #07090d;
+    clip-path: inset(24px 20px round 24px);
+  }
+  .mobile-italy-atmosphere {
+    position: absolute;
+    inset: -30px;
+    background:
+      linear-gradient(180deg, #080a0de6, #080a0d70 60%, #080a0dc4),
+      url('/assets/italy-night-1920.jpg') 55% center / cover;
+    filter: blur(24px);
+    opacity: 0.7;
+  }
+  .mobile-italy-frame picture {
+    position: absolute;
+    top: 32%;
+    left: -25%;
+    width: 150%;
+  }
+  .mobile-italy-photo {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mobile-italy-frame figcaption {
+    position: absolute;
+    z-index: 1;
+    inset: 20% 28px auto;
+    text-align: center;
+  }
+  .mobile-italy-frame h2 {
+    margin: 0;
+    color: #f5f8f6;
+    font-size: clamp(26px, 7.3vw, 34px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px #000000a6;
+  }
+  .mobile-italy-frame h2 strong {
+    color: #a4d5ba;
+    font-weight: 580;
+  }
+  .mobile-business-italy.is-scroll-scene {
+    height: 240svh;
+  }
+  .is-scroll-scene .mobile-italy-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .has-mobile-scroll-steps .mss-step {
+    padding-bottom: 104px;
+  }
+  .has-mobile-scroll-steps .mss-step:last-child {
+    padding-bottom: 0;
+  }
+  .has-mobile-scroll-steps .mss-connector {
+    height: 56px;
+    bottom: 20px;
+  }
+  .has-mobile-scroll-steps .mss-copy h3 {
+    margin-bottom: 8px;
+  }
+  .has-mobile-scroll-steps .mss-copy p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .has-mobile-scroll-steps .mss-stage {
+    width: calc(100% - 16px);
+    max-width: 340px;
+    justify-self: center;
+    margin-top: 18px;
+  }
+  .has-mobile-scroll-steps .mss-art {
+    padding: 18px;
+    border: 1px solid #5360780e;
+  }
+  .has-mobile-scroll-steps .mss-file dl {
+    margin-top: 20px;
+  }
+  .has-mobile-scroll-steps .mss-file dd {
+    font-size: 22px;
+  }
+  .has-mobile-scroll-steps .mss-file dt {
+    font-size: 12px;
+  }
+  .has-mobile-scroll-steps .mss-offers-heading {
+    padding-bottom: 12px;
+  }
+  .has-mobile-scroll-steps .mss-offers-heading strong {
+    font-size: 14px;
+  }
+  .has-mobile-scroll-steps .mss-offer-row {
+    padding: 12px 0 0;
+  }
+  .has-mobile-scroll-steps .mss-offer-row strong {
+    font-size: 28px;
+  }
+  .has-mobile-scroll-steps .mss-notification {
+    margin-top: 18px;
+  }
+  .has-mobile-scroll-steps .mss-notification strong {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps .mss-art {
+    color: #edf3ef;
+    background: linear-gradient(145deg, #282d2a, #202422);
+    border-color: #ffffff10;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps :is(.mss-file dt, .mss-offer-row span) {
+    color: #b4c0b9;
+  }
+  [data-audience='business']
+    .has-mobile-scroll-steps
+    :is(.mss-file-icon, .mss-bell, .mss-done, .mss-watch-status, .mss-offer-row strong) {
+    color: #a4d5ba;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps .mss-status-dot {
+    background: #a4d5ba;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row {
+    border-color: #ffffff16;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img {
+    opacity: 0.5;
+  }
+}
+@media (width >= 600px) and (width < 1024px) and (height < 600px) {
+  .mobile-italy-frame picture {
+    width: 80%;
+    left: 10%;
+    top: 26%;
+  }
+  .mobile-italy-frame figcaption {
+    top: 16%;
+  }
+}

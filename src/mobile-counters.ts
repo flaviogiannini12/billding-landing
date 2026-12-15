@@ -4,6 +4,7 @@ import { button, onboarding } from './ui';
 
 /** A visible, pausable count. Its clock only runs while the whole band can be read. */
 export function initMobileCounters(audience: Audience) {
+  if (audience === 'business') return;
   const hero = document.querySelector<HTMLElement>('.hero');
   if (!hero) return;
   const compact = matchMedia(compactMobileMedia);

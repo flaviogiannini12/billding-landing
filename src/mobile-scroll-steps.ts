@@ -34,7 +34,6 @@ export function initMobileScrollSteps() {
   if (!section || !container || !source) return;
   const steps = [...source.querySelectorAll<HTMLElement>('.journey-step')].map((step) => ({
     href: step.querySelector('a')?.getAttribute('href') || '#come-funziona',
-    cta: step.querySelector('a')?.textContent?.trim() || 'Scopri di più',
     title: step.dataset.mobileTitle || step.querySelector('h3')?.textContent?.trim() || '',
     body:
       step.dataset.mobileBody || step.querySelector('.feature-copy > p')?.textContent?.trim() || '',
@@ -60,13 +59,15 @@ export function initMobileScrollSteps() {
           escapeText(step.body) +
           '</p></div><div class="mss-stage">' +
           localizeMarkup(visuals[index]) +
-          '</div><a class="mss-secondary-action" href="' +
+          '</div><a class="action mss-secondary-action" href="' +
           (index === 2 && document.querySelector('#prezzi') ? '#prezzi' : step.href) +
-          '">' +
+          '"><span class="action-label">' +
           escapeText(
-            index === 2 && document.querySelector('#prezzi') ? 'Scopri i piani' : step.cta,
+            index === 2 && document.querySelector('#prezzi')
+              ? 'Scopri i piani'
+              : 'Analizza bolletta',
           ) +
-          '</a></li>',
+          '</span></a></li>',
       )
       .join('') +
     '</ol>';

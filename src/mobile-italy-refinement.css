@@ -34,23 +34,26 @@
   }
   .mobile-italy-frame picture {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 58%;
+    left: 50%;
+    width: 210%;
+    aspect-ratio: 1.5;
+    transform: translate(-58%, -50%);
   }
   .mobile-italy-photo {
     display: block;
     width: 100%;
     max-width: none;
-    height: 140%;
+    height: 100%;
     object-fit: cover;
-    object-position: 60% top;
-    transform-origin: 60% 25%;
+    object-position: 59% center;
+    transform-origin: center;
+    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
   }
   .mobile-italy-frame figcaption {
     position: absolute;
     z-index: 1;
-    inset: 20% 28px auto;
+    inset: auto 24px 12%;
     text-align: center;
   }
   .mobile-italy-frame h2 {
@@ -61,7 +64,9 @@
     line-height: 1.18;
     letter-spacing: -0.035em;
     text-wrap: balance;
-    text-shadow: 0 2px 18px #000000a6;
+    text-shadow:
+      0 2px 16px #000,
+      0 1px 3px #000;
   }
   .mobile-italy-frame h2 strong {
     color: #a4d5ba;
@@ -209,12 +214,16 @@
 }
 @media (width >= 600px) and (width < 1024px) and (height < 600px) {
   .mobile-italy-frame picture {
-    width: 100%;
-    left: 0;
-    top: 0;
+    width: 135%;
+    left: 50%;
+    top: 50%;
   }
   .mobile-italy-frame figcaption {
-    top: 16%;
+    top: auto;
+    bottom: 8%;
+  }
+  .mobile-italy-frame h2 {
+    font-size: 24px;
   }
 }
 
@@ -249,26 +258,76 @@
 }
 
 @media (width < 768px), (width < 1024px) and (height < 600px) {
-  .mss-secondary-action {
-    display: inline-flex;
-    justify-self: start;
-    align-items: center;
+  .mss-step .action.mss-secondary-action {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 20px 0 0;
+    min-width: 180px;
+    max-width: 100%;
+  }
+  .pricing-section .mobile-plan-card .action.mobile-plan-action {
     justify-content: center;
-    min-height: 44px;
-    margin: 20px 0 0 42px;
-    padding: 10px 20px;
-    border: 1px solid currentColor;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    margin-top: auto;
+    border: 1px solid var(--plan-control);
     border-radius: 999px;
-    color: #632c9b;
+    background: var(--plan-control);
+    color: var(--plan-control-ink);
+  }
+}
+
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .mobile-italy-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, #05080b38 60%, #05080bd9 100%);
+  }
+  [data-audience] dialog.mobile-menu[open] {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+    background: var(--drawer-ground);
+    color: var(--drawer-ink);
+    -webkit-backdrop-filter: blur(32px) saturate(1.2);
+    backdrop-filter: blur(32px) saturate(1.2);
+  }
+  [data-audience='private'] .mobile-menu {
+    --drawer-ground: #f9f6fce0;
+    --drawer-ink: #3a284d;
+  }
+  [data-audience='business'] .mobile-menu {
+    --drawer-ground: #171c19d4;
+    --drawer-ink: #f3f6f4;
+  }
+  [data-audience] .mobile-menu::backdrop {
+    background: #00000020;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation: mobile-sidebar-dim 240ms ease both;
+  }
+  [data-audience] .mobile-menu.is-closing::backdrop {
+    animation: none;
+  }
+  [data-audience]
+    .mobile-menu
+    :is(.mobile-menu-start, .mobile-menu-links, .mobile-menu-login, .mobile-menu-close) {
+    color: var(--drawer-ink);
+  }
+  [data-audience] .mobile-menu-close {
     background: transparent;
-    font-size: 14px;
-    text-decoration: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
   }
-  [data-audience='business'] .mss-secondary-action {
-    color: #a4d5ba;
+  [data-audience] .mobile-menu-close:focus:not(:focus-visible) {
+    outline: none;
   }
-  .mss-secondary-action:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+  .client-section.has-mobile-review-rail .client-wall.is-looping {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
   }
 }

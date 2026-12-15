@@ -96,6 +96,11 @@ export function initMobileNavigation() {
     document.body.style.width = '100%';
     document.body.style.overflow = 'hidden';
     menu.showModal();
+    // Initial focus belongs to the dialog; keyboard Tab still shows focus on controls.
+    if (compact.matches) {
+      menu.tabIndex = -1;
+      menu.focus({ preventScroll: true });
+    }
     trigger.setAttribute('aria-expanded', 'true');
   });
 

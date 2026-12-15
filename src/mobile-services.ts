@@ -46,9 +46,8 @@ export function initMobileServices() {
   const measure = () => {
     const height = frame.offsetHeight;
     const distance = Math.max(1, section.offsetHeight - height);
-    target = clamp(
-      (height * 0.1 - section.getBoundingClientRect().top) / (distance + height * 0.1),
-    );
+    const lead = innerHeight * 0.58;
+    target = clamp((lead - section.getBoundingClientRect().top) / (distance + lead));
   };
   const paint = () =>
     ink.forEach((word, i) => {

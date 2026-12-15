@@ -30,12 +30,23 @@ export function initMobileServices() {
       word.style.removeProperty('transform');
       word.style.removeProperty('opacity');
     });
-  const measure = () => {
-    const height = frame.offsetHeight;
-    const distance = Math.max(1, section.offsetHeight - height);
-    target = clamp(
-      (height * 0.1 - section.getBoundingClientRect().top) / (distance + height * 0.1),
+  const fitPairs = () => {
+    if (!mounted) return;
+    const available = board.clientWidth * 0.98;
+    pairs.forEach(({ pair }) => {
+      pair.style.fontSize = '64px';
+    });
+    const sizes = pairs.map(({ pair }) =>
+      Math.min(84, (64 * available) / Math.max(1, pair.getBoundingClientRect().width)),
     );
+    pairs.forEach(({ pair }, i) => {
+      pair.style.fontSize = `${sizes[i]}px`;
+    });
+  };
+  const measure = () => {
+    // Reveal while the compact block enters the viewport, without a pinned empty canvas.
+    const distance = Math.max(180, frame.offsetHeight * 0.78);
+    target = clamp((innerHeight * 0.78 - section.getBoundingClientRect().top) / distance);
   };
   const paint = () =>
     ink.forEach((word, i) => {
@@ -77,6 +88,7 @@ export function initMobileServices() {
     }
     active = compact.matches && !reduced.matches && innerHeight >= 600;
     section.classList.toggle('mobile-services-active', active);
+    fitPairs();
     if (active) {
       measure();
       if (!wasActive) current = target;
@@ -88,7 +100,10 @@ export function initMobileServices() {
   reduced.addEventListener('change', sync);
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', sync, { passive: true });
-  document.fonts.ready.then(schedule);
+  document.fonts.ready.then(() => {
+    fitPairs();
+    schedule();
+  });
   document.querySelector('#mobile-navigation')?.addEventListener('close', schedule);
   addEventListener('pagehide', () => cancelAnimationFrame(raf));
   addEventListener('pageshow', sync);

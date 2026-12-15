@@ -18,7 +18,11 @@ export function initMobileNavigation() {
     if (compact.matches) document.querySelector('.nav-glass')?.prepend(trigger);
     else triggerOrigin.after(trigger);
     if (menuLogo && originalLogo)
-      menuLogo.src = compact.matches ? sitePath('assets/billding-brand-light.svg') : originalLogo;
+      menuLogo.src = compact.matches
+        ? sitePath(
+            `assets/billding-brand${document.documentElement.dataset.audience === 'business' ? '-light' : ''}.svg`,
+          )
+        : originalLogo;
   };
   compact.addEventListener('change', placeTrigger);
   placeTrigger();

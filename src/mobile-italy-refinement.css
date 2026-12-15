@@ -28,42 +28,55 @@
     inset: -30px;
     background:
       linear-gradient(180deg, #080a0de6, #080a0d70 60%, #080a0dc4),
-      url('/assets/italy-night-1920.jpg') 55% center / cover;
+      url('/assets/italy-night-1920.jpg') 55% 22% / cover;
     filter: blur(24px);
     opacity: 0.7;
   }
   .mobile-italy-frame picture {
     position: absolute;
-    top: 32%;
+    top: 26%;
     left: -25%;
     width: 150%;
+    aspect-ratio: 1.75;
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, transparent, #000 5%, #000 80%, transparent);
   }
   .mobile-italy-photo {
     display: block;
     width: 100%;
     max-width: none;
     height: auto;
-    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
   }
   .mobile-italy-frame figcaption {
     position: absolute;
     z-index: 1;
-    inset: 20% 28px auto;
+    inset: 12% 20px auto;
     text-align: center;
   }
   .mobile-italy-frame h2 {
     margin: 0;
     color: #f5f8f6;
-    font-size: clamp(26px, 7.3vw, 34px);
-    font-weight: 500;
-    line-height: 1.18;
+    font-size: clamp(32px, 9vw, 40px);
+    font-weight: 550;
+    line-height: 1.1;
     letter-spacing: -0.035em;
     text-wrap: balance;
     text-shadow: 0 2px 18px #000000a6;
   }
   .mobile-italy-frame h2 strong {
+    display: block;
     color: #a4d5ba;
+    font-size: clamp(34px, 10.2vw, 46px);
     font-weight: 580;
+  }
+  .mobile-italy-frame h2 span {
+    display: block;
+    margin-top: 6px;
+    color: #f5f8f6;
+    -webkit-text-fill-color: currentColor;
+  }
+  .is-scroll-scene .mobile-italy-frame figcaption {
+    opacity: 0;
   }
   .mobile-business-italy.is-scroll-scene {
     height: 240svh;
@@ -116,7 +129,10 @@
     font-size: 14px;
   }
   .has-mobile-scroll-steps .mss-offer-row {
-    padding: 12px 0 0;
+    padding: 12px 0;
+  }
+  .has-mobile-scroll-steps .mss-offer-row:last-child {
+    padding-bottom: 0;
   }
   .has-mobile-scroll-steps .mss-offer-row strong {
     font-size: 28px;
@@ -149,6 +165,48 @@
   }
   [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img {
     opacity: 0.5;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='private'] dialog.mobile-menu[open] {
+    color: #2c2038;
+    background: linear-gradient(120deg, #fcfaffbf, #f3edf9a8);
+    border-color: #ffffffb3;
+    box-shadow:
+      12px 0 48px #29143e12,
+      inset -1px 0 0 #ffffff66;
+    scrollbar-color: #632c9b40 transparent;
+  }
+  [data-audience='private'] .mobile-menu::backdrop {
+    background: #29143e14;
+  }
+  [data-audience='private']
+    .mobile-menu
+    :is(.mobile-menu-start, .mobile-menu-links, .mobile-menu-login) {
+    color: #3a284d;
+  }
+  [data-audience='private'] .mobile-menu .audience-switch {
+    background: #5a337d10;
+    border-color: #632c9b12;
+  }
+  [data-audience='private'] .mobile-menu .audience-switch a {
+    color: #776685;
+  }
+  [data-audience='private'] .mobile-menu .audience-switch a[aria-current] {
+    color: #421c65;
+  }
+  [data-audience='private'] .mobile-menu .audience-knob {
+    background: #ffffffb3;
+    border-color: #ffffffb3;
+    box-shadow: 0 2px 8px #3a1a5610;
+  }
+  [data-audience='private'] .mobile-menu :is(a, button):focus-visible {
+    outline-color: #632c9b;
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-audience='private'] dialog.mobile-menu[open] {
+      background: #f7f2fcf5;
+    }
   }
 }
 @media (width >= 600px) and (width < 1024px) and (height < 600px) {

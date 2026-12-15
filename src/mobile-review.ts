@@ -17,7 +17,7 @@ export function initMobileReview() {
   }));
   const controls = document.createElement('div');
   controls.className = 'mobile-review-controls';
-  controls.innerHTML = `<a href="https://it.trustpilot.com/review/billding.it" target="_blank" rel="noopener noreferrer">Leggi su Trustpilot</a><div class="mobile-review-paging"><span class="mobile-review-count" aria-live="polite" aria-atomic="true">1 / ${tiles.length}</span><button type="button" class="mobile-review-prev" aria-label="Recensione precedente">${arrow}</button><button type="button" class="mobile-review-next" aria-label="Recensione successiva">${arrow}</button></div>`;
+  controls.innerHTML = `<a href="https://it.trustpilot.com/review/billding.it" target="_blank" rel="noopener noreferrer">Scopri tutte le recensioni</a><div class="mobile-review-paging"><span class="mobile-review-count" aria-live="polite" aria-atomic="true">1 / ${tiles.length}</span><button type="button" class="mobile-review-prev" aria-label="Recensione precedente">${arrow}</button><button type="button" class="mobile-review-next" aria-label="Recensione successiva">${arrow}</button></div>`;
   const previous = controls.querySelector<HTMLButtonElement>('.mobile-review-prev')!;
   const next = controls.querySelector<HTMLButtonElement>('.mobile-review-next')!;
   const count = controls.querySelector<HTMLElement>('.mobile-review-count')!;

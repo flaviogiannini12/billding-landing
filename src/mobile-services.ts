@@ -44,9 +44,11 @@ export function initMobileServices() {
     });
   };
   const measure = () => {
-    // Reveal while the compact block enters the viewport, without a pinned empty canvas.
-    const distance = Math.max(180, frame.offsetHeight * 0.78);
-    target = clamp((innerHeight * 0.78 - section.getBoundingClientRect().top) / distance);
+    const height = frame.offsetHeight;
+    const distance = Math.max(1, section.offsetHeight - height);
+    target = clamp(
+      (height * 0.1 - section.getBoundingClientRect().top) / (distance + height * 0.1),
+    );
   };
   const paint = () =>
     ink.forEach((word, i) => {

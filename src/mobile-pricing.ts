@@ -43,8 +43,10 @@ export function initMobilePricing() {
   const tabs = [...mobile.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panels = [...mobile.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
   let selected = 1;
+  section.dataset.mobilePlan = plans[selected].name.toLowerCase();
   const select = (index: number, focus = false) => {
     selected = index;
+    section.dataset.mobilePlan = plans[index].name.toLowerCase();
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;

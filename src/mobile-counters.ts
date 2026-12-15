@@ -1,7 +1,9 @@
 import { compactMobileMedia } from './media';
+import type { Audience } from './content/pages';
+import { button, onboarding } from './ui';
 
 /** A vertical editorial sequence. Each figure rises and counts when reached by scrolling. */
-export function initMobileCounters() {
+export function initMobileCounters(audience: Audience) {
   const hero = document.querySelector<HTMLElement>('.hero');
   if (!hero) return;
   const compact = matchMedia(compactMobileMedia);
@@ -47,7 +49,12 @@ export function initMobileCounters() {
           '</span></dd></div>',
       )
       .join('') +
-    '</dl></div>';
+    '</dl><div class="mobile-counter-action">' +
+    button(
+      audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',
+      onboarding(audience, 'mobile-numeri'),
+    ) +
+    '</div></div>';
   const rows = [...section.querySelectorAll<HTMLElement>('.mobile-metric')];
   const numbers = [...section.querySelectorAll<HTMLElement>('[data-counter]')];
   const labels = [...section.querySelectorAll<HTMLElement>('dt')];
@@ -135,7 +142,7 @@ export function initMobileCounters() {
   const sync = () => {
     observer.disconnect();
     if (compact.matches) {
-      (document.querySelector('#risparmia') || hero).after(section);
+      (document.querySelector('#impatto') || hero).after(section);
       rows.forEach((row) => observer.observe(row));
       schedule();
     } else {

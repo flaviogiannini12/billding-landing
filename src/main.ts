@@ -23,6 +23,7 @@ import './revolut-revision.css';
 import './pricing-revision.css';
 import './dec13-refinement.css';
 import './business-palette.css';
+import './mobile-release.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -82,6 +83,7 @@ import { initMobileScrollSteps } from './mobile-scroll-steps';
 import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
+import { initMobileServices } from './mobile-services';
 import { sitePath } from './site-path';
 import { initBrandIntro } from './brand-scenes';
 import { initAudienceArrival } from './audience-transition';
@@ -186,7 +188,8 @@ headerObserver.observe(hero);
 initMobileCopy(audience);
 initMobileExperience();
 initMobileProductHero();
-initMobileCounters();
+initMobileCounters(audience);
+initMobileServices();
 initMobileReview();
 initFaqMotion();
 initMobilePricing();

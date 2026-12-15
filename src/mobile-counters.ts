@@ -22,12 +22,6 @@ export function initMobileCounters(audience: Audience) {
       format: (n: number) => integers.format(Math.floor(n)),
     },
     {
-      value: 30000,
-      label: 'Aziende che usano Billding',
-      readable: '30.000',
-      format: (n: number) => integers.format(Math.floor(n)),
-    },
-    {
       value: 3000000,
       label: 'Risparmiati dagli italiani',
       readable: '3 milioni di euro',

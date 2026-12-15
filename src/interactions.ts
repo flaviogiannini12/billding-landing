@@ -43,7 +43,11 @@ function initAudienceSwitch(track: HTMLElement, audience: Audience) {
     document.documentElement.classList.add('audience-leaving');
     setTimeout(
       () => location.assign(sitePath(next ? 'business/' : '')),
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 230,
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 0
+        : matchMedia(compactMobileMedia).matches
+          ? 180
+          : 230,
     );
   };
   control.addEventListener('pointerdown', (event) => {

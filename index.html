@@ -18,7 +18,7 @@
           .replace(/\/$/, '')
           .endsWith('/business');
         if (
-          innerWidth >= 768 &&
+          !matchMedia('(width < 768px), (width < 1024px) and (height < 600px)').matches &&
           pending &&
           Date.now() - pending.at < 5000 &&
           pending.next === Number(business)

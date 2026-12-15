@@ -85,6 +85,7 @@ import { initMobileReview } from './mobile-review';
 import { initMobileCounters } from './mobile-counters';
 import { initMobileServices } from './mobile-services';
 import { sitePath } from './site-path';
+import { compactMobileMedia } from './media';
 import { initBrandIntro } from './brand-scenes';
 import { initAudienceArrival } from './audience-transition';
 
@@ -111,7 +112,7 @@ try {
     Date.now() - pending.at < 5000 &&
     pending.next === Number(audience === 'business')
   ) {
-    audienceSwitchArrival = innerWidth >= 768;
+    audienceSwitchArrival = !matchMedia(compactMobileMedia).matches;
     if (!audienceSwitchArrival) {
       document.documentElement.classList.add('audience-arriving');
       setTimeout(() => document.documentElement.classList.remove('audience-arriving'), 500);

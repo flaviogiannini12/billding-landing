@@ -17,8 +17,22 @@
           .replace(/\/index\.html$/, '')
           .replace(/\/$/, '')
           .endsWith('/business');
+        const compact = matchMedia(
+          '(width < 768px), (width < 1024px) and (height < 600px)',
+        ).matches;
         if (
-          !matchMedia('(width < 768px), (width < 1024px) and (height < 600px)').matches &&
+          compact &&
+          pending?.mobileBridge &&
+          Date.now() - pending.at < 5000 &&
+          pending.next === Number(business) &&
+          ['private', 'business'].includes(pending.from) &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.dataset.mobileSwitchFrom = pending.from;
+          setTimeout(() => delete document.documentElement.dataset.mobileSwitchFrom, 5000);
+        }
+        if (
+          !compact &&
           pending &&
           Date.now() - pending.at < 5000 &&
           pending.next === Number(business)
@@ -41,6 +55,29 @@
       }
       html[data-switch-cover='business']::after {
         background: var(--business-surface, #141414);
+      }
+      @media (width < 768px), (width < 1024px) and (height < 600px) {
+        html[data-mobile-switch-from]::before,
+        html[data-mobile-switch-from]::after {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 100006;
+          pointer-events: none;
+        }
+        html[data-mobile-switch-from]::before {
+          background: #fff;
+          pointer-events: auto;
+        }
+        html[data-mobile-switch-from]::after {
+          background: url('/assets/billding-brand.svg') center / 144px 38px no-repeat;
+        }
+        html[data-mobile-switch-from='business']::before {
+          background: #141414;
+        }
+        html[data-mobile-switch-from='business']::after {
+          background-image: url('/assets/billding-brand-light.svg');
+        }
       }
     </style>
     <meta name="theme-color" content="#17132f" />

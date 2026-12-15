@@ -1,0 +1,12 @@
+# Correzione del movimento mobile — 15 dicembre 2026
+
+Questa correzione sostituisce la rifinitura precedente nei quattro punti segnalati dopo la prova sul telefono. Il desktop e la posizione dello switch mobile sono conservati.
+
+- Servizi: tre coppie, corpo 30–38 px. Le parole restano nel loro ordine originale; i contenitori desktop vengono ripristinati uscendo dal media query mobile. Progressione reversibile con smorzamento temporale di 110 ms, raccordo morbido dell'opacità e traslazione di soli 18 px. Nessun completamento permanente o salto di altezza.
+- Cambio audience: copertura con logo prima della navigazione, stessa copertura ricostruita nello `head` prima del primo paint. Il nuovo documento mantiene il logo mentre il fondo passa da bianco a grafite (o viceversa) in 560 ms; le due varianti del marchio si incrociano e la landing viene rivelata in 320 ms. Rilascio garantito da timeout e su cambio viewport, movimento ridotto o uscita dalla pagina. L'animazione desktop non cambia.
+- Conteggio: partenza dopo 220 ms con l'intera fascia leggibile, non all'ingresso del suo primo bordo. Durata di 4,4 secondi, prima parte rapida e finale con decelerazione cubica. Il tempo si ferma fuori dallo schermo, con menu aperto o tab nascosta. I milioni mostrano anche i centesimi durante la crescita e tornano a `3M €` al termine. Valori finali e disposizione orizzontale conservati.
+- Menu: larghezza massima 300 px, 78vw sui telefoni stretti; caratteri e righe ridotti. Superficie al 50–56% di opacità, blur 32 px e saturazione 1,35; il contenuto della landing resta visibile e sfocato sotto il vetro. Backdrop sfocato anche nell'area esterna. Dialog nativo e focus conservati.
+
+Verifiche: build TypeScript/Vite e prerender delle due route, anche con base `/billding-landing/`; URL delle immagini della copertura correttamente riscritti nel documento di produzione. UI controllata a 320×740, 375×812, 390×844, 430×932 e 844×390, senza overflow orizzontale o delle coppie di parole. Osservati il logo nel nuovo documento durante la transizione, valori intermedi in crescita nella fascia visibile, valori identici dopo l'uscita dallo schermo e la pausa nel menu. Nessun errore console osservato durante i controlli locali.
+
+Confronto con il desktop pubblico precedente a 1366×900: nessuna differenza di geometria o stili principali in entrambe le versioni (header, logo, hero, titoli, pulsanti, metriche, telefono dove presente, scena servizi, prezzi e FAQ). I controlli usano viewport emulati e non sostituiscono la valutazione del movimento sul telefono fisico.

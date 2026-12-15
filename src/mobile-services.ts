@@ -1,51 +1,88 @@
 import { compactMobileMedia } from './media';
 
-/** A reversible reading scene: the document position is the only animation clock. */
+/** A softly damped scroll timeline, fully reversible without changing page height. */
 export function initMobileServices() {
   const section = document.querySelector<HTMLElement>('#impatto');
   const frame = section?.querySelector<HTMLElement>('.service-scroll-frame');
-  if (!section || !frame) return;
-  const words = [...section.querySelectorAll<HTMLElement>('.service-word-ink')];
+  const board = section?.querySelector<HTMLElement>('.service-wordboard');
+  if (!section || !frame || !board) return;
+  const originalLines = [...board.children];
+  const originalGroups = originalLines.map((line) => [...line.children]);
+  const words = [...section.querySelectorAll<HTMLElement>('.service-word')];
+  const ink = words.map((word) => word.querySelector<HTMLElement>('.service-word-ink')!);
+  const pairs = [0, 2, 4].map((start) => {
+    const pair = document.createElement('div');
+    pair.className = 'mobile-service-pair';
+    pair.setAttribute('role', 'presentation');
+    return { pair, items: words.slice(start, start + 2) };
+  });
   const compact = matchMedia(compactMobileMedia);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let mounted = false;
   let active = false;
+  let current = 0;
+  let target = 0;
   let raf = 0;
-  const clear = () => {
-    words.forEach((word) => {
+  let previousTime = 0;
+  const clamp = (n: number) => Math.max(0, Math.min(1, n));
+  const clear = () =>
+    ink.forEach((word) => {
       word.style.removeProperty('transform');
       word.style.removeProperty('opacity');
     });
+  const measure = () => {
+    const height = frame.offsetHeight;
+    const distance = Math.max(1, section.offsetHeight - height);
+    target = clamp(
+      (height * 0.1 - section.getBoundingClientRect().top) / (distance + height * 0.1),
+    );
   };
-  const draw = () => {
+  const paint = () =>
+    ink.forEach((word, i) => {
+      const local = clamp((current - i * 0.13) / 0.22);
+      const eased = local * local * (3 - 2 * local);
+      word.style.transform = `translateY(${(1 - eased) * 18}px)`;
+      word.style.opacity = String(eased);
+    });
+  const draw = (now: number) => {
     raf = 0;
     if (!active || document.querySelector<HTMLDialogElement>('#mobile-navigation')?.open) return;
-    const height = frame.offsetHeight;
-    const top = section.getBoundingClientRect().top;
-    const distance = Math.max(1, section.offsetHeight - height);
-    // Begin as the chapter arrives; leave a short reading pause after the last word.
-    const progress = (height * 0.12 - top) / (distance + height * 0.12);
-    words.forEach((word, i) => {
-      const local = Math.max(0, Math.min(1, (progress - i * 0.14) / 0.1));
-      word.style.transform = `translateY(${(1 - local) * 105}%)`;
-      word.style.opacity = String(local);
-    });
+    const dt = previousTime ? Math.min(64, now - previousTime) : 16;
+    previousTime = now;
+    current += (target - current) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(target - current) < 0.0001) current = target;
+    paint();
+    if (current !== target) raf = requestAnimationFrame(draw);
+    else previousTime = 0;
   };
   const schedule = () => {
-    if (active && !raf) raf = requestAnimationFrame(draw);
+    if (!active) return;
+    measure();
+    if (!raf) raf = requestAnimationFrame(draw);
   };
   const sync = () => {
+    const wasActive = active;
     cancelAnimationFrame(raf);
-    raf = 0;
-    if (!compact.matches) {
-      if (active) clear();
-      active = false;
-      section.classList.remove('mobile-services-active');
-      return;
+    raf = previousTime = 0;
+    if (compact.matches && !mounted) {
+      pairs.forEach(({ pair, items }) => {
+        pair.append(...items);
+      });
+      board.replaceChildren(...pairs.map(({ pair }) => pair));
+      mounted = true;
+    } else if (!compact.matches && mounted) {
+      originalLines.forEach((line, i) => line.replaceChildren(...originalGroups[i]));
+      board.replaceChildren(...originalLines);
+      mounted = false;
     }
     active = compact.matches && !reduced.matches && innerHeight >= 600;
     section.classList.toggle('mobile-services-active', active);
-    clear();
-    if (active) draw();
+    if (active) {
+      measure();
+      if (!wasActive) current = target;
+      paint();
+      schedule();
+    } else if (wasActive || compact.matches) clear();
   };
   compact.addEventListener('change', sync);
   reduced.addEventListener('change', sync);

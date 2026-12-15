@@ -1,0 +1,10 @@
+# Italia e passaggi mobile — 15 dicembre 2026
+
+- Parole a 35–46 px, mantenendo lo smorzamento e la progressione approvati. Lo stage parte a 100 px dall’alto, rispetto al precedente centraggio verticale; la finestra sticky è più compatta. La corsa di scroll dedicata alle parole conserva 76svh, come prima.
+- Business mobile: la fascia dei contatori è sostituita da «Più di 30.000 imprese utilizzano Billding in Italia» e dalla foto satellitare NASA già usata sul desktop. Il capitolo segue direttamente i servizi. La cornice si apre fino all’intero viewport, mantiene la foto aperta per la lettura e si richiude con ulteriore scroll; l’intero percorso è reversibile. Il paese resta leggibile da nord a sud, con bordi sfumati della fotografia. In movimento ridotto o con viewport basso rimane una composizione statica. I contatori Privati e quelli desktop sono conservati.
+- Passaggi delle due landing mobile: descrizioni più brevi, niente righe decorative o frasi ripetute nelle illustrazioni, una sola offerta illustrativa. Card di circa 100–135 px a 390 px, larghezza ridotta e 104 px tra gli step. Business con superfici grafite, testo chiaro e accenti salvia al posto del bianco pieno.
+- Nessuna modifica al cambio audience o al menu approvati.
+
+Verifiche: TypeScript, build Vite e prerender delle due route; Prettier sui file modificati. Osservati ingresso della foto, apertura con clip a zero, richiusura e ritorno alla cornice iniziale in risalita. Controlli mobile a 320×740 (Privati), 375×812, 390×844, 430×932 e 844×390; nessun overflow o ritaglio delle parole osservato. Controllati i testi abbreviati, le altezze delle card, il nuovo fondo Business, i contatori Privati e l’assenza della loro fascia nel Business. Nessun errore console osservato durante i controlli locali.
+
+Confronto con il desktop pubblico precedente a 1366×900: nessuna differenza di geometria o stili principali in entrambe le versioni (header, logo, hero, titoli, pulsanti, metriche, telefono dove presente, scena servizi, Italia, prezzi e FAQ). La nuova scena viene montata soltanto nel Business mobile e rimossa al passaggio desktop. I controlli impiegano viewport emulati.

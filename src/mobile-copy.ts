@@ -2,18 +2,9 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  [
-    'Carica una bolletta.',
-    'Un PDF o una foto. Leggiamo i dati e confrontiamo le offerte sui tuoi consumi.',
-  ],
-  [
-    'Scegli se cambiare.',
-    'Vedi quanto puoi risparmiare in un anno. Se approvi, gestiamo noi il passaggio.',
-  ],
-  [
-    'Il risparmio continua.',
-    'Monitoriamo la tariffa e ti avvisiamo prima dei rincari. Nessun cambio senza il tuo sì.',
-  ],
+  ['Carica una bolletta.', 'Carica un PDF o una foto della bolletta.'],
+  ['Scegli se cambiare.', 'Scegli l’offerta. Alle pratiche pensiamo noi.'],
+  ['Il risparmio continua.', 'Ti avvisiamo dei rincari. Decidi tu se cambiare.'],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */

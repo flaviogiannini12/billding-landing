@@ -1,0 +1,14 @@
+# Rifinitura mobile — 15 dicembre 2026
+
+Revisione della release mobile su `main` (`a6de37cbd14e5e3f4128a552d28a39eaca19b8bf`). Sostituisce le indicazioni della prima release relative a parole permanenti, contatori verticali e menu chiaro. La richiesta mantiene il desktop approvato.
+
+- Servizi composti su due righe, con scala 21–28 px e separatori come sul desktop. Ogni parola entra in sequenza in funzione della posizione dello scroll e scompare ripercorrendo la stessa posizione in risalita. Nessun timer, completamento permanente o rimozione dell'area sticky. Movimento ridotto e viewport bassi mostrano il contenuto statico.
+- Tre contatori sulla stessa riga. Partenza al raggiungimento della fascia con scroll verso il basso, nessuna traslazione dei numeri. Conteggio di 2,8 secondi: prima parte lineare, ultimo terzo con decelerazione cubica e velocità continua nel punto di raccordo. I valori finali rimangono in risalita. A 320 px la scala scende a 19 px per conservare `250.000` integralmente.
+- Switch Business in grafite e verde coerente con la landing. Dimensioni 220×40 px e posizione a 88 px, oltre all'eventuale safe area superiore, conservate su entrambe le versioni.
+- Header con geometria comune per logo e controlli, usando Privati come riferimento. Gruppo hero centrato nello spazio sotto lo switch; sul Privati comprende anche il telefono originale. Su schermi bassi il contenuto può superare il viewport per rimanere leggibile.
+- Cambio pagina con breve uscita dei contenuti, dissolvenza della palette precedente e ingresso di 6 px in 360 ms. Header e switch non vengono traslati. Il movimento ridotto elimina la traslazione. Le transizioni native tra documenti sono state scartate dopo errori del browser di verifica; la versione finale usa CSS e navigazione standard.
+- Sidebar scura traslucida, sfondo sfocato, icone e righe aperte sul riferimento allegato. Restano dialog nativo, focus contenuto, Escape, tap esterno, swipe e ripristino dello scroll. Il menu tablet conserva il trattamento precedente.
+
+Verifiche locali: TypeScript, build Vite e prerender di entrambe le route. Controllo UI Privati e Business a 320×740, 375×812, 390×844, 430×932 e 844×390; nessun overflow orizzontale osservato. Valori finali a 320 px senza ritaglio. Verificata la regressione delle opacità delle parole in risalita, la permanenza dei valori, il passaggio in entrambe le direzioni, focus, Escape e swipe del menu. Nessun nuovo errore console dopo la sostituzione delle transizioni native.
+
+Confronto desktop a 1366×900 prima/dopo: invariati geometria, font, colori, sfondi e display di header, navigazione, logo, griglia e copy hero, pulsanti, fascia metriche, telefono dove presente, prezzi e FAQ. I cambi ai moduli condivisi sono protetti dal media query mobile, compreso il telefono orizzontale. Controlli svolti in viewport emulati; la resa tattile su iPhone fisico resta da verificare.

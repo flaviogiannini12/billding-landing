@@ -18,7 +18,7 @@ export function initMobileNavigation() {
     if (compact.matches) document.querySelector('.nav-glass')?.prepend(trigger);
     else triggerOrigin.after(trigger);
     if (menuLogo && originalLogo)
-      menuLogo.src = compact.matches ? sitePath('assets/billding-brand.svg') : originalLogo;
+      menuLogo.src = compact.matches ? sitePath('assets/billding-brand-light.svg') : originalLogo;
   };
   compact.addEventListener('change', placeTrigger);
   placeTrigger();
@@ -69,7 +69,9 @@ export function initMobileNavigation() {
       [{ transform: `translateX(${offset}px)` }, { transform: 'translateX(-100%)' }],
       {
         duration: 240,
-        easing: 'cubic-bezier(0.32, 0, 0.67, 0)',
+        easing: compact.matches
+          ? 'cubic-bezier(0.32, 0.72, 0, 1)'
+          : 'cubic-bezier(0.32, 0, 0.67, 0)',
         fill: 'forwards',
       },
     );

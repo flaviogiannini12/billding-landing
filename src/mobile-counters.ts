@@ -2,7 +2,7 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 import { button, onboarding } from './ui';
 
-/** A vertical editorial sequence. Each figure rises and counts when reached by scrolling. */
+/** One horizontal band, counted once on entry and retained when scrolling back. */
 export function initMobileCounters(audience: Audience) {
   const hero = document.querySelector<HTMLElement>('.hero');
   if (!hero) return;
@@ -57,11 +57,13 @@ export function initMobileCounters(audience: Audience) {
     '</div></div>';
   const rows = [...section.querySelectorAll<HTMLElement>('.mobile-metric')];
   const numbers = [...section.querySelectorAll<HTMLElement>('[data-counter]')];
-  const labels = [...section.querySelectorAll<HTMLElement>('dt')];
+  if (!reduced.matches)
+    numbers.forEach((number, i) => {
+      number.textContent = metrics[i].format(0);
+    });
   const frames = [0, 0, 0];
   const played = [false, false, false];
-  const motions: Animation[][] = metrics.map(() => []);
-  const countDuration = 3600;
+  const countDuration = 2800;
   let lastScroll = scrollY;
   let hasScrolled = scrollY > 8;
   let checkFrame = 0;
@@ -85,30 +87,17 @@ export function initMobileCounters(audience: Audience) {
       return;
     }
     numbers[i].textContent = metrics[i].format(0);
-    const easing = getComputedStyle(section).getPropertyValue('--ease').trim();
     rows[i].dataset.counting = 'running';
-    motions[i] = [
-      numbers[i].animate(
-        [
-          { transform: 'translateY(110%)', opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 },
-        ],
-        { duration: 800, easing },
-      ),
-      labels[i].animate(
-        [
-          { transform: 'translateY(8px)', opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 },
-        ],
-        { duration: 500, delay: 160, easing, fill: 'backwards' },
-      ),
-    ];
-    const began = performance.now() + 120;
+    const began = performance.now();
     const tick = (now: number) => {
       const progress = Math.max(0, Math.min(1, (now - began) / countDuration));
-      // sine.out: a gradual count with a gentle deceleration over 3.6 seconds.
+      // Linear to two thirds, then a cubic tail with matching velocity at the join.
+      // The final third takes 60% of the time and comes to rest with zero velocity.
+      const ratio = progress < 0.4 ? progress * (5 / 3) : 1 - (1 / 3) * ((1 - progress) / 0.6) ** 3;
+      const value = metrics[i].value * ratio;
+      const step = i === 2 ? 100000 : 1;
       numbers[i].textContent = metrics[i].format(
-        metrics[i].value * Math.sin((progress * Math.PI) / 2),
+        progress < 1 ? Math.min(metrics[i].value - step, Math.floor(value / step) * step) : value,
       );
       if (progress === 1 || document.visibilityState === 'hidden') finish(i);
       else frames[i] = requestAnimationFrame(tick);
@@ -150,7 +139,6 @@ export function initMobileCounters(audience: Audience) {
       frames.forEach((frame, i) => {
         if (frame) finish(i);
       });
-      motions.flat().forEach((motion) => motion.cancel());
     }
   };
   compact.addEventListener('change', sync);
@@ -159,7 +147,6 @@ export function initMobileCounters(audience: Audience) {
       metrics.forEach((_, i) => {
         played[i] = true;
         finish(i);
-        motions[i].forEach((motion) => motion.cancel());
       });
     }
   });
@@ -180,7 +167,6 @@ export function initMobileCounters(audience: Audience) {
       played[i] = true;
       finish(i);
     });
-    motions.flat().forEach((motion) => motion.cancel());
     observer.disconnect();
     cancelAnimationFrame(checkFrame);
     checkFrame = 0;

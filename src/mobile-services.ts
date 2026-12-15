@@ -1,117 +1,59 @@
 import { compactMobileMedia } from './media';
 
-/** A first-pass scroll composition; once built, it becomes ordinary page content. */
+/** A reversible reading scene: the document position is the only animation clock. */
 export function initMobileServices() {
   const section = document.querySelector<HTMLElement>('#impatto');
   const frame = section?.querySelector<HTMLElement>('.service-scroll-frame');
-  const board = section?.querySelector<HTMLElement>('.service-wordboard');
-  if (!section || !frame || !board) return;
-  const words = [...section.querySelectorAll<HTMLElement>('.service-word')];
+  if (!section || !frame) return;
+  const words = [...section.querySelectorAll<HTMLElement>('.service-word-ink')];
   const compact = matchMedia(compactMobileMedia);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let completed = false;
   let active = false;
-  let revealed = 0;
   let raf = 0;
-  let finishTimer = 0;
-
-  const menuOpen = () => document.querySelector<HTMLDialogElement>('#mobile-navigation')?.open;
-  const settle = (preservePosition = true) => {
-    if (!active) return;
-    const before = board.getBoundingClientRect().top;
-    const inView =
-      frame.getBoundingClientRect().bottom > 0 && section.getBoundingClientRect().top < 0;
-    active = false;
-    completed = true;
-    clearTimeout(finishTimer);
-    section.classList.remove('mobile-services-active');
-    words.forEach((word) => word.classList.add('mobile-service-visible'));
-    if (preservePosition && inView) {
-      const shift = board.getBoundingClientRect().top - before;
-      const behavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollBy({ top: shift, behavior: 'instant' });
-      document.documentElement.style.scrollBehavior = behavior;
-    }
+  const clear = () => {
+    words.forEach((word) => {
+      word.style.removeProperty('transform');
+      word.style.removeProperty('opacity');
+    });
   };
-  const check = () => {
+  const draw = () => {
     raf = 0;
-    if (!active || menuOpen()) return;
+    if (!active || document.querySelector<HTMLDialogElement>('#mobile-navigation')?.open) return;
     const height = frame.offsetHeight;
     const top = section.getBoundingClientRect().top;
-    // The first voice arrives as the composition enters; each following voice stays.
-    const progress = Math.max(0, Math.min(1, (height * 0.28 - top) / (height * 0.84)));
-    const next = Math.min(words.length, Math.ceil(progress * words.length));
-    while (revealed < next) words[revealed++].classList.add('mobile-service-visible');
-    if (revealed === words.length && !finishTimer) {
-      finishTimer = window.setTimeout(() => {
-        finishTimer = 0;
-        if (!menuOpen()) settle();
-      }, 720);
-    }
+    const distance = Math.max(1, section.offsetHeight - height);
+    // Begin as the chapter arrives; leave a short reading pause after the last word.
+    const progress = (height * 0.12 - top) / (distance + height * 0.12);
+    words.forEach((word, i) => {
+      const local = Math.max(0, Math.min(1, (progress - i * 0.14) / 0.1));
+      word.style.transform = `translateY(${(1 - local) * 105}%)`;
+      word.style.opacity = String(local);
+    });
   };
   const schedule = () => {
-    if (active && !raf) raf = requestAnimationFrame(check);
-  };
-  const targetAfterSection = (hash: string) => {
-    if (!hash || hash === '#') return false;
-    let target: Element | null = null;
-    try {
-      target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    } catch {
-      return false;
-    }
-    return Boolean(
-      target && section.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING,
-    );
+    if (active && !raf) raf = requestAnimationFrame(draw);
   };
   const sync = () => {
     cancelAnimationFrame(raf);
     raf = 0;
-    clearTimeout(finishTimer);
-    finishTimer = 0;
     if (!compact.matches) {
+      if (active) clear();
       active = false;
-      section.classList.remove('mobile-services-active', 'mobile-services-ready');
-      words.forEach((word) => word.classList.remove('mobile-service-visible'));
+      section.classList.remove('mobile-services-active');
       return;
     }
-    if (reduced.matches || innerHeight < 640 || targetAfterSection(location.hash)) completed = true;
-    section.classList.add('mobile-services-ready');
-    active = !completed;
+    active = compact.matches && !reduced.matches && innerHeight >= 600;
     section.classList.toggle('mobile-services-active', active);
-    words.forEach((word, i) =>
-      word.classList.toggle('mobile-service-visible', completed || i < revealed),
-    );
-    schedule();
+    clear();
+    if (active) draw();
   };
-  document.addEventListener(
-    'click',
-    (event) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
-      if (!active || !link || event.defaultPrevented) return;
-      if (
-        link.origin === location.origin &&
-        link.pathname === location.pathname &&
-        targetAfterSection(link.hash)
-      ) {
-        settle(false);
-      }
-    },
-    { capture: true },
-  );
   compact.addEventListener('change', sync);
-  reduced.addEventListener('change', () => {
-    if (reduced.matches && active) settle();
-    sync();
-  });
+  reduced.addEventListener('change', sync);
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule, { passive: true });
+  addEventListener('resize', sync, { passive: true });
+  document.fonts.ready.then(schedule);
   document.querySelector('#mobile-navigation')?.addEventListener('close', schedule);
-  addEventListener('pagehide', () => {
-    settle(false);
-    cancelAnimationFrame(raf);
-    clearTimeout(finishTimer);
-  });
+  addEventListener('pagehide', () => cancelAnimationFrame(raf));
+  addEventListener('pageshow', sync);
   sync();
 }

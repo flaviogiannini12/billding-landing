@@ -96,6 +96,7 @@ export function initMobileNavigation() {
   });
 
   closeButton.addEventListener('click', () => dismiss());
+  document.addEventListener('mobile-audience-switch', () => dismiss(true));
   menu.addEventListener('cancel', (event) => {
     event.preventDefault();
     dismiss();

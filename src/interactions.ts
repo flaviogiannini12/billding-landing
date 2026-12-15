@@ -1,5 +1,6 @@
 import { compactMobileMedia } from './media';
 import { sitePath } from './site-path';
+import { leaveMobileAudience } from './mobile-audience-transition';
 
 import type { Audience } from './content/pages';
 
@@ -32,6 +33,15 @@ function initAudienceSwitch(track: HTMLElement, audience: Audience) {
     control.setAttribute('aria-checked', String(next === 1));
     if (next === current || navigating) return;
     navigating = true;
+    if (
+      matchMedia(compactMobileMedia).matches &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      void leaveMobileAudience(next, sitePath(next ? 'business/' : '')).catch(() => {
+        location.assign(sitePath(next ? 'business/' : ''));
+      });
+      return;
+    }
     try {
       sessionStorage.setItem(
         'billding-audience-transition',

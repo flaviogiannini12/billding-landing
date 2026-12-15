@@ -112,9 +112,9 @@
     text-align: center;
   }
   .service-scroll h2 {
-    margin: 0 0 20px;
+    margin: 0 0 28px;
     color: inherit;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 450;
     line-height: 1.3;
     letter-spacing: -0.025em;
@@ -123,22 +123,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     width: 100%;
   }
   .service-scroll .service-line {
+    display: contents;
+  }
+  .service-scroll .mobile-service-pair {
     display: flex;
     align-items: center;
     justify-content: center;
     max-width: 100%;
+    gap: 12px;
   }
   .service-scroll .service-word {
     overflow: clip;
     margin: 0;
-    padding: 3px 0;
-    font-size: clamp(21px, 5.7vw, 28px);
+    padding: 5px 0;
+    font-size: clamp(30px, 8.6vw, 38px);
     font-weight: 550;
-    line-height: 1.25;
+    line-height: 1.12;
     letter-spacing: -0.035em;
   }
   .service-scroll .service-word-ink {
@@ -150,17 +154,16 @@
     color: var(--service-accent);
   }
   .service-scroll .service-word-separator {
-    display: inline-block;
-    flex: none;
-    width: 3px;
-    height: 3px;
-    margin-inline: 8px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.4;
+    display: none;
+  }
+  .mobile-service-pair .service-word + .service-word .service-word-ink::before {
+    content: '·';
+    margin-right: 12px;
+    font-size: 18px;
+    opacity: 0.35;
   }
   .service-scroll.mobile-services-active {
-    height: 164svh;
+    height: 176svh;
     overflow-anchor: none;
   }
   .service-scroll.mobile-services-active .service-scroll-frame {
@@ -183,41 +186,44 @@
   }
 
   [data-audience] dialog.mobile-menu[open] {
-    width: min(360px, calc(100vw - 40px));
-    padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    width: min(300px, 78vw);
+    padding: max(18px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
     border-radius: 0;
     color: #f5f5f5;
-    background: linear-gradient(110deg, #242424eb, #191919d9);
-    -webkit-backdrop-filter: blur(28px) saturate(0.7);
-    backdrop-filter: blur(28px) saturate(0.7);
-    box-shadow: 16px 0 48px #00000020;
+    background: linear-gradient(120deg, #1416198f, #14161980);
+    border-right: 1px solid #ffffff30;
+    -webkit-backdrop-filter: blur(32px) saturate(1.35);
+    backdrop-filter: blur(32px) saturate(1.35);
+    box-shadow:
+      12px 0 48px #0000001a,
+      inset -1px 0 0 #ffffff0f;
     animation: mobile-sidebar-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both;
     touch-action: pan-y;
     scrollbar-width: thin;
     scrollbar-color: #ffffff30 transparent;
   }
   [data-audience] .mobile-menu::backdrop {
-    background: #00000066;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: #00000030;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     animation: mobile-menu-frost-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both;
   }
   [data-audience] .mobile-menu.is-closing::backdrop {
     animation: mobile-menu-frost-out 240ms ease-out both;
   }
   .mobile-menu .mobile-menu-top {
-    margin-bottom: 36px;
+    margin-bottom: 26px;
   }
   .mobile-menu .mobile-menu-top img {
-    width: 124px;
-    height: 34px;
+    width: 105px;
+    height: 28px;
   }
   [data-audience] .mobile-menu .mobile-menu-start {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
     padding-inline: 8px;
     color: #f5f5f5;
     background: transparent;
-    font-size: 19px;
+    font-size: 16px;
     font-weight: 500;
   }
   [data-audience] .mobile-menu .mobile-menu-links,
@@ -225,26 +231,26 @@
     color: #f0f0f0;
   }
   .mobile-menu .mobile-menu-links a {
-    min-height: 60px;
+    min-height: 50px;
     padding-inline: 8px;
-    gap: 18px;
-    font-size: 18px;
+    gap: 14px;
+    font-size: 16px;
     font-weight: 400;
   }
   .mobile-menu .mobile-menu-item-icon .lucide {
-    width: 24px;
-    height: 24px;
+    width: 21px;
+    height: 21px;
     stroke-width: 1.7;
   }
   .mobile-menu .mobile-menu-links {
-    gap: 8px;
+    gap: 4px;
   }
   .mobile-menu .mobile-menu-footer {
-    gap: 20px;
+    gap: 12px;
     padding-top: 40px;
   }
   .mobile-menu .mobile-menu-login {
-    font-size: 15px;
+    font-size: 14px;
     color: #b6b6b6;
   }
   [data-audience] .mobile-menu .audience-switch {
@@ -290,15 +296,15 @@
   }
   to {
     opacity: 1;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 }
 @keyframes mobile-menu-frost-out {
   from {
     opacity: 1;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
   to {
     opacity: 0;
@@ -315,8 +321,30 @@
   }
 }
 
-/* Mobile navigation blends the palette and content, keeping header and switch anchored. */
+/* Full-document mobile bridge. It is also recreated in the head before first paint. */
+.mobile-brand-bridge {
+  display: none;
+}
 @media (width < 768px), (width < 1024px) and (height < 600px) {
+  .mobile-brand-bridge {
+    position: fixed;
+    inset: 0;
+    z-index: 100007;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+  }
+  .mobile-brand-bridge img {
+    position: absolute;
+    top: calc(50% - 19px);
+    left: calc(50% - 72px);
+    width: 144px;
+    height: 38px;
+    object-fit: contain;
+  }
+  .mobile-bridge-target {
+    opacity: 0;
+  }
   [data-audience='private'] .mobile-metric + .mobile-metric {
     border-top: 0;
     border-left: 1px solid #e8dfef;
@@ -324,77 +352,16 @@
   [data-audience='business'] .mobile-metric + .mobile-metric {
     border-left: 1px solid var(--business-rule);
   }
-  .audience-leaving #app,
-  .audience-arriving #app {
-    opacity: 1;
-    animation: none;
-    transition: none;
+  .mobile-menu .mobile-menu-footer .audience-switch {
+    max-width: 248px;
+    height: 40px;
   }
-  .hero :is(h1, .hero-description, .hero-buttons, .hero-assurances),
-  .hero .product-stage {
-    transition:
-      opacity 180ms var(--ease),
-      translate 180ms var(--ease);
+  .mobile-menu .mobile-menu-footer .audience-switch a {
+    font-size: 13px;
   }
-  .audience-leaving .hero :is(h1, .hero-description, .hero-buttons, .hero-assurances),
-  .audience-leaving .hero .product-stage {
-    opacity: 0;
-    translate: 0 -4px;
-  }
-  .audience-arriving .hero :is(h1, .hero-description, .hero-buttons, .hero-assurances),
-  .audience-arriving .hero .product-stage {
-    animation: mobile-hero-in 360ms var(--ease) both;
-  }
-  .hero .mobile-audience-slot {
-    z-index: 4;
-  }
-  [data-audience].audience-arriving .hero::after {
-    content: '';
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    width: auto;
-    height: auto;
-    border: 0;
-    border-radius: 0;
-    background: #141414;
-    pointer-events: none;
-    animation: mobile-palette-out 360ms var(--ease) both;
-  }
-  [data-audience='business'].audience-arriving .hero::after {
-    background: #fff;
-  }
-}
-@keyframes mobile-palette-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes mobile-hero-in {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (width < 768px),
-  (prefers-reduced-motion: reduce) and (width < 1024px) and (height < 600px) {
-  .hero :is(h1, .hero-description, .hero-buttons, .hero-assurances),
-  .hero .product-stage {
-    transition: none;
-  }
-  .audience-arriving .hero :is(h1, .hero-description, .hero-buttons, .hero-assurances),
-  .audience-arriving .hero .product-stage {
-    animation: none;
-  }
-  [data-audience].audience-arriving .hero::after {
-    animation-duration: 120ms;
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-audience] dialog.mobile-menu[open] {
+      background: #292b2ef2;
+    }
   }
 }

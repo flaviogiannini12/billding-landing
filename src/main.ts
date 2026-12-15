@@ -86,6 +86,7 @@ import { initMobileCounters } from './mobile-counters';
 import { initMobileServices } from './mobile-services';
 import { sitePath } from './site-path';
 import { compactMobileMedia } from './media';
+import { arriveMobileAudience } from './mobile-audience-transition';
 import { initBrandIntro } from './brand-scenes';
 import { initAudienceArrival } from './audience-transition';
 
@@ -113,10 +114,6 @@ try {
     pending.next === Number(audience === 'business')
   ) {
     audienceSwitchArrival = !matchMedia(compactMobileMedia).matches;
-    if (!audienceSwitchArrival) {
-      document.documentElement.classList.add('audience-arriving');
-      setTimeout(() => document.documentElement.classList.remove('audience-arriving'), 500);
-    }
   }
 } catch {
   /* An unavailable session store leaves normal navigation intact. */
@@ -196,6 +193,7 @@ initFaqMotion();
 initMobilePricing();
 initMobileDisclosures();
 initMobileNavigation();
+void arriveMobileAudience();
 
 initItalyScene();
 initProductDemos();

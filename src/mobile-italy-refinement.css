@@ -327,7 +327,68 @@
     outline: none;
   }
   .client-section.has-mobile-review-rail .client-wall.is-looping {
-    scroll-snap-type: none;
+    scroll-snap-type: x mandatory;
     scroll-behavior: auto;
+  }
+}
+
+/* Explicit dialog themes also cover the native top-layer canvas on mobile WebKit. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .mss-step .action.action--outline.mss-secondary-action {
+    --action-bg: transparent;
+    --action-ink: #632c9b;
+    --action-border: #632c9b80;
+    --action-sheen: transparent;
+    background: transparent;
+    color: var(--action-ink);
+    border: 1px solid var(--action-border);
+    box-shadow: none;
+  }
+  [data-audience='business'] .mss-step .action.action--outline.mss-secondary-action {
+    --action-ink: #a4d5ba;
+    --action-border: #a4d5ba80;
+  }
+  .mss-secondary-action::before,
+  .mss-secondary-action::after {
+    display: none;
+  }
+  [data-audience='business'] .press-v2 .press-logo-wall img {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+  }
+  [data-audience='business'] .press-v2 .press-logo-wall img[alt='TGCOM24'] {
+    filter: grayscale(1) brightness(1.7);
+  }
+  [data-audience='business'] .press-v2 .mobile-press-title {
+    color: #b4c0b9;
+  }
+  [data-audience='business'] body.has-mobile-menu-open {
+    background: #141414;
+  }
+  dialog.mobile-menu[data-menu-theme='business'][open] {
+    color-scheme: dark;
+    background: #1a201d;
+    color: #f3f6f4;
+  }
+  dialog.mobile-menu[data-menu-theme='private'][open] {
+    color-scheme: light;
+    background: #faf7fc;
+    color: #3a284d;
+  }
+  dialog.mobile-menu[data-menu-theme='business']::backdrop {
+    background: #00000066;
+    animation: none;
+  }
+  dialog.mobile-menu[data-menu-theme='private']::backdrop {
+    background: #29143e20;
+    animation: none;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    dialog.mobile-menu[data-menu-theme='business'][open] {
+      background: #1a201de8;
+    }
+    dialog.mobile-menu[data-menu-theme='private'][open] {
+      background: #faf7fce0;
+    }
   }
 }

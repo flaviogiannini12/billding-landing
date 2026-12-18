@@ -1,6 +1,6 @@
 import { compactMobileMedia } from './media';
 
-/** A continuous native scroll rail: six reviews repeat without a visible end. */
+/** Six manually swiped reviews, with seamless wrapping and no autoplay. */
 export function initMobileReview() {
   const section = document.querySelector<HTMLElement>('.client-section');
   const wall = section?.querySelector<HTMLElement>('.client-wall');
@@ -27,17 +27,8 @@ export function initMobileReview() {
   controls.innerHTML =
     '<a href="https://it.trustpilot.com/review/billding.it" target="_blank" rel="noopener noreferrer">Scopri tutte le recensioni</a>';
   let mounted = false;
-  let nearby = false;
-  let touching = false;
   let span = 0;
-  let raf = 0;
-  let lastTime = 0;
-  let position = 0;
-  let pauseUntil = 0;
-  const stop = () => {
-    cancelAnimationFrame(raf);
-    raf = lastTime = 0;
-  };
+  let settle: ReturnType<typeof setTimeout> | undefined;
   const normalize = () => {
     if (!mounted || !span || reduced.matches) return;
     const x = wall.scrollLeft;
@@ -51,61 +42,15 @@ export function initMobileReview() {
     wall.scrollLeft = span * (1 + offset);
     normalize();
   };
-  const canRun = () =>
-    mounted &&
-    nearby &&
-    !reduced.matches &&
-    document.visibilityState === 'visible' &&
-    !touching &&
-    !wall.contains(document.activeElement) &&
-    !document.querySelector<HTMLDialogElement>('#mobile-navigation')?.open;
-  const draw = (now: number) => {
-    raf = 0;
-    if (!canRun()) {
-      lastTime = 0;
-      return;
-    }
-    if (!lastTime) position = wall.scrollLeft;
-    const dt = lastTime ? Math.min(48, now - lastTime) : 0;
-    lastTime = now;
-    if (now >= pauseUntil) {
-      position += dt * 0.028;
-      if (span && position >= span * 2) position -= span;
-      wall.scrollLeft = position;
-    }
-    raf = requestAnimationFrame(draw);
-  };
-  const schedule = () => {
-    if (!raf && canRun()) raf = requestAnimationFrame(draw);
-  };
-  const pause = () => {
-    pauseUntil = performance.now() + 2400;
-  };
-  const observer = new IntersectionObserver(([entry]) => {
-    nearby = entry.isIntersecting;
-    if (nearby) schedule();
-    else stop();
-  });
-  observer.observe(wall);
-  wall.addEventListener('scroll', normalize, { passive: true });
+  // Recenter only after native swipe momentum and snapping have settled.
   wall.addEventListener(
-    'pointerdown',
+    'scroll',
     () => {
-      touching = true;
-      stop();
+      clearTimeout(settle);
+      if (mounted) settle = setTimeout(normalize, 160);
     },
     { passive: true },
   );
-  const release = () => {
-    touching = false;
-    pause();
-    schedule();
-  };
-  addEventListener('pointerup', release, { passive: true });
-  addEventListener('pointercancel', release, { passive: true });
-  wall.addEventListener('wheel', pause, { passive: true });
-  wall.addEventListener('focusin', stop);
-  wall.addEventListener('focusout', () => requestAnimationFrame(schedule));
   wall.addEventListener('keydown', (event) => {
     if (
       !compact.matches ||
@@ -130,7 +75,7 @@ export function initMobileReview() {
     });
   });
   const sync = () => {
-    stop();
+    clearTimeout(settle);
     section.classList.toggle('has-mobile-review-rail', compact.matches);
     if (compact.matches) {
       wall.setAttribute('role', 'region');
@@ -151,7 +96,6 @@ export function initMobileReview() {
         mounted = false;
         span = 0;
       }
-      schedule();
     } else {
       before.concat(after).forEach((tile) => tile.remove());
       mounted = false;
@@ -164,23 +108,11 @@ export function initMobileReview() {
       });
     }
   };
-  const resize = new ResizeObserver(() => {
-    measure();
-    schedule();
-  });
+  const resize = new ResizeObserver(measure);
   resize.observe(wall);
   compact.addEventListener('change', sync);
   reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', () => {
-    stop();
-    schedule();
-  });
-  document.querySelector('#mobile-navigation')?.addEventListener('close', schedule);
-  document.fonts.ready.then(() => {
-    measure();
-    schedule();
-  });
-  addEventListener('pagehide', stop);
-  addEventListener('pageshow', schedule);
+  document.fonts.ready.then(measure);
+  addEventListener('pagehide', () => clearTimeout(settle));
   sync();
 }

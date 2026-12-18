@@ -8,6 +8,9 @@ export function initMobileNavigation() {
   const closeButton = menu?.querySelector<HTMLButtonElement>('[data-menu-close]');
   if (!trigger || !menu || !closeButton || typeof menu.showModal !== 'function') return;
 
+  menu.dataset.menuTheme =
+    document.documentElement.dataset.audience === 'business' ? 'business' : 'private';
+
   const mobile = matchMedia('(width < 1024px)');
   const compact = matchMedia(compactMobileMedia);
   const menuLogo = menu.querySelector<HTMLImageElement>('.mobile-menu-top img');
@@ -35,6 +38,7 @@ export function initMobileNavigation() {
   const properties = ['position', 'top', 'left', 'right', 'width', 'overflow'] as const;
 
   const unlock = () => {
+    document.body.classList.remove('has-mobile-menu-open');
     if (!locked) return;
     const saved = locked;
     locked = undefined;
@@ -89,6 +93,7 @@ export function initMobileNavigation() {
       properties.map((property) => [property, document.body.style[property]]),
     );
     locked = { scrollY: window.scrollY, body: saved };
+    document.body.classList.add('has-mobile-menu-open');
     document.body.style.position = 'fixed';
     document.body.style.top = `-${locked.scrollY}px`;
     document.body.style.left = '0';

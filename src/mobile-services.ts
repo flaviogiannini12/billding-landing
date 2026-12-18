@@ -44,15 +44,15 @@ export function initMobileServices() {
     });
   };
   const measure = () => {
-    const start = innerHeight * 0.88;
-    const distance = Math.min(120, innerHeight * 0.14);
+    const start = innerHeight * 0.83;
+    const distance = Math.min(380, innerHeight * 0.46);
     target = clamp((start - section.getBoundingClientRect().top) / distance);
   };
   const paint = () =>
     delayedInk.forEach((word, i) => {
       const local = clamp((current - i * 0.15) / 0.48);
       const eased = local * local * (3 - 2 * local);
-      word.style.transform = `translateY(${(1 - eased) * 18}px)`;
+      word.style.transform = `translateY(${(1 - eased) * 22}px)`;
       word.style.opacity = String(eased);
     });
   const draw = (now: number) => {

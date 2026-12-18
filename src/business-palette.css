@@ -151,9 +151,9 @@
   color: var(--business-copy);
 }
 [data-audience='business'] .mss-marker {
-  color: var(--business-secondary);
-  background: var(--business-panel);
-  border-color: var(--business-rule);
+  color: var(--business-emphasis);
+  background: transparent;
+  border-color: #92c9ae80;
 }
 [data-audience='business'] .mss-step[data-state='current'] .mss-marker {
   color: #1c352a;
@@ -161,7 +161,7 @@
   border-color: var(--business-emphasis);
 }
 [data-audience='business'] .mss-connector > i {
-  background: var(--business-emphasis);
+  background: #92c9ae;
 }
 /* FAQ keeps its disclosure behavior and geometry, now on the Business surface. */
 [data-audience='business'] .faq-section {

@@ -14,13 +14,13 @@ function artworks() {
   return [
     `<div class="mss-art mss-file"><div class="mss-document-head"><span class="mss-file-icon">${documentIcon}</span><strong>La tua bolletta</strong><span class="mss-done">${checkIcon}</span></div><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl></div>`,
     `<div class="mss-art mss-offers"><div class="mss-offers-heading"><strong>3 offerte migliorative</strong><span>Risparmio annuo</span></div>${[
-      ['enel.jI6XDgNT.svg', 502, ''],
-      ['plenitude.png', 438, 'Eni Plenitude'],
-      ['a2a.n02uKt5K.png', 371, ''],
+      ['enel.jI6XDgNT.svg', 502],
+      ['eon.haC3O3VG.png', 438],
+      ['a2a.n02uKt5K.png', 371],
     ]
       .map(
-        ([provider, value, name]) =>
-          `<div class="mss-offer-row"><img src="/assets/${provider}" alt="${name}"><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
+        ([provider, value]) =>
+          `<div class="mss-offer-row"><img src="/assets/${provider}" alt=""><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
       )
       .join('')}</div>`,
     `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>Ti avvisiamo prima dei rincari.</strong></div></div></div>`,

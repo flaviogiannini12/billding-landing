@@ -18,7 +18,7 @@ export function initMobilePricing() {
   const guarantee = section.querySelector<HTMLElement>('.guarantee-card');
   const conditions = guarantee?.querySelector('p')?.textContent || '';
   const refund = 'Se il risparmio stimato non arriva in bolletta, ti rimborsiamo Pro o Premium.';
-  const mobileProtection = `<details class="mobile-plan-protection"><summary>${shield}<span>Soddisfatti o rimborsati</span>${arrow}</summary><p>${refund}</p><p>${conditions}</p></details>`;
+  const mobileProtection = `<details class="mobile-plan-protection"><summary>Come funziona il rimborso${arrow}</summary><div class="mobile-plan-protection-card">${shield}<h4>Il tuo piano è protetto.</h4><p>${refund}</p><p>${conditions}</p></div></details>`;
   section.classList.add('has-pricing-revision');
   [...grid.querySelectorAll<HTMLElement>('.price-card')].forEach((card, index) => {
     card.dataset.plan = plans[index].name.toLowerCase();

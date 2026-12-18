@@ -53,15 +53,15 @@
   .mobile-italy-frame figcaption {
     position: absolute;
     z-index: 1;
-    inset: auto 20px 11%;
+    inset: auto 24px 24%;
     text-align: center;
   }
   .mobile-italy-frame h2 {
     margin: 0;
     color: #f5f8f6;
-    font-size: clamp(23px, 6.6vw, 36px);
-    font-weight: 650;
-    line-height: 1.12;
+    font-size: clamp(26px, 7.3vw, 34px);
+    font-weight: 500;
+    line-height: 1.18;
     letter-spacing: -0.035em;
     text-wrap: balance;
     text-shadow:
@@ -69,18 +69,8 @@
       0 1px 3px #000;
   }
   .mobile-italy-frame h2 strong {
-    display: block;
-    color: #b7e5cd;
-    font-size: clamp(52px, 16vw, 100px);
-    font-weight: 750;
-    line-height: 1;
-    letter-spacing: -0.06em;
-  }
-  .mobile-italy-frame h2 span {
-    display: block;
-    margin-top: 6px;
-    color: #f5f8f6;
-    -webkit-text-fill-color: currentColor;
+    color: #a4d5ba;
+    font-weight: 580;
   }
   .is-scroll-scene .mobile-italy-frame figcaption {
     opacity: 0;
@@ -175,18 +165,8 @@
   [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row {
     border-color: #ffffff16;
   }
-  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img[alt=''] {
+  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img {
     opacity: 0.5;
-  }
-  .mss-offer-row img[alt='Eni Plenitude'] {
-    box-sizing: content-box;
-    width: 90px;
-    height: auto;
-    padding: 4px;
-    border-radius: 6px;
-    background: white;
-    filter: none;
-    opacity: 1;
   }
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {
@@ -239,7 +219,7 @@
   }
   .mobile-italy-frame figcaption {
     top: auto;
-    bottom: 8%;
+    bottom: 16%;
   }
   .mobile-italy-frame h2 {
     font-size: 24px;

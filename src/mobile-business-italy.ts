@@ -14,7 +14,7 @@ export function initMobileBusinessItaly(audience: Audience) {
   scene.id = 'mobile-business-italy';
   scene.setAttribute('aria-labelledby', 'mobile-italy-title');
   scene.innerHTML = localizeMarkup(
-    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title"><strong>+30.000</strong> <span>imprese utilizzano Billding</span></h2></figcaption></figure></div>`,
+    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Più di <strong>30.000 imprese</strong> utilizzano Billding in Italia.</h2></figcaption></figure></div>`,
   );
   const sticky = scene.querySelector<HTMLElement>('.mobile-italy-sticky')!;
   const frame = scene.querySelector<HTMLElement>('.mobile-italy-frame')!;

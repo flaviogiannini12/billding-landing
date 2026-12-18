@@ -217,21 +217,18 @@
     border-color: var(--plan-line, #dce1e9);
   }
   .mobile-plan-protection {
-    margin: 0 0 18px;
-    padding-inline: 12px;
-    border: 1px solid var(--plan-line);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--plan-accent) 10%, transparent);
+    margin: 0 0 14px;
   }
   .mobile-plan-protection > summary {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
     min-height: 44px;
     color: var(--plan-ink);
     font-size: 14px;
-    font-weight: 650;
-    line-height: 1.25;
+    font-weight: 500;
+    line-height: 1.4;
     list-style: none;
     cursor: pointer;
   }
@@ -246,21 +243,45 @@
     flex: none;
     width: 18px;
     height: 18px;
-    margin: 0;
-    color: var(--plan-accent);
-  }
-  .mobile-plan-protection > summary svg:last-child {
-    margin-inline-start: auto;
     transform: rotate(90deg);
   }
-  .mobile-plan-protection[open] > summary svg:last-child {
+  .mobile-plan-protection[open] > summary svg {
     transform: rotate(-90deg);
   }
-  .mobile-plan-protection > p {
-    margin: 0 0 12px;
+  .mobile-plan-protection-card {
+    margin-top: 6px;
+    padding: 18px 14px;
+    border: 1px solid var(--plan-line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--plan-accent) 8%, transparent);
+    color: var(--plan-ink);
+    text-align: center;
+  }
+  .mobile-plan-protection-card .mobile-guarantee-mark {
+    display: block;
+    width: 34px;
+    height: 38px;
+    margin: 0 auto 10px;
+  }
+  .mobile-plan-protection-card h4 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    font-weight: 550;
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  .mobile-plan-protection-card p {
+    margin: 0;
     color: var(--plan-muted);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .mobile-plan-protection-card p + p {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--plan-line);
+    font-size: 13px;
   }
   .mobile-guarantee {
     display: block;

@@ -1,5 +1,6 @@
 import { compactMobileMedia } from './media';
 import { localizeMarkup } from './site-path';
+import { button, onboarding } from './ui';
 import type { Audience } from './content/pages';
 
 /** A mobile-only Business chapter; desktop keeps its original Italy scene and metrics. */
@@ -13,13 +14,15 @@ export function initMobileBusinessItaly(audience: Audience) {
   scene.className = 'mobile-business-italy';
   scene.id = 'mobile-business-italy';
   scene.setAttribute('aria-labelledby', 'mobile-italy-title');
+  const tryNow = button('Prova ora', onboarding(audience, 'mobile-italy'), 'button-outline');
   scene.innerHTML = localizeMarkup(
-    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Più di <strong>30.000 imprese</strong> utilizzano Billding in Italia.</h2></figcaption></figure></div>`,
+    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Più di <strong>30.000 imprese</strong> utilizzano Billding in Italia.</h2>${tryNow}</figcaption></figure></div>`,
   );
   const sticky = scene.querySelector<HTMLElement>('.mobile-italy-sticky')!;
   const frame = scene.querySelector<HTMLElement>('.mobile-italy-frame')!;
   const photo = scene.querySelector<HTMLElement>('.mobile-italy-photo')!;
   const caption = scene.querySelector<HTMLElement>('figcaption')!;
+  const action = caption.querySelector<HTMLAnchorElement>('.action')!;
   let active = false;
   let nearby = false;
   let raf = 0;
@@ -46,6 +49,7 @@ export function initMobileBusinessItaly(audience: Audience) {
       smooth(clamp((current - 0.04) / 0.18)) * (1 - smooth(clamp((current - 0.84) / 0.16)));
     caption.style.opacity = String(text);
     caption.style.transform = `translateY(${(1 - text) * 14}px)`;
+    action.style.visibility = text > 0.1 ? 'visible' : 'hidden';
     scene.dataset.phase = current < 0.34 ? 'opening' : current < 0.64 ? 'full' : 'closing';
   };
   const draw = (now: number) => {
@@ -89,6 +93,7 @@ export function initMobileBusinessItaly(audience: Audience) {
       photo.style.removeProperty('transform');
       caption.style.removeProperty('opacity');
       caption.style.removeProperty('transform');
+      action.style.removeProperty('visibility');
       delete scene.dataset.phase;
     }
   };

@@ -59,13 +59,13 @@ export function initMobileScrollSteps() {
           escapeText(step.body) +
           '</p></div><div class="mss-stage">' +
           localizeMarkup(visuals[index]) +
-          '</div><a class="action mss-secondary-action" href="' +
+          '</div><a class="action action--outline mss-secondary-action" href="' +
           (index === 2 && document.querySelector('#prezzi') ? '#prezzi' : step.href) +
           '"><span class="action-label">' +
           escapeText(
             index === 2 && document.querySelector('#prezzi')
               ? 'Scopri i piani'
-              : 'Analizza bolletta',
+              : ['Carica la bolletta', 'Confronta le offerte', 'Attiva il monitoraggio'][index],
           ) +
           '</span></a></li>',
       )

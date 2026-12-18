@@ -8,6 +8,23 @@ export function initMobileExperience() {
   const main = document.querySelector<HTMLElement>('main#main');
   if (!main) return;
   const compact = matchMedia(compactMobileMedia);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const presses = new WeakMap<HTMLElement, Animation>();
+  document.addEventListener('click', (event) => {
+    if (!compact.matches || reduced.matches || !(event.target instanceof Element)) return;
+    const control = event.target.closest<HTMLElement>(
+      ':is(button, .action, a.text-button, .mobile-plan-protection > summary):not(:disabled, [aria-disabled="true"])',
+    );
+    if (!control || typeof control.animate !== 'function') return;
+    presses.get(control)?.cancel();
+    presses.set(
+      control,
+      control.animate([{ scale: 0.96 }, { scale: 1 }], {
+        duration: 200,
+        easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      }),
+    );
+  });
   const original = [...main.children];
   const priorities = [
     '.hero',

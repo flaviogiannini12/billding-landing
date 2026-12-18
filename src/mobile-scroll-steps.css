@@ -93,7 +93,6 @@
     width: 1px;
     height: 36px;
     overflow: hidden;
-    background: #dce2e9;
   }
   .mss-connector > i {
     position: absolute;
@@ -338,9 +337,6 @@
     color: #183c31;
     background: #c5e0d4;
     border-color: #c5e0d4;
-  }
-  [data-audience='business'] .mss-connector {
-    background: #3b3e52;
   }
   [data-audience='business'] .mss-connector > i {
     background: #b3c2dc;

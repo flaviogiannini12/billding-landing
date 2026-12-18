@@ -14,7 +14,7 @@ export function initMobileBusinessItaly(audience: Audience) {
   scene.id = 'mobile-business-italy';
   scene.setAttribute('aria-labelledby', 'mobile-italy-title');
   scene.innerHTML = localizeMarkup(
-    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Più di <strong>30.000 imprese</strong> utilizzano Billding in Italia.</h2></figcaption></figure></div>`,
+    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title"><strong>+30.000</strong> <span>imprese utilizzano Billding</span></h2></figcaption></figure></div>`,
   );
   const sticky = scene.querySelector<HTMLElement>('.mobile-italy-sticky')!;
   const frame = scene.querySelector<HTMLElement>('.mobile-italy-frame')!;
@@ -38,8 +38,9 @@ export function initMobileBusinessItaly(audience: Audience) {
     const closing = smooth(clamp((current - 0.64) / 0.36));
     const expansion = opening * (1 - closing);
     const side = 20 * (1 - expansion);
-    const vertical = sticky.offsetHeight * 0.12 * (1 - expansion);
-    frame.style.clipPath = `inset(${vertical}px ${side}px round ${24 * (1 - expansion)}px)`;
+    const top = sticky.offsetHeight * (0.075 * (1 - opening) + 0.12 * closing);
+    const bottom = sticky.offsetHeight * 0.12 * (1 - expansion);
+    frame.style.clipPath = `inset(${top}px ${side}px ${bottom}px round ${24 * (1 - expansion)}px)`;
     photo.style.transform = `scale(${1 + expansion * 0.06})`;
     const text =
       smooth(clamp((current - 0.04) / 0.18)) * (1 - smooth(clamp((current - 0.84) / 0.16)));

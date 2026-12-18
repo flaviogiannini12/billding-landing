@@ -18,15 +18,15 @@ export function initMobileCounters(audience: Audience) {
     {
       value: 250000,
       label: 'Bollette analizzate',
-      readable: '250.000',
-      format: (n: number) => integers.format(Math.floor(n)),
+      readable: 'Più di 250.000',
+      format: (n: number) => '+' + integers.format(Math.floor(n)),
     },
     {
       value: 3000000,
       label: 'Risparmiati dagli italiani',
-      readable: '3 milioni di euro',
+      readable: 'Più di 3 milioni di euro',
       format: (n: number) =>
-        n === 3000000 ? '3M €' : millions.format(Math.floor(n / 10000) / 100) + 'M €',
+        n === 3000000 ? '+3M €' : '+' + millions.format(Math.floor(n / 10000) / 100) + 'M €',
     },
   ];
   const section = document.createElement('section');

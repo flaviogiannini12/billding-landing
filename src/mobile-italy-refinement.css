@@ -53,15 +53,15 @@
   .mobile-italy-frame figcaption {
     position: absolute;
     z-index: 1;
-    inset: auto 24px 12%;
+    inset: auto 20px 11%;
     text-align: center;
   }
   .mobile-italy-frame h2 {
     margin: 0;
     color: #f5f8f6;
-    font-size: clamp(26px, 7.3vw, 34px);
-    font-weight: 500;
-    line-height: 1.18;
+    font-size: clamp(23px, 6.6vw, 36px);
+    font-weight: 650;
+    line-height: 1.12;
     letter-spacing: -0.035em;
     text-wrap: balance;
     text-shadow:
@@ -69,8 +69,12 @@
       0 1px 3px #000;
   }
   .mobile-italy-frame h2 strong {
-    color: #a4d5ba;
-    font-weight: 580;
+    display: block;
+    color: #b7e5cd;
+    font-size: clamp(52px, 16vw, 100px);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.06em;
   }
   .mobile-italy-frame h2 span {
     display: block;
@@ -149,15 +153,20 @@
   }
   [data-audience='business'] .has-mobile-scroll-steps .mss-art {
     color: #edf3ef;
-    background: linear-gradient(145deg, #282d2a, #202422);
-    border-color: #ffffff10;
-  }
-  [data-audience='business'] .has-mobile-scroll-steps :is(.mss-file dt, .mss-offer-row span) {
-    color: #b4c0b9;
+    background: transparent;
+    border-color: #ffffff30;
   }
   [data-audience='business']
     .has-mobile-scroll-steps
-    :is(.mss-file-icon, .mss-bell, .mss-done, .mss-watch-status, .mss-offer-row strong) {
+    :is(.mss-file dt, .mss-offers-heading > span, .mss-offer-row span) {
+    color: #bdc3c0;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps :is(.mss-file-icon, .mss-bell) {
+    color: #c8cbd6;
+  }
+  [data-audience='business']
+    .has-mobile-scroll-steps
+    :is(.mss-done, .mss-watch-status, .mss-offer-row strong) {
     color: #a4d5ba;
   }
   [data-audience='business'] .has-mobile-scroll-steps .mss-status-dot {
@@ -166,8 +175,18 @@
   [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row {
     border-color: #ffffff16;
   }
-  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img {
+  [data-audience='business'] .has-mobile-scroll-steps .mss-offer-row img[alt=''] {
     opacity: 0.5;
+  }
+  .mss-offer-row img[alt='Eni Plenitude'] {
+    box-sizing: content-box;
+    width: 90px;
+    height: auto;
+    padding: 4px;
+    border-radius: 6px;
+    background: white;
+    filter: none;
+    opacity: 1;
   }
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {
@@ -228,7 +247,7 @@
 }
 
 @media (width < 768px), (width < 1024px) and (height < 600px) {
-  .pricing-section.has-mobile-plans[data-mobile-plan='basic'] .plan-guarantee {
+  .pricing-section.has-mobile-plans .plan-guarantee {
     display: none;
   }
   .review-portrait-disclosure,
@@ -284,7 +303,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 40%, #05080b38 60%, #05080bd9 100%);
+    background: linear-gradient(180deg, transparent 40%, #05080b44 57%, #05080bf0 100%);
   }
   [data-audience] dialog.mobile-menu[open] {
     border: 0;

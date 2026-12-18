@@ -160,9 +160,6 @@
   background: var(--business-emphasis);
   border-color: var(--business-emphasis);
 }
-[data-audience='business'] .mss-connector {
-  background: var(--business-rule);
-}
 [data-audience='business'] .mss-connector > i {
   background: var(--business-emphasis);
 }

@@ -14,13 +14,13 @@ function artworks() {
   return [
     `<div class="mss-art mss-file"><div class="mss-document-head"><span class="mss-file-icon">${documentIcon}</span><strong>La tua bolletta</strong><span class="mss-done">${checkIcon}</span></div><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl></div>`,
     `<div class="mss-art mss-offers"><div class="mss-offers-heading"><strong>3 offerte migliorative</strong><span>Risparmio annuo</span></div>${[
-      ['enel.jI6XDgNT.svg', 502],
-      ['eon.haC3O3VG.png', 438],
-      ['a2a.n02uKt5K.png', 371],
+      ['enel.jI6XDgNT.svg', 502, ''],
+      ['plenitude.png', 438, 'Eni Plenitude'],
+      ['a2a.n02uKt5K.png', 371, ''],
     ]
       .map(
-        ([provider, value]) =>
-          `<div class="mss-offer-row"><img src="/assets/${provider}" alt=""><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
+        ([provider, value, name]) =>
+          `<div class="mss-offer-row"><img src="/assets/${provider}" alt="${name}"><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
       )
       .join('')}</div>`,
     `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>Ti avvisiamo prima dei rincari.</strong></div></div></div>`,
@@ -150,10 +150,10 @@ export function initMobileScrollSteps() {
       );
     }
   };
-  const paint = (item: HTMLElement, progress: number) => {
+  const paint = (item: HTMLElement, progress: number, complete = progress === 1) => {
     const connector = item.querySelector<HTMLElement>('.mss-connector > i');
     if (connector) connector.style.transform = 'scaleY(' + clamp(progress) + ')';
-    item.dataset.state = progress >= 0.95 ? 'complete' : progress > 0 ? 'current' : 'upcoming';
+    item.dataset.state = complete ? 'complete' : progress > 0 ? 'current' : 'upcoming';
   };
   const sync = () => {
     // The modal fixes the body; measure the real page only after it has unlocked.
@@ -186,17 +186,26 @@ export function initMobileScrollSteps() {
       } else if (item.getBoundingClientRect().bottom < 0) {
         entered.add(item);
       }
+      const card = item.querySelector<HTMLElement>('.mss-stage')!;
+      let midpoint = 0;
+      const update = (trigger: ScrollTriggerInstance) => {
+        paint(item, trigger.progress, trigger.scroll() >= midpoint);
+      };
       const trigger = plugin!.create({
         trigger: item,
         start: 'top 76%',
-        // A step finishes exactly when the next one becomes current.
         end: index < items.length - 1 ? 'bottom 76%' : 'bottom 48%',
-        onUpdate: (self) => paint(item, self.progress),
-        onRefresh: (self) => paint(item, self.progress),
+        onUpdate: update,
+        onRefresh: (self) => {
+          // Check off the step when its card crosses the middle of the viewport.
+          const center = self.start + card.offsetTop + card.offsetHeight / 2 + innerHeight * 0.26;
+          midpoint = Math.min(center, self.end);
+          update(self);
+        },
         onEnter: () => enter(item),
       });
       triggers.push(trigger);
-      paint(item, trigger.progress);
+      update(trigger);
       if (trigger.progress > 0) enter(item);
     });
   };

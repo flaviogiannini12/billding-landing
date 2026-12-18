@@ -216,8 +216,51 @@
   .is-recommended .mobile-plan-action {
     border-color: var(--plan-line, #dce1e9);
   }
-  .mobile-plan-card:active .mobile-plan-action {
-    opacity: 0.65;
+  .mobile-plan-protection {
+    margin: 0 0 18px;
+    padding-inline: 12px;
+    border: 1px solid var(--plan-line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--plan-accent) 10%, transparent);
+  }
+  .mobile-plan-protection > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--plan-ink);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.25;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-plan-protection > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-plan-protection > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .mobile-plan-protection > summary svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    color: var(--plan-accent);
+  }
+  .mobile-plan-protection > summary svg:last-child {
+    margin-inline-start: auto;
+    transform: rotate(90deg);
+  }
+  .mobile-plan-protection[open] > summary svg:last-child {
+    transform: rotate(-90deg);
+  }
+  .mobile-plan-protection > p {
+    margin: 0 0 12px;
+    color: var(--plan-muted);
+    font-size: 13px;
+    line-height: 1.5;
   }
   .mobile-guarantee {
     display: block;

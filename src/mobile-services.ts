@@ -3,13 +3,13 @@ import { compactMobileMedia } from './media';
 /** A softly damped scroll timeline, fully reversible without changing page height. */
 export function initMobileServices() {
   const section = document.querySelector<HTMLElement>('#impatto');
-  const frame = section?.querySelector<HTMLElement>('.service-scroll-frame');
   const board = section?.querySelector<HTMLElement>('.service-wordboard');
-  if (!section || !frame || !board) return;
+  if (!section || !board) return;
   const originalLines = [...board.children];
   const originalGroups = originalLines.map((line) => [...line.children]);
   const words = [...section.querySelectorAll<HTMLElement>('.service-word')];
   const ink = words.map((word) => word.querySelector<HTMLElement>('.service-word-ink')!);
+  const delayedInk = ink.slice(2);
   const pairs = [0, 2, 4].map((start) => {
     const pair = document.createElement('div');
     pair.className = 'mobile-service-pair';
@@ -44,14 +44,13 @@ export function initMobileServices() {
     });
   };
   const measure = () => {
-    const height = frame.offsetHeight;
-    const distance = Math.max(1, section.offsetHeight - height);
-    const lead = innerHeight * 0.58;
-    target = clamp((lead - section.getBoundingClientRect().top) / (distance + lead));
+    const start = innerHeight * 0.88;
+    const distance = Math.min(120, innerHeight * 0.14);
+    target = clamp((start - section.getBoundingClientRect().top) / distance);
   };
   const paint = () =>
-    ink.forEach((word, i) => {
-      const local = clamp((current - i * 0.13) / 0.22);
+    delayedInk.forEach((word, i) => {
+      const local = clamp((current - i * 0.15) / 0.48);
       const eased = local * local * (3 - 2 * local);
       word.style.transform = `translateY(${(1 - eased) * 18}px)`;
       word.style.opacity = String(eased);

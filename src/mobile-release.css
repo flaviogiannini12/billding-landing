@@ -168,19 +168,17 @@
     font-size: 18px;
     opacity: 0.35;
   }
-  .service-scroll.mobile-services-active {
-    height: 118svh;
-    overflow-anchor: none;
-  }
-  .service-scroll.mobile-services-active .service-scroll-frame {
-    position: sticky;
-    top: 72px;
-    height: 66svh;
-    min-height: 440px;
-    align-items: flex-start;
+  [data-audience='business'] .service-scroll .service-scroll-frame {
+    padding-bottom: 24px;
   }
   .mobile-services-active .service-word-ink {
     will-change: transform, opacity;
+  }
+  :is(button, .action, a.text-button, .mobile-plan-protection > summary):active:not(
+      :disabled,
+      [aria-disabled='true']
+    ) {
+    opacity: 0.78;
   }
   .mobile-counter-action {
     display: flex;

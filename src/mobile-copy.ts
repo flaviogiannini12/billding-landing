@@ -19,7 +19,7 @@ export function initMobileCopy(audience: Audience) {
   replace(
     '#hero-title',
     audience === 'private'
-      ? 'Risparmia sulle<br>tue bollette.'
+      ? 'Risparmia sulle<br>tue bollette di'
       : 'Il comparatore etico<br>per la tua <em>azienda.</em>',
   );
   if (audience === 'business')

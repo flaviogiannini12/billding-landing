@@ -25,9 +25,6 @@
     width: 100%;
     padding: 0;
   }
-  [data-audience='private'] .hero .hero-light {
-    background: radial-gradient(ellipse 76% 34% at 50% 76%, #eee4f9, #f8f2fc 55%, transparent);
-  }
   [data-audience='private'] .hero #hero-title {
     margin-bottom: 5px;
     color: #20192a;
@@ -53,6 +50,7 @@
     display: block;
     width: min(100%, 330px);
     margin: 0 auto 14px;
+    padding-block: 4px 6px;
   }
   .mobile-service-wheel-list {
     display: flex;
@@ -194,7 +192,8 @@
     background: transparent;
     color: var(--service-ink);
   }
-  [data-audience='private'] .service-scroll.has-mobile-service-wheel {
+  [data-audience='private'] .service-scroll.has-mobile-service-wheel,
+  [data-audience='business'] .service-scroll {
     display: none;
   }
   [data-audience='business'] .service-scroll {

@@ -1,3 +1,7 @@
+.mobile-service-wheel {
+  display: none;
+}
+
 /* This release is deliberately scoped to phones; the approved desktop stays intact. */
 @media (width < 768px), (width < 1024px) and (height < 600px) {
   .hero,
@@ -20,6 +24,116 @@
     position: static;
     width: 100%;
     padding: 0;
+  }
+  [data-audience='private'] .hero #hero-title {
+    margin-bottom: 6px;
+    font-size: clamp(32px, 8.8vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+  .mobile-service-wheel {
+    --service-wheel-row: 32px;
+    --service-wheel-ink: #632c9b;
+    position: relative;
+    display: block;
+    width: min(100%, 300px);
+    margin: 0 auto 12px;
+  }
+  .mobile-service-wheel-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 13px;
+    margin: 10px 0 0;
+    padding: 0;
+    color: var(--service-wheel-ink);
+    font-size: 15px;
+    font-weight: 550;
+    list-style: none;
+  }
+  .mobile-service-wheel-window,
+  .mobile-service-wheel-toggle {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-service-wheel.has-rotation .mobile-service-wheel-list {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .mobile-service-wheel.has-rotation .mobile-service-wheel-window {
+      --service-wheel-mask: linear-gradient(
+        180deg,
+        transparent 1%,
+        #0006 16%,
+        #000 37% 63%,
+        #0006 84%,
+        transparent 99%
+      );
+      position: relative;
+      display: block;
+      height: calc(3 * var(--service-wheel-row));
+      overflow: hidden;
+      -webkit-mask-image: var(--service-wheel-mask);
+      mask-image: var(--service-wheel-mask);
+    }
+    .mobile-service-wheel-window::before {
+      content: '';
+      position: absolute;
+      inset: var(--service-wheel-row) 38px;
+      background:
+        linear-gradient(90deg, transparent, #632c9b26, transparent) top / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, #632c9b26, transparent) bottom / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, #632c9b10 35% 65%, transparent);
+    }
+    .mobile-service-wheel-track {
+      color: var(--service-wheel-ink);
+      font-size: clamp(25px, 6.9vw, 29px);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+    .mobile-service-wheel-track > span {
+      display: grid;
+      height: var(--service-wheel-row);
+      place-items: center;
+    }
+    .mobile-service-wheel.has-rotation .mobile-service-wheel-toggle {
+      position: absolute;
+      inset: 50% 0 auto auto;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #675773;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+    .mobile-service-wheel-toggle::before {
+      content: '';
+      width: 9px;
+      height: 12px;
+      border-inline: 2px solid currentColor;
+      border-radius: 1px;
+    }
+    .mobile-service-wheel-toggle[aria-pressed='true']::before {
+      width: 0;
+      height: 0;
+      border: solid transparent;
+      border-width: 6px 0 6px 9px;
+      border-left-color: currentColor;
+    }
+    .mobile-service-wheel-toggle:focus-visible {
+      outline: 2px solid var(--service-wheel-ink);
+      outline-offset: -3px;
+    }
   }
   .hero .mobile-audience-slot {
     position: absolute;
@@ -92,6 +206,9 @@
     display: block;
     background: transparent;
     color: var(--service-ink);
+  }
+  [data-audience='private'] .service-scroll.has-mobile-service-wheel {
+    display: none;
   }
   [data-audience='business'] .service-scroll {
     --service-ink: var(--business-text, #f5f8f6);

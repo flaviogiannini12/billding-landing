@@ -19,13 +19,13 @@ export function initMobileCopy(audience: Audience) {
   replace(
     '#hero-title',
     audience === 'private'
-      ? 'Risparmia fino a <em>500 €</em><br>sulle tue bollette.'
+      ? 'Risparmia sulle<br>tue bollette.'
       : 'Il comparatore etico<br>per la tua <em>azienda.</em>',
   );
   replace(
     '.hero-description',
     audience === 'private'
-      ? 'Luce, gas e internet. Carichi una bolletta, confrontiamo le offerte sui tuoi consumi e al cambio pensiamo noi.'
+      ? 'Carica una bolletta e confronta le offerte sui tuoi consumi. Al cambio pensiamo noi.'
       : 'Confrontiamo le offerte dei fornitori partner sui tuoi consumi. Se approvi, al cambio pensiamo noi.',
   );
   replace(

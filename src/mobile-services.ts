@@ -159,16 +159,22 @@ function initMobileServiceWheel(section: HTMLElement, board: HTMLElement) {
 
   const step = 100 / track.childElementCount;
   const position = (index: number) => `translateY(${-index * step}%)`;
-  const easing = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim();
+  const stepDuration = 1600;
+  const transitionDuration = 420;
+  const holdFraction = 1 - transitionDuration / stepDuration;
   const rotation = track.animate(
     [
       ...services.flatMap((_, index) => [
         { offset: index / services.length, transform: position(index) },
-        { offset: (index + 0.8) / services.length, transform: position(index), easing },
+        {
+          offset: (index + holdFraction) / services.length,
+          transform: position(index),
+          easing: 'ease-in-out',
+        },
       ]),
       { offset: 1, transform: position(services.length) },
     ],
-    { duration: services.length * 1900, iterations: Infinity },
+    { duration: services.length * stepDuration, iterations: Infinity },
   );
   rotation.pause();
   wheel.classList.add('has-rotation');

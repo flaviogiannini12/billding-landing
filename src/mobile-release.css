@@ -25,23 +25,34 @@
     width: 100%;
     padding: 0;
   }
+  [data-audience='private'] .hero .hero-light {
+    background: radial-gradient(ellipse 76% 34% at 50% 76%, #eee4f9, #f8f2fc 55%, transparent);
+  }
   [data-audience='private'] .hero #hero-title {
-    margin-bottom: 8px;
-    font-size: clamp(34px, 9.2vw, 42px);
-    font-weight: 560;
-    line-height: 1.07;
-    letter-spacing: -0.047em;
+    margin-bottom: 5px;
+    color: #20192a;
+    font-size: clamp(32px, 9vw, 41px);
+    font-weight: 610;
+    line-height: 1.05;
+    letter-spacing: -0.038em;
   }
   [data-audience='private'] .hero .hero-description {
     display: none;
   }
+  [data-audience='private'] .hero .hero-assurances {
+    font-size: clamp(12px, 3.55vw, 14px);
+    text-wrap: balance;
+  }
+  [data-audience='private'] .hero .hero-assurances svg {
+    flex-shrink: 0;
+  }
   .mobile-service-wheel {
-    --service-wheel-row: 34px;
-    --service-wheel-ink: #632c9b;
+    --service-wheel-row: clamp(43px, 12.5vw, 53px);
+    --service-wheel-ink: #522382;
     position: relative;
     display: block;
-    width: min(100%, 300px);
-    margin: 0 auto 22px;
+    width: min(100%, 330px);
+    margin: 0 auto 14px;
   }
   .mobile-service-wheel-list {
     display: flex;
@@ -85,11 +96,11 @@
     .mobile-service-wheel-mask {
       --service-wheel-mask: linear-gradient(
         180deg,
-        transparent,
-        #0005 16%,
-        #000 38% 62%,
-        #0005 84%,
-        transparent
+        transparent 7%,
+        #0004 19%,
+        #000 39% 61%,
+        #0004 81%,
+        transparent 93%
       );
       display: block;
       height: calc(3 * var(--service-wheel-row));
@@ -100,9 +111,9 @@
     .mobile-service-wheel-track {
       display: block;
       color: var(--service-wheel-ink);
-      font-size: clamp(27px, 7.4vw, 32px);
-      font-weight: 620;
-      letter-spacing: -0.042em;
+      font-size: clamp(37px, 10.8vw, 47px);
+      font-weight: 630;
+      letter-spacing: -0.036em;
       line-height: 1;
     }
     .mobile-service-wheel-track > span {

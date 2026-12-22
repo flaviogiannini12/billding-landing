@@ -22,12 +22,11 @@ export function initMobileCopy(audience: Audience) {
       ? 'Risparmia sulle<br>tue bollette.'
       : 'Il comparatore etico<br>per la tua <em>azienda.</em>',
   );
-  replace(
-    '.hero-description',
-    audience === 'private'
-      ? 'Carica una bolletta e confronta le offerte sui tuoi consumi. Al cambio pensiamo noi.'
-      : 'Confrontiamo le offerte dei fornitori partner sui tuoi consumi. Se approvi, al cambio pensiamo noi.',
-  );
+  if (audience === 'business')
+    replace(
+      '.hero-description',
+      'Confrontiamo le offerte dei fornitori partner sui tuoi consumi. Se approvi, al cambio pensiamo noi.',
+    );
   replace(
     '.hero-buttons .action-label',
     audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',

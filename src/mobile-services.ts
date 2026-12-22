@@ -126,14 +126,15 @@ function initMobileServiceWheel(section: HTMLElement, board: HTMLElement) {
   wheel.className = 'mobile-service-wheel';
   wheel.innerHTML = `
     <ul class="mobile-service-wheel-list" aria-label="Servizi Billding" role="list"></ul>
-    <div class="mobile-service-wheel-window" aria-hidden="true">
-      <div class="mobile-service-wheel-track"></div>
-    </div>
-    <button type="button" class="mobile-service-wheel-toggle"
-      aria-label="Pausa rotazione servizi" aria-pressed="false"></button>`;
+    <button type="button" class="mobile-service-wheel-window"
+      aria-label="Pausa rotazione servizi" aria-pressed="false">
+      <span class="mobile-service-wheel-mask" aria-hidden="true">
+        <span class="mobile-service-wheel-track"></span>
+      </span>
+    </button>`;
   const list = wheel.querySelector('.mobile-service-wheel-list')!;
   const track = wheel.querySelector<HTMLElement>('.mobile-service-wheel-track')!;
-  const toggle = wheel.querySelector<HTMLButtonElement>('.mobile-service-wheel-toggle')!;
+  const toggle = wheel.querySelector<HTMLButtonElement>('.mobile-service-wheel-window')!;
   for (const label of services) {
     const item = document.createElement('li');
     item.textContent = label;

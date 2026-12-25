@@ -39,6 +39,9 @@ export function initMobileExperience() {
     .map((selector) => main.querySelector(selector))
     .filter((element): element is Element => Boolean(element));
   const mobile = [...selected, ...original.filter((element) => !selected.includes(element))];
+  const advisor = main.querySelector('#assistenza');
+  if (advisor && mobile.includes(advisor))
+    mobile.push(...mobile.splice(mobile.indexOf(advisor), 1));
   const support = main.querySelector<HTMLElement>('.faq-intro .support-link');
   const faqGrid = main.querySelector<HTMLElement>('.faq-grid');
   const supportOrigin = document.createComment('support-original-position');
@@ -47,7 +50,7 @@ export function initMobileExperience() {
   supportPanel.className = 'mobile-support';
   supportPanel.innerHTML = localizeMarkup(
     portraitFaces() +
-      '<h3>Hai ancora dubbi?</h3><p>Una persona di Billding ti aiuta a fare chiarezza.</p>' +
+      '<h3>Hai ancora dubbi?</h3><p>Parla con un esperto Billding.</p>' +
       button('Contatta Billding', support?.getAttribute('href') || 'mailto:support@billding.it') +
       '<small class="portrait-disclosure">Ritratti illustrativi</small>',
   );

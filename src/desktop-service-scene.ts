@@ -32,7 +32,7 @@ function scenes() {
       .join(
         '',
       )}</div><div class="dss-board-foot" aria-hidden="true">${check}Al cambio pensiamo noi.</div></div>`,
-    `<div class="dss-board dss-monitor" role="img" aria-label="Monitoraggio della tariffa: controllo attivo, rilevamento del rinnovo e avviso prima del rincaro. Il cambio richiede sempre la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>Controllo tariffe</strong><span><i class="dss-status-light"></i> Monitoraggio attivo</span></div><div class="dss-monitor-layout" aria-hidden="true"><ol class="dss-monitor-track"><li>${check}<span>Controlliamo la tariffa</span></li><li class="dss-track-current">${bell}<span>Ti avvisiamo in tempo</span></li><li><i></i><span>Decidi tu</span></li></ol><div class="dss-notification"><span class="dss-notification-symbol">${bell}</span><div><span>Billding ti avvisa</span><strong>Tariffa in aumento</strong><p>Valuta una nuova offerta.</p></div></div></div></div>`,
+    `<div class="dss-board dss-monitor" role="img" aria-label="Monitoraggio della tariffa: controllo attivo, rilevamento del rinnovo e avviso prima del rincaro. Il cambio richiede sempre la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>Controllo tariffe</strong><span><i class="dss-status-light"></i> Monitoraggio attivo</span></div><div class="dss-monitor-layout" aria-hidden="true"><div class="dss-notification"><span class="dss-notification-symbol">${bell}</span><div><span>Billding ti avvisa</span><strong>Tariffa in aumento</strong><p>Tu scegli se cambiare.</p></div></div></div></div>`,
   ];
 }
 

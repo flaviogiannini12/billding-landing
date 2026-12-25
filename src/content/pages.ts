@@ -11,7 +11,7 @@ export interface Step {
 export const pages = {
   private: {
     title: 'Billding — comparatore bollette di luce, gas e internet',
-    headline: 'Risparmia fino a <em>500 euro</em> sulle bollette di luce, gas e internet.',
+    headline: 'Bollette più leggere.<br><em>Ci pensa Billding.</em>',
     description: 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.',
     cta: 'Inizia ora, è gratis',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 mosse.</span>',
@@ -19,7 +19,7 @@ export const pages = {
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Analizza la tua bolletta sui tuoi consumi.',
+        body: 'Scopri se puoi spendere meno.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
@@ -30,7 +30,7 @@ export const pages = {
         icon: 'arrow-left-right',
       },
       {
-        title: 'Ricevi avvisi sui rincari',
+        title: 'Monitoraggio delle tariffe',
         body: 'Ti avvisiamo se la tariffa aumenta.',
         cta: 'Attiva il monitoraggio gratis',
         icon: 'shield-check',
@@ -71,9 +71,9 @@ export const pages = {
         icon: 'arrow-left-right',
       },
       {
-        title: 'Tieni d’occhio i costi',
+        title: 'Monitoraggio delle tariffe',
         body: 'Monitoriamo le tariffe e ti segnaliamo gli aumenti.',
-        cta: 'Proteggi la tua azienda',
+        cta: 'Attiva il monitoraggio',
         icon: 'shield-check',
       },
     ] satisfies Step[],

@@ -82,3 +82,25 @@
     background: radial-gradient(ellipse at center, #020209c7, #02020980 65%, #02020945);
   }
 }
+
+@media (width >= 1024px), (width >= 768px) and (height >= 600px) {
+  .private-sting .intro-skip:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  [data-audience='private'] .service-directory {
+    background: #faf7fd;
+    border-color: #e8dfef;
+  }
+
+  [data-audience='private'] .service-directory-head > span {
+    color: #371c51;
+  }
+
+  [data-audience='private'] .service-directory .utility-chip:not(.is-active) {
+    border-color: #e0d1ee;
+    color: #522382;
+    background: #fff;
+  }
+}

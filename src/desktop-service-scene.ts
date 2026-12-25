@@ -19,20 +19,20 @@ const esc = (text: string) =>
 
 function scenes() {
   return [
-    `<div class="dss-board dss-upload" role="img" aria-label="Bolletta letta: acquisiti i dati della fornitura, 2.700 kWh di consumi annui e 1.080 euro di spesa annuale"><div class="dss-board-top" aria-hidden="true"><strong>La tua bolletta, più chiara.</strong><span>${check} Dati acquisiti</span></div><div class="dss-upload-layout" aria-hidden="true"><div class="dss-document"><span class="dss-document-icon">${file}</span><strong>bolletta-luce.pdf</strong><span>Il PDF o una foto. Basta questo.</span><div class="dss-document-lines"><i></i><i></i><i></i></div></div><div class="dss-readings"><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl><p>${check}<span>Leggiamo noi i dati.<br>Il confronto parte dai tuoi consumi.</span></p></div></div><div class="dss-board-foot" aria-hidden="true"><span class="dss-status-light"></span>Bollette chiare. Zero dati da ricopiare.</div></div>`,
-    `<div class="dss-board dss-compare" role="img" aria-label="Confronto illustrativo di otto offerte migliorative sui consumi della bolletta. Risparmi annui decrescenti di 502, 438 e 371 euro; cambio solo dopo la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>8 offerte migliorative.</strong><span>Sui tuoi consumi reali</span></div><div class="dss-offer-list" aria-hidden="true">${[
-      ['enel.jI6XDgNT.svg', '502', 'La più conveniente per te'],
+    `<div class="dss-board dss-upload" role="img" aria-label="Bolletta letta: acquisiti i dati della fornitura, 2.700 kWh di consumi annui e 1.080 euro di spesa annuale"><div class="dss-board-top" aria-hidden="true"><strong>Analisi bolletta</strong><span>${check} Dati acquisiti</span></div><div class="dss-upload-layout" aria-hidden="true"><div class="dss-document"><span class="dss-document-icon">${file}</span><strong>bolletta-luce.pdf</strong><span>PDF o foto</span><div class="dss-document-lines"><i></i><i></i><i></i></div></div><div class="dss-readings"><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl><p>${check}<span>Confronto sui tuoi consumi</span></p></div></div></div>`,
+    `<div class="dss-board dss-compare" role="img" aria-label="Confronto illustrativo di otto offerte migliorative sui consumi della bolletta. Risparmi annui decrescenti di 502, 438 e 371 euro; cambio solo dopo la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>8 offerte</strong><span>Sui tuoi consumi reali</span></div><div class="dss-offer-list" aria-hidden="true">${[
+      ['enel.jI6XDgNT.svg', '502', 'Miglior risparmio'],
       ['eon.haC3O3VG.png', '438', 'Prezzo indicizzato'],
       ['a2a.n02uKt5K.png', '371', 'Prezzo fisso'],
     ]
       .map(
         ([logo, price, label], index) =>
-          `<div class="dss-offer ${index === 0 ? 'dss-offer-selected' : ''}"><div class="dss-offer-provider"><img src="/assets/${logo}" alt="" width="90" height="32"><span>${label}</span></div><div class="dss-offer-saving"><strong>${price} <small>€</small></strong><span>di risparmio /anno</span></div><span class="dss-offer-choice">${index === 0 ? check : '<i></i>'}</span></div>`,
+          `<div class="dss-offer ${index === 0 ? 'dss-offer-selected' : ''}"><div class="dss-offer-provider"><img src="/assets/${logo}" alt="" width="90" height="32"><span>${label}</span></div><div class="dss-offer-saving"><strong>${price} <small>€</small></strong><span>risparmio annuo</span></div><span class="dss-offer-choice">${index === 0 ? check : '<i></i>'}</span></div>`,
       )
       .join(
         '',
-      )}</div><div class="dss-board-foot" aria-hidden="true">${check}Se approvi, al passaggio pensiamo noi.</div></div>`,
-    `<div class="dss-board dss-monitor" role="img" aria-label="Monitoraggio della tariffa: controllo attivo, rilevamento del rinnovo e avviso prima del rincaro. Il cambio richiede sempre la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>Il risparmio continua.</strong><span><i class="dss-status-light"></i> Monitoraggio attivo</span></div><div class="dss-monitor-layout" aria-hidden="true"><ol class="dss-monitor-track"><li>${check}<span>Controlliamo la tariffa<small>Il servizio continua dopo il cambio.</small></span></li><li class="dss-track-current">${bell}<span>Ti avvisiamo in tempo<small>Un avviso prima dei rincari.</small></span></li><li><i></i><span>Decidi tu<small>Nessun cambio senza il tuo sì.</small></span></li></ol><div class="dss-notification"><span class="dss-notification-symbol">${bell}</span><div><span>Billding ti avvisa</span><strong>La tua tariffa<br>sta cambiando.</strong><p>Ti aiutiamo a valutare<br>una nuova offerta.</p></div></div></div><div class="dss-board-foot" aria-hidden="true">${check}Sempre dalla parte del tuo risparmio.</div></div>`,
+      )}</div><div class="dss-board-foot" aria-hidden="true">${check}Al cambio pensiamo noi.</div></div>`,
+    `<div class="dss-board dss-monitor" role="img" aria-label="Monitoraggio della tariffa: controllo attivo, rilevamento del rinnovo e avviso prima del rincaro. Il cambio richiede sempre la tua approvazione"><div class="dss-board-top" aria-hidden="true"><strong>Controllo tariffe</strong><span><i class="dss-status-light"></i> Monitoraggio attivo</span></div><div class="dss-monitor-layout" aria-hidden="true"><ol class="dss-monitor-track"><li>${check}<span>Controlliamo la tariffa</span></li><li class="dss-track-current">${bell}<span>Ti avvisiamo in tempo</span></li><li><i></i><span>Decidi tu</span></li></ol><div class="dss-notification"><span class="dss-notification-symbol">${bell}</span><div><span>Billding ti avvisa</span><strong>Tariffa in aumento</strong><p>Valuta una nuova offerta.</p></div></div></div></div>`,
   ];
 }
 
@@ -48,7 +48,7 @@ export function initDesktopServiceScene() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const originalHidden = source.hidden;
   const sourceActions = [...source.querySelectorAll<HTMLAnchorElement>('.feature-copy > .action')];
-  const labels = ['Carica', 'Scegli', 'Monitora'];
+  const labels = ['Analizza', 'Scegli', 'Monitora'];
   const scene = document.createElement('div');
   scene.className = 'desktop-service-scene dss-static';
   const visuals = scenes();

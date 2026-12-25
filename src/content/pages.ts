@@ -12,28 +12,26 @@ export const pages = {
   private: {
     title: 'Billding — comparatore bollette di luce, gas e internet',
     headline: 'Risparmia fino a <em>500 euro</em> sulle bollette di luce, gas e internet.',
-    description:
-      'Carica una bolletta: il comparatore Billding confronta in tempo reale le offerte di luce, gas, internet e telefonia sui tuoi consumi reali.',
+    description: 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.',
     cta: 'Inizia ora, è gratis',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 mosse.</span>',
-    howDescription:
-      'Tu carichi una bolletta, al resto pensiamo noi. Nessuna burocrazia, nessun costo nascosto.',
+    howDescription: 'Confronto gratuito. Decidi tu se cambiare.',
     steps: [
       {
-        title: 'Carica una bolletta',
-        body: 'Ricevi in tempo reale un preventivo di risparmio basato sui tuoi consumi.',
+        title: 'Analizza la tua bolletta',
+        body: 'Analizza la tua bolletta sui tuoi consumi.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
-        title: 'Cambia fornitore senza stress',
-        body: 'Se ti conviene, attiva gratuitamente la nuova fornitura senza alcuna burocrazia.',
+        title: 'Scegli se cambiare',
+        body: 'Se ti conviene, gestiamo noi il passaggio.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
-        title: 'Proteggiti dai futuri rincari',
-        body: 'Il servizio monitora le tue nuove tariffe e ti avvisa in caso di futuri aumenti del fornitore.',
+        title: 'Ricevi avvisi sui rincari',
+        body: 'Ti avvisiamo se la tariffa aumenta.',
         cta: 'Attiva il monitoraggio gratis',
         icon: 'shield-check',
       },
@@ -55,27 +53,26 @@ export const pages = {
     title: 'Billding — analisi bollette aziendali: luce, gas e internet',
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
     description:
-      'Carichi una bolletta. Analizziamo la tariffa, confrontiamo le offerte dei fornitori partner e, se approvi, attiviamo noi la più conveniente. Se la tua offerta regge il confronto, te lo diciamo.',
+      'Confrontiamo le offerte dei fornitori partner sui consumi della tua impresa. Tu scegli, noi gestiamo il cambio.',
     cta: 'Inizia ora',
     howTitle: 'Tre mosse per tenere i costi <span>sotto controllo.</span>',
-    howDescription:
-      'Analizziamo, attiviamo e monitoriamo al posto tuo. Tu approvi: a ogni passaggio pensiamo noi.',
+    howDescription: 'Analisi, cambio e monitoraggio. Tu decidi.',
     steps: [
       {
-        title: 'Scopri quanto puoi risparmiare',
-        body: 'In pochi secondi sai quanto stai pagando di troppo e quanto puoi risparmiare. Basta una bolletta, senza impegno.',
+        title: 'Analizza la tua bolletta',
+        body: 'Scopri la tua stima di risparmio, gratis.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
-        title: 'Paghi meno, senza pensieri',
-        body: 'Attiviamo noi la fornitura più conveniente al posto tuo: contratto, voltura e disdetta inclusi. Nessuna interruzione, zero burocrazia.',
+        title: 'Scegli la tua offerta',
+        body: 'Gestiamo le pratiche. La fornitura continua.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
-        title: 'Resti sempre al prezzo migliore',
-        body: 'Monitoriamo le tue tariffe 24/7 e interveniamo prima che un rincaro colpisca la tua azienda. Sempre dalla parte del risparmio.',
+        title: 'Tieni d’occhio i costi',
+        body: 'Monitoriamo le tariffe e ti segnaliamo gli aumenti.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

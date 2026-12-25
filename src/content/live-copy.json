@@ -3,7 +3,7 @@
     "faq": [
       {
         "question": "Come funziona il confronto delle offerte luce e gas?",
-        "answer": "Carichi una bolletta recente e Billding legge i tuoi consumi reali. Il comparatore confronta le tariffe luce e gas dei fornitori partner e ti mostra il risparmio annuo stimato per ciascuna offerta. Se una ti convince, la attivi online e al cambio pensiamo noi."
+        "answer": "Analizziamo la tua bolletta e stimiamo il risparmio con i fornitori partner. Se scegli un’offerta, gestiamo noi il cambio."
       },
       {
         "question": "Posso confrontare anche le offerte internet e telefonia?",
@@ -31,7 +31,7 @@
       },
       {
         "question": "Quanto tempo richiede?",
-        "answer": "Caricare una bolletta e ricevere la stima di risparmio richiede circa 2 minuti. Se decidi di cambiare fornitore, la procedura online richiede da 5 a 10 minuti in più. Poi ci pensiamo noi: l'attivazione con il nuovo fornitore richiede tipicamente da 2 a 4 settimane."
+        "answer": "L’analisi della bolletta richiede circa 2 minuti. Se decidi di cambiare fornitore, la procedura online richiede da 5 a 10 minuti in più. Poi ci pensiamo noi: l'attivazione con il nuovo fornitore richiede tipicamente da 2 a 4 settimane."
       },
       {
         "question": "Qual è la migliore offerta luce e gas?",
@@ -50,22 +50,22 @@
       {
         "href": "https://billding.it/offerte-luce-gas",
         "title": "Offerte Luce e Gas",
-        "text": "Le offerte luce e gas dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+        "text": "Le offerte luce e gas dei fornitori partner Billding, a prezzo fisso e variabile. Analizza la tua bolletta e scopri gratis quanto risparmi."
       },
       {
         "href": "https://billding.it/offerte-luce-gas/luce",
         "title": "Offerte Luce",
-        "text": "Le offerte luce per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+        "text": "Le offerte luce per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Analizza la tua bolletta e scopri gratis quanto risparmi."
       },
       {
         "href": "https://billding.it/offerte-luce-gas/gas",
         "title": "Offerte Gas",
-        "text": "Le offerte gas per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri gratis quanto risparmi."
+        "text": "Le offerte gas per la casa dei fornitori partner Billding, a prezzo fisso e variabile. Analizza la tua bolletta e scopri gratis quanto risparmi."
       },
       {
         "href": "https://billding.it/offerte-luce-gas/business",
         "title": "Offerte Business",
-        "text": "Le offerte luce e gas per aziende e partita IVA dei fornitori partner Billding, a prezzo fisso e variabile. Carica la bolletta e scopri quanto risparmi."
+        "text": "Le offerte luce e gas per aziende e partita IVA dei fornitori partner Billding, a prezzo fisso e variabile. Analizza la tua bolletta e scopri quanto risparmi."
       }
     ],
     "articles": [
@@ -105,7 +105,7 @@
     "faq": [
       {
         "question": "Billding è adatto alle aziende?",
-        "answer": "Sì. Billding analizza le utenze aziendali (luce, gas, internet e telefonia) di imprese, professionisti e partite IVA, e confronta sui tuoi consumi le offerte dei fornitori partner del mercato libero. Carichi una bolletta e ti mostriamo subito dove puoi risparmiare."
+        "answer": "Sì. Confrontiamo luce, gas, internet e telefonia per imprese, professionisti e partite IVA."
       },
       {
         "question": "Il servizio ha costi per la mia azienda?",
@@ -113,7 +113,7 @@
       },
       {
         "question": "Quanto può risparmiare la mia azienda?",
-        "answer": "Dipende dai tuoi consumi e dai contratti attuali. Carichi una bolletta, confrontiamo le offerte dei fornitori partner e ti mostriamo il risparmio stimato prima di qualsiasi decisione. Se la tua offerta è già conveniente, te lo diciamo."
+        "answer": "Dipende dai tuoi consumi e contratti. Analizza la tua bolletta per vedere una stima e capire se conviene cambiare."
       },
       {
         "question": "Come gestite il cambio fornitore senza interrompere le forniture?",

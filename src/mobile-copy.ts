@@ -2,9 +2,9 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  ['Carica una bolletta.', 'Carica un PDF o una foto della bolletta.'],
-  ['Scegli se cambiare.', 'Scegli l’offerta. Alle pratiche pensiamo noi.'],
-  ['Il risparmio continua.', 'Ti avvisiamo dei rincari. Decidi tu se cambiare.'],
+  ['Analizza la tua bolletta.', 'Basta un PDF o una foto.'],
+  ['Scegli se cambiare.', 'Scegli l’offerta. Al cambio pensiamo noi.'],
+  ['Il risparmio continua.', 'Ti avvisiamo se la tariffa aumenta.'],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
@@ -25,7 +25,7 @@ export function initMobileCopy(audience: Audience) {
   if (audience === 'business')
     replace(
       '.hero-description',
-      'Confrontiamo le offerte dei fornitori partner sui tuoi consumi. Se approvi, al cambio pensiamo noi.',
+      'Confronta le offerte per la tua impresa. Se scegli di cambiare, gestiamo noi il passaggio.',
     );
   replace(
     '.hero-buttons .action-label',
@@ -57,7 +57,7 @@ export function initMobileCopy(audience: Audience) {
           [
             0,
             'Come funziona?',
-            'Carichi una bolletta. Confrontiamo le offerte dei fornitori partner sui tuoi consumi e ti mostriamo il risparmio annuo stimato. Se vuoi cambiare, alle pratiche pensiamo noi.',
+            'Analizziamo la tua bolletta e stimiamo il risparmio con i fornitori partner. Tu scegli, noi gestiamo il cambio.',
           ],
           [
             3,
@@ -92,10 +92,7 @@ export function initMobileCopy(audience: Audience) {
     replace(`.faq-item:nth-child(${index + 1}) .faq-answer p`, answer);
   });
   replace('.final-content h2', 'Inizia a risparmiare<br><span>sulle tue bollette.</span>');
-  replace(
-    '.final-content > p',
-    'Carica una bolletta e scopri quanto puoi risparmiare sui tuoi consumi reali. Gratis, senza impegno.',
-  );
+  replace('.final-content > p', 'Scopri gratis quanto puoi risparmiare.');
   replace(
     '.final-content .action-label',
     audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',

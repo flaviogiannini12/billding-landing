@@ -2,9 +2,9 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  ['Analizza la tua bolletta.', 'Basta un PDF o una foto.'],
+  ['Scopri il tuo risparmio.', 'L’analisi parte dai tuoi consumi.'],
   ['Scegli se cambiare.', 'Scegli l’offerta. Al cambio pensiamo noi.'],
-  ['Il risparmio continua.', 'Ti avvisiamo se la tariffa aumenta.'],
+  ['Monitoraggio tariffe.', 'Ti avvisiamo se la tariffa aumenta.'],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
@@ -91,8 +91,11 @@ export function initMobileCopy(audience: Audience) {
     replace(`.faq-item:nth-child(${index + 1}) summary > span:nth-child(2)`, question);
     replace(`.faq-item:nth-child(${index + 1}) .faq-answer p`, answer);
   });
-  replace('.final-content h2', 'Inizia a risparmiare<br><span>sulle tue bollette.</span>');
-  replace('.final-content > p', 'Scopri gratis quanto puoi risparmiare.');
+  replace('.final-content h2', 'Le tue utenze.<br><span>Una spesa più leggera.</span>');
+  replace(
+    '.final-content > p',
+    'Confrontiamo le offerte sui tuoi consumi. Al cambio pensiamo noi.',
+  );
   replace(
     '.final-content .action-label',
     audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',

@@ -14,5 +14,6 @@ export function monitoringSection(audience: Audience) {
         <div class="monitor-cost monitor-cost--billding"><div><span>Con Billding</span><strong>${euro(annualCost.withBillding)} €</strong></div><div class="monitor-cost-track" aria-hidden="true"><span style="--cost-ratio:${annualCost.withBillding / annualCost.without}"></span></div></div>
       </figure>
       <div class="monitor-notice">${icon('bell-ring')}<div><strong>Ti avvisiamo prima del rincaro.</strong><span>Il cambio, solo se approvi.</span></div>${icon('check')}</div>
+      <p class="monitor-disclaimer">Esempio illustrativo. Il risparmio effettivo dipende dai tuoi consumi e dalla tua offerta.</p>
     </div></div></section>`;
 }

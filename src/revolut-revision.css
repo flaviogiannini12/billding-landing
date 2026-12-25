@@ -104,21 +104,3 @@
     background: #fff;
   }
 }
-
-@media (width >= 1024px) and (height >= 640px) {
-  .dss-monitor .dss-monitor-layout {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    padding: 28px;
-  }
-  .dss-monitor .dss-notification {
-    width: min(100%, 370px);
-    margin: 0;
-  }
-}
-[data-audience='private'] .press-v2 .press-underline {
-  color: #632c9b;
-}
-.ios-offer-actions {
-  justify-content: flex-end;
-}

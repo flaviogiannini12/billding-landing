@@ -44,7 +44,7 @@ function hero(audience: Audience) {
         <div class="mobile-audience-slot">${audienceSwitcher(audience)}</div>
         <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description}</p>
         <div class="hero-buttons">${button(page.cta, onboarding(audience, 'hero'), 'button-light')}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div>
-        <div class="hero-assurances"><span>${icon('check')} Confronto sui tuoi consumi</span><span>${icon('check')} Monitoraggio tariffe</span></div>
+        <div class="hero-assurances"><span>${icon('check')} Bastano 2 minuti</span><span>${icon('check')} Decidi tu se cambiare</span></div>
         <p class="mobile-proof-line"><strong>250.000+</strong> Bollette analizzate</p>
       </div>
       <div class="product-stage" data-enter-media>
@@ -79,15 +79,20 @@ function pressSection() {
       href: 'https://italiaeconomy.it/talentis-2023-tappa-di-napoli-le-start-up/',
     },
   ];
-  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di <span class="press-underline">noi</span></h2><div class="section-heading reveal"><h2>Parlano di <span class="press-underline">noi</span></h2></div><div class="press-logo-wall reveal">${logos.map((p) => `<a href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer"><img src="/assets/${p.image}" alt="${p.name}" width="160" height="48" loading="lazy">${icon('arrow-up-right')}</a>`).join('')}</div></div></section>`;
+  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di noi</h2><div class="section-heading reveal"><h2>Parlano di noi</h2></div><div class="press-logo-wall reveal">${logos.map((p) => `<a href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer"><img src="/assets/${p.image}" alt="${p.name}" width="160" height="48" loading="lazy">${icon('arrow-up-right')}</a>`).join('')}</div></div></section>`;
 }
 
 function steps(audience: Audience) {
   const p = pages[audience];
   const visuals = [analysisVisual(), activationVisual(), protectionVisual(audience)];
+  const details = [
+    ['Confronto sui tuoi consumi reali', 'Analisi gratuita, senza impegno'],
+    ['Contratto e pratiche gestiti da noi', 'Nessuna interruzione di servizio'],
+    ['Avvisi in caso di aumenti', 'Decidi tu se cambiare offerta'],
+  ];
   const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Controllo tariffe'];
   return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2><p>${p.howDescription}</p></div>
-    <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p>${button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
+    <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map((detail) => `<li>${icon('check')} ${detail}</li>`).join('')}</ul>${button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
   </div></div></section>`;
 }
 
@@ -125,7 +130,7 @@ function faq(audience: Audience) {
 }
 
 function italyCta(audience: Audience) {
-  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content"><span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Le tue utenze.<br><span>Una spesa più leggera.</span></h2><p>Confrontiamo le offerte sui tuoi consumi. Al cambio pensiamo noi.</p>${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Inizia ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} Confronto sui tuoi consumi</span><span>${icon('check')} Cambio gestito da noi</span><span>${icon('check')} Monitoraggio tariffe</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
+  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content"><span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Inizia ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} Bastano 2 minuti</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} Decidi tu se cambiare</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
 }
 
 export function renderPage(audience: Audience) {

@@ -22,7 +22,7 @@ export function initMobileCopy(audience: Audience) {
   replace(
     '#hero-title',
     audience === 'private'
-      ? 'Risparmia sulle<br>tue bollette di'
+      ? 'Risparmia sulle tue bollette di'
       : 'Il comparatore etico<br>per la tua <em>azienda.</em>',
   );
   replace(
@@ -33,7 +33,7 @@ export function initMobileCopy(audience: Audience) {
   );
   replace(
     '.hero-buttons .action-label',
-    audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',
+    audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta',
   );
   replace(
     '.hero-assurances',

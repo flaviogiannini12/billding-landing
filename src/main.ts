@@ -26,6 +26,7 @@ import './business-palette.css';
 import './mobile-release.css';
 import './mobile-italy-refinement.css';
 import './dec27-refinement.css';
+import './mobile-layout-polish.css';
 import {
   createIcons,
   ArrowUpRight,
@@ -84,6 +85,7 @@ import { initMobileProductHero } from './mobile-product-hero';
 import { initMobileScrollSteps } from './mobile-scroll-steps';
 import { initMobileCopy } from './mobile-copy';
 import { initMobileReview } from './mobile-review';
+import { initMobilePress } from './mobile-press';
 import { initMobileCounters } from './mobile-counters';
 import { initMobileServices } from './mobile-services';
 import { initMobileBusinessItaly } from './mobile-business-italy';
@@ -193,6 +195,7 @@ initMobileCounters(audience);
 initMobileServices(audience);
 initMobileBusinessItaly(audience);
 initMobileReview();
+initMobilePress();
 initFaqMotion();
 initMobilePricing();
 initMobileDisclosures();

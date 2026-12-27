@@ -16,12 +16,6 @@ export function initMobileCounters(audience: Audience) {
   });
   const metrics = [
     {
-      value: 20000,
-      label: 'Privati che usano Billding',
-      readable: 'Più di 20.000',
-      format: (n: number) => integers.format(Math.floor(n)),
-    },
-    {
       value: 3000000,
       label: 'Di risparmio generato',
       readable: 'Più di 3 milioni di euro',
@@ -48,7 +42,7 @@ export function initMobileCounters(audience: Audience) {
       .join('') +
     '</dl><div class="mobile-counter-action">' +
     button(
-      audience === 'private' ? 'Inizia ora, è gratis' : 'Analizza la bolletta',
+      audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta',
       onboarding(audience, 'mobile-numeri'),
     ) +
     '</div></div>';

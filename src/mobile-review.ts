@@ -28,18 +28,30 @@ export function initMobileReview() {
     '<a href="https://it.trustpilot.com/review/billding.it" target="_blank" rel="noopener noreferrer">Scopri tutte le recensioni</a>';
   let mounted = false;
   let span = 0;
+  let origin = 0;
   let settle: ReturnType<typeof setTimeout> | undefined;
   const normalize = () => {
-    if (!mounted || !span || reduced.matches) return;
+    if (!mounted || !span) return;
     const x = wall.scrollLeft;
-    if (x < span || x >= span * 2) wall.scrollLeft = span + ((((x - span) % span) + span) % span);
+    if (x < origin - span / 2 || x >= origin + span * 1.5)
+      wall.scrollLeft = origin + ((((x - origin) % span) + span) % span);
+  };
+  const center = (tile: HTMLElement) => {
+    const rect = tile.getBoundingClientRect();
+    return (
+      wall.scrollLeft +
+      rect.left -
+      wall.getBoundingClientRect().left -
+      (wall.clientWidth - rect.width) / 2
+    );
   };
   const measure = () => {
-    if (!mounted || reduced.matches) return;
+    if (!mounted) return;
     const previousSpan = span;
-    const offset = previousSpan ? (wall.scrollLeft - previousSpan) / previousSpan : 0;
-    span = tiles[0].getBoundingClientRect().left - before[0].getBoundingClientRect().left;
-    wall.scrollLeft = span * (1 + offset);
+    const offset = previousSpan ? (wall.scrollLeft - origin) / previousSpan : 0;
+    span = center(tiles[0]) - center(before[0]);
+    origin = center(tiles[0]);
+    wall.scrollLeft = origin + span * offset;
     normalize();
   };
   // Recenter only after native swipe momentum and snapping have settled.
@@ -59,10 +71,8 @@ export function initMobileReview() {
     )
       return;
     event.preventDefault();
-    const step = reduced.matches
-      ? (tiles[1]?.offsetLeft || 0) - tiles[0].offsetLeft
-      : span / tiles.length;
-    const index = Math.round((wall.scrollLeft - (reduced.matches ? 0 : span)) / Math.max(1, step));
+    const step = span / tiles.length;
+    const index = Math.round((wall.scrollLeft - origin) / Math.max(1, step));
     const next =
       event.key === 'Home'
         ? 0
@@ -70,7 +80,7 @@ export function initMobileReview() {
           ? tiles.length - 1
           : index + (event.key === 'ArrowRight' ? 1 : -1);
     wall.scrollTo({
-      left: (reduced.matches ? 0 : span) + next * step,
+      left: origin + next * step,
       behavior: reduced.matches ? 'instant' : 'smooth',
     });
   });
@@ -82,19 +92,13 @@ export function initMobileReview() {
       wall.setAttribute('aria-label', 'Recensioni dei clienti, scorri per leggerle');
       wall.tabIndex = 0;
       wall.after(controls);
-      if (!reduced.matches && !mounted) {
+      if (!mounted) {
         wall.classList.add('is-looping');
         wall.prepend(...before);
         wall.append(...after);
         mounted = true;
         span = 0;
         measure();
-      }
-      if (reduced.matches) {
-        before.concat(after).forEach((tile) => tile.remove());
-        wall.classList.remove('is-looping');
-        mounted = false;
-        span = 0;
       }
     } else {
       before.concat(after).forEach((tile) => tile.remove());

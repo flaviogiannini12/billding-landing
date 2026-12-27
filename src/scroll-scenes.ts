@@ -30,7 +30,7 @@ export function initItalyScene() {
     section.style.setProperty('--italy-image-scale', '1');
     section.style.setProperty('--italy-text', text.toFixed(3));
     section.style.setProperty('--italy-text-y', `${(1 - text) * 28}px`);
-    section.style.setProperty('--italy-shade', `${0.12 + text * 0.58}`);
+    section.style.setProperty('--italy-shade', `${0.12 + text * 0.76}`);
     section.style.setProperty('--italy-cue', `${1 - clamp(progress / 0.2)}`);
   };
 
@@ -94,5 +94,8 @@ export function initProductDemos() {
     },
     { threshold: 0.35 },
   );
-  document.querySelectorAll('.product-demo').forEach((demo) => observer.observe(demo));
+  document.querySelectorAll('.product-demo').forEach((demo) => {
+    demo.classList.add('is-demo-observed');
+    observer.observe(demo);
+  });
 }

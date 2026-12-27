@@ -1,7 +1,4 @@
 import { compactMobileMedia } from './media';
-import { button } from './ui';
-import { portraitFaces } from './brand-visuals';
-import { localizeMarkup } from './site-path';
 
 /** A shorter reading order, kept in the DOM so keyboard and visual order agree. */
 export function initMobileExperience() {
@@ -32,29 +29,18 @@ export function initMobileExperience() {
     '#parlano-di-noi',
     '#come-funziona',
     '#prezzi',
+    '.app-compact',
     '#recensioni',
+    '#assistenza',
     '#faq',
   ];
   const selected = priorities
     .map((selector) => main.querySelector(selector))
     .filter((element): element is Element => Boolean(element));
   const mobile = [...selected, ...original.filter((element) => !selected.includes(element))];
-  const advisor = main.querySelector('#assistenza');
-  if (advisor && mobile.includes(advisor))
-    mobile.push(...mobile.splice(mobile.indexOf(advisor), 1));
   const support = main.querySelector<HTMLElement>('.faq-intro .support-link');
-  const faqGrid = main.querySelector<HTMLElement>('.faq-grid');
   const supportOrigin = document.createComment('support-original-position');
   support?.before(supportOrigin);
-  const supportPanel = document.createElement('div');
-  supportPanel.className = 'mobile-support';
-  supportPanel.innerHTML = localizeMarkup(
-    portraitFaces() +
-      '<h3>Hai ancora dubbi?</h3><p>Parla con un esperto Billding.</p>' +
-      button('Contatta Billding', support?.getAttribute('href') || 'mailto:support@billding.it') +
-      '<small class="portrait-disclosure">Ritratti illustrativi</small>',
-  );
-  supportPanel.querySelector('.action-arrow')?.remove();
   let lastFocused: HTMLElement | null = null;
   document.addEventListener('focusin', (event) => {
     const target = event.target;
@@ -76,24 +62,13 @@ export function initMobileExperience() {
     const fragment = document.createDocumentFragment();
     (compactMode ? mobile : original).forEach((element) => fragment.append(element));
     main.append(fragment);
-    let restoredSupportFocus = false;
-    if (support && faqGrid) {
-      if (compactMode) {
-        support.remove();
-        faqGrid.append(supportPanel);
-      } else {
-        const restoreSupportFocus = supportPanel.contains(active);
-        supportPanel.remove();
-        supportOrigin.after(support);
-        if (restoreSupportFocus) {
-          support.focus({ preventScroll: true });
-          restoredSupportFocus = true;
-        }
-      }
+    // The full consultant banner now precedes the FAQ on mobile, too.
+    if (support) {
+      if (compactMode) support.remove();
+      else supportOrigin.after(support);
     }
-    if (!restoredSupportFocus && wasInside && active.getClientRects().length)
-      active.focus({ preventScroll: true });
-    else if (!restoredSupportFocus && wasInside && active) {
+    if (wasInside && active.getClientRects().length) active.focus({ preventScroll: true });
+    else if (wasInside && active) {
       const planAction = active
         .closest('[data-plan-features]')
         ?.closest('.price-card')

@@ -23,7 +23,7 @@ function artworks() {
           `<div class="mss-offer-row"><img src="/assets/${provider}" alt=""><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
       )
       .join('')}</div>`,
-    `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>Avviso rincari</strong></div></div></div>`,
+    `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>La tua offerta non è più conveniente</strong><span>Nuova offerta disponibile. Decidi tu se cambiare.</span></div></div></div>`,
   ];
 }
 /** A natural vertical sequence retains previous steps; motion traces its connectors. */

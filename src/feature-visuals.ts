@@ -8,10 +8,10 @@ const demoHeader = (title: string, status: string) =>
 export function analysisVisual() {
   return `<div class="product-demo analysis-demo" role="img" aria-label="Esempio di analisi: 2.700 kWh, da 1.080 a 600 euro l’anno, risparmio di 480 euro">
     ${demoHeader('Analisi bolletta', 'Analisi completata')}
-    <div class="demo-file"><span class="demo-file-icon">${icon('file-text')}</span><div><b>bolletta-luce.pdf</b><small>Dati acquisiti</small></div>${icon('check')}</div>
+    <div class="demo-file"><span class="demo-file-icon">${icon('file-text')}</span><div><b>bolletta-luce.pdf</b></div>${icon('check')}</div>
     <div class="demo-reading"><div><span>Consumi annui</span><strong>2.700 <small>kWh</small></strong></div><div><span>La tua spesa annua</span><strong>1.080 <small>€</small></strong></div></div>
-    <div class="demo-costs"><div><span>La tua offerta</span><div class="demo-bar demo-bar-old"></div><b>1.080 €</b></div><div><span>Con Billding</span><div class="demo-bar demo-bar-new"></div><b>600 €</b></div></div>
-    <div class="demo-savings"><div><span>Risparmio stimato</span><strong>480 €<small>/anno</small></strong></div><span class="demo-savings-symbol">${icon('trending-down')}</span></div>
+    <div class="demo-costs"><div><span>La tua offerta</span><div class="demo-bar demo-bar-old"></div><b>1.080 €</b></div><div><span>Nuova offerta</span><div class="demo-bar demo-bar-new"></div><b>600 €</b></div></div>
+    <div class="demo-savings"><div><span>Risparmio stimato grazie a Billding</span><strong>480 €<small>/anno</small></strong></div><span class="demo-savings-symbol">${icon('trending-down')}</span></div>
     <span class="demo-disclaimer">Esempio illustrativo</span>
   </div>`;
 }

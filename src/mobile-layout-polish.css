@@ -265,49 +265,19 @@
 /* Business: a shorter opening screen and protection built into the paid plan itself. */
 @media (width < 768px), (width < 1024px) and (height < 600px) {
   [data-audience='business'] .hero.hero-business {
-    min-height: 0;
-    padding: calc(164px + env(safe-area-inset-top)) 0 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100svh;
+    padding: calc(172px + env(safe-area-inset-top)) 0 24px;
   }
   [data-audience='business'] .hero.hero-business .hero-grid {
+    flex: none;
     min-height: 0;
     justify-content: flex-start;
   }
   [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: calc(100% - 40px);
-    max-width: 420px;
-    margin: 34px auto 0;
-    padding: 20px 0 0;
-    border-top: 1px solid #ffffff26;
-    gap: 0;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
-    padding: 0 6px;
-    border: 0;
-    text-align: center;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat:first-child {
     display: none;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat:last-child {
-    border-left: 1px solid #ffffff26;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat strong {
-    color: #b0dac5;
-    font-size: clamp(24px, 7.2vw, 34px);
-    line-height: 1.15;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat > span {
-    max-width: none;
-    color: #d3ddd7;
-    text-align: center;
-    font-size: 12px;
-    line-height: 1.35;
   }
 
   [data-audience='business']
@@ -604,129 +574,128 @@
   }
 }
 
-.mobile-business-preview {
+/* A sculptural brand mark sits directly in the existing dark architectural scene. */
+.business-hero-sculpture {
   display: none;
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {
-  /* A miniature savings dashboard gives the business opening screen a visual focus. */
-  [data-audience='business'] .hero-business .mobile-business-preview {
-    display: block;
+  [data-audience='business'] .hero-business .business-hero-sculpture {
+    display: grid;
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    width: calc(100% - 40px);
-    max-width: 360px;
-    margin: 25px auto 0;
-    padding: 17px 18px 12px;
-    text-align: left;
-    color: #eef6f1;
-    background:
-      radial-gradient(ellipse at 92% 0%, #527c6770, transparent 65%),
-      linear-gradient(145deg, #293a33f5, #1c2723f5 65%, #23332bf5);
-    border: 1px solid #a6d9bb45;
-    border-radius: 20px;
-    box-shadow:
-      0 14px 36px #0000003b,
-      inset 0 1px 0 #e3f6e315;
-  }
-  .business-preview-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .business-preview-head > div > span {
-    display: block;
-    font-size: 12px;
-    color: #c4d6ca;
-  }
-  .business-preview-head strong {
-    display: block;
-    margin-top: 2px;
-    color: #b7e5cd;
-    font-size: 36px;
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.05em;
-  }
-  .business-preview-head small {
-    margin-left: 6px;
-    color: #cee0d5;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-  .business-preview-trend {
-    display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid #b7e5cd50;
-    border-radius: 50%;
-    color: #b7e5cd;
-    background: #b7e5cd0b;
+    align-content: center;
+    flex: 1;
+    min-height: 224px;
+    width: calc(100% - 40px);
+    max-width: 430px;
+    margin: 24px auto 0;
+    padding-bottom: 20px;
+    pointer-events: none;
   }
-  .business-preview-trend svg {
-    width: 21px;
-    height: 21px;
-    stroke-width: 1.5;
-  }
-  .business-preview-chart {
-    display: grid;
-    gap: 10px;
-    margin-top: 15px;
-  }
-  .business-preview-chart > div {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    gap: 5px 8px;
-    font-size: 11px;
-    color: #d3ded7;
-  }
-  .business-preview-chart b {
-    color: #edf5ef;
-    font-weight: 500;
-  }
-  .business-preview-chart > div:last-child b {
-    color: #b7e5cd;
-  }
-  .business-preview-bar {
+  .business-hero-sculpture img {
+    z-index: 1;
+    position: relative;
     display: block;
-    grid-column: 1 / -1;
-    height: 5px;
-    background: #8c9d9390;
-    border-radius: 999px;
-    transform-origin: left;
+    width: clamp(120px, 44vw, 180px);
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+    filter: grayscale(1) sepia(0.27) hue-rotate(91deg) saturate(0.8) brightness(1.13)
+      drop-shadow(0 13px 15px #0009);
+    transform: rotate(-8deg);
   }
-  .business-preview-bar.is-new {
-    width: 55.56%;
-    background: linear-gradient(90deg, #6ea88b, #b3e4c9);
+  .business-sculpture-glow {
+    position: absolute;
+    inset: 3% -4% 0;
+    background: radial-gradient(ellipse at 50% 49%, #7db99a25 0%, #7db99a0e 34%, transparent 70%);
+    z-index: -1;
   }
-  .mobile-business-preview figcaption {
-    margin-top: 11px;
-    text-align: center;
-    color: #afc0b5;
-    font-size: 10px;
-  }
-  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 {
-    margin-top: 25px;
+  .business-sculpture-ground {
+    position: absolute;
+    top: 76%;
+    width: min(80%, 280px);
+    height: 45px;
+    border-radius: 50%;
+    transform: rotate(-5deg);
+    background: radial-gradient(ellipse, #9bd5b82b, #5e8a7511 37%, transparent 70%);
+    filter: blur(7px);
+    z-index: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .business-preview-bar {
-      animation: business-preview-fill 1s 0.2s cubic-bezier(0.18, 0.75, 0.22, 1) both;
+    .business-hero-sculpture img {
+      animation: sculpture-settle 1.25s cubic-bezier(0.16, 0.75, 0.3, 1) both;
     }
-    .business-preview-bar.is-new {
-      animation-delay: 0.45s;
-    }
+  }
+
+  /* Keep the private statistics below the first screen, even on taller phones. */
+  [data-audience='private'] .hero {
+    min-height: 100svh;
+  }
+  [data-audience='private'] .hero .mobile-service-strip {
+    margin-bottom: 39px;
+  }
+  [data-audience='private'] .hero .product-stage {
+    margin-top: 21px;
+    height: clamp(290px, calc(100svh - 425px), 390px);
+  }
+  .has-mobile-scroll-steps .mss-copy h3 {
+    font-size: 20px;
+    font-weight: 550;
+  }
+  .has-mobile-scroll-steps .mss-copy p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .has-mobile-scroll-steps .mss-stage {
+    margin-top: 23px;
+  }
+  .has-mobile-scroll-steps .mss-art.mobile-product-demo {
+    padding: 18px 17px 14px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-header {
+    margin-bottom: 17px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs {
+    gap: 12px;
+    padding-bottom: 17px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs > div {
+    grid-template-columns: 76px minmax(0, 1fr) 52px;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs > div > span {
+    font-size: 11px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-savings {
+    padding: 11px 13px;
+  }
+  .has-mobile-scroll-steps .mss-step .mss-secondary-action {
+    margin-top: 22px;
   }
 }
-@keyframes business-preview-fill {
+@media (width >= 600px) and (width < 1024px) and (height < 600px) {
+  [data-audience='private'] .hero .product-stage {
+    height: 226px;
+    margin-top: 0;
+  }
+  [data-audience='business'] .hero-business .business-hero-sculpture {
+    min-height: 140px;
+  }
+  .business-hero-sculpture img {
+    width: 90px;
+    max-height: 140px;
+  }
+}
+@keyframes sculpture-settle {
   from {
-    transform: scaleX(0.05);
+    opacity: 0.4;
+    transform: translateY(8px) rotate(-5deg);
   }
   to {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: translateY(0) rotate(-8deg);
   }
 }
 @keyframes pocket-reveal {

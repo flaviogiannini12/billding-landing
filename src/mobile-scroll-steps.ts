@@ -30,15 +30,27 @@ export function initMobileScrollSteps() {
         const title = card.querySelector('.demo-title');
         if (header && title) header.prepend(title);
         if (index === 0) {
-          const status = card.querySelector('.demo-status');
-          if (status?.lastChild) status.lastChild.textContent = ' Completata';
+          card.querySelector('.demo-file')?.remove();
+          card.querySelector('.demo-reading')?.remove();
+          title && (title.textContent = 'Analisi completata');
+          card.querySelector('.demo-status')?.remove();
+          card.setAttribute(
+            'aria-label',
+            'Esempio di confronto: da 1.080 a 600 euro all’anno, risparmio stimato di 480 euro',
+          );
+          const labels = card.querySelectorAll('.demo-costs > div > span');
+          if (labels[0]) labels[0].textContent = 'Attuale';
+          if (labels[1]) labels[1].textContent = 'Nuova offerta';
           const saving = card.querySelector('.demo-savings > div > span');
           if (saving) saving.textContent = 'Risparmio stimato';
         }
       }
+      if (index === 1) {
+        card.querySelector('.demo-status')?.remove();
+        card.querySelector('.activation-saving')?.remove();
+      }
       if (index === 2) {
-        const label = card.querySelector('.renewal-heading > div > span');
-        if (label) label.textContent = 'Monitoraggio Billding';
+        card.querySelector('.renewal-heading > div > span')?.remove();
         card.querySelector('.renewal-choice')?.remove();
       }
       return card.outerHTML;
@@ -68,9 +80,7 @@ export function initMobileScrollSteps() {
           escapeText(
             index === 2 && document.querySelector('#prezzi')
               ? 'Scopri i piani'
-              : ['Analizza la tua bolletta', 'Confronta le offerte', 'Attiva il monitoraggio'][
-                  index
-                ],
+              : ['Verifica ora, è gratis', 'Confronta le offerte', 'Attiva il monitoraggio'][index],
           ) +
           '</span></a></li>',
       )

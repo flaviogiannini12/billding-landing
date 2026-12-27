@@ -4,10 +4,7 @@ import type { Audience } from './content/pages';
 const mobileSteps = [
   ['Analizza la tua bolletta.', 'Basta un PDF o una foto.'],
   ['Scegli se cambiare.', 'Scegli l’offerta. Al cambio pensiamo noi.'],
-  [
-    'Il risparmio continua.',
-    'Ti avvisiamo se la tua offerta non è più conveniente. Sei tu a decidere se cambiare.',
-  ],
+  ['Il risparmio continua.', 'Ti avvisiamo quando la tua offerta non conviene più.'],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
@@ -45,10 +42,10 @@ export function initMobileCopy(audience: Audience) {
     const body =
       index === 0
         ? audience === 'private'
-          ? 'Carica un PDF o una foto: troviamo le offerte più convenienti per te.'
-          : 'Carica un PDF o una foto: troviamo le offerte più convenienti per la tua impresa.'
+          ? 'Carica la bolletta. Al confronto pensiamo noi.'
+          : 'Carica la bolletta. Al confronto pensiamo noi.'
         : index === 1
-          ? 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.'
+          ? 'Se ti conviene, gestiamo noi il cambio.'
           : originalBody;
     step.dataset.mobileTitle = title;
     step.dataset.mobileBody = body;

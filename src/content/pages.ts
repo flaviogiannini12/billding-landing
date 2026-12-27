@@ -15,18 +15,18 @@ export const pages = {
     description:
       'Billding è il primo comparatore etico in Italia. Se risparmi attivi la nuova offerta in pochi clic e al resto ci pensa Billding.',
     cta: 'Verifica ora, è gratis',
-    howTitle: 'Dalla bolletta al risparmio, <span>in 3 mosse.</span>',
-    howDescription: 'Confronto gratuito. Decidi tu se cambiare.',
+    howTitle: 'Dalla bolletta al risparmio, <span>in 3 passaggi</span>',
+    howDescription: '',
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Analizza la tua bolletta sui tuoi consumi.',
+        body: 'Carica un PDF o una foto: troviamo le offerte più convenienti per te.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se ti conviene, gestiamo noi il passaggio.',
+        body: 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },

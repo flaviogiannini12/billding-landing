@@ -16,17 +16,23 @@ export function initMobileCounters(audience: Audience) {
   });
   const metrics = [
     {
-      value: 250000,
-      label: 'Bollette analizzate',
-      readable: 'Più di 250.000',
-      format: (n: number) => '+' + integers.format(Math.floor(n)),
+      value: 20000,
+      label: 'Privati che usano Billding',
+      readable: 'Più di 20.000',
+      format: (n: number) => integers.format(Math.floor(n)) + '+',
     },
     {
       value: 3000000,
-      label: 'Risparmiati dagli italiani',
+      label: 'Di risparmio generato',
       readable: 'Più di 3 milioni di euro',
       format: (n: number) =>
-        n === 3000000 ? '+3M €' : '+' + millions.format(Math.floor(n / 10000) / 100) + 'M €',
+        n === 3000000 ? '€3+ M' : '€' + millions.format(Math.floor(n / 10000) / 100) + 'M',
+    },
+    {
+      value: 250000,
+      label: 'Bollette analizzate',
+      readable: 'Più di 250.000',
+      format: (n: number) => integers.format(Math.floor(n)) + '+',
     },
   ];
   const section = document.createElement('section');

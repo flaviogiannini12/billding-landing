@@ -52,11 +52,19 @@ function hero(audience: Audience) {
       </div>
     </div>
     `
-  }<div class="container hero-stats metrics-v2" aria-label="Billding in numeri">${[
-    { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
-    { number: 3, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
-    { number: 30000, prefix: '', suffix: '', label: 'Aziende che usano Billding' },
-  ]
+  }<div class="container hero-stats metrics-v2" aria-label="Billding in numeri">${(audience ===
+  'private'
+    ? [
+        { number: 20000, prefix: '', suffix: '+', label: 'Privati che usano Billding' },
+        { number: 3, prefix: '€', suffix: '+ M', label: 'Di risparmio generato' },
+        { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
+      ]
+    : [
+        { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
+        { number: 3, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
+        { number: 30000, prefix: '', suffix: '', label: 'Aziende che usano Billding' },
+      ]
+  )
     .map(
       (stat) =>
         `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
@@ -87,17 +95,21 @@ function steps(audience: Audience) {
   const visuals = [analysisVisual(), activationVisual(), protectionVisual(audience)];
   const details = [
     ['Confronto sui tuoi consumi reali', 'Analisi gratuita, senza impegno'],
-    ['Contratto e pratiche gestiti da noi', 'Nessuna interruzione di servizio'],
+    [
+      'Contratto e pratiche gestiti da noi',
+      'Nessuna interruzione di servizio',
+      ...(audience === 'private' ? ['Nessun intervento tecnico'] : []),
+    ],
     ['Avvisi in caso di aumenti', 'Decidi tu se cambiare offerta'],
   ];
   const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Controllo tariffe'];
-  return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2><p>${p.howDescription}</p></div>
+  return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2>${p.howDescription ? `<p>${p.howDescription}</p>` : ''}</div>
     <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map((detail) => `<li>${icon('check')} ${detail}</li>`).join('')}</ul>${button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
   </div></div></section>`;
 }
 
-function providersSection() {
-  return `<section class="providers-section"><div class="container"><p>Solo le migliori offerte dei migliori fornitori, pensate su misura per te</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="120" height="40" loading="lazy">`).join('')}</div></div></section>`;
+function providersSection(audience: Audience) {
+  return `<section class="providers-section"><div class="container"><p>${audience === 'private' ? 'Solo le migliori offerte dei nostri fornitori selezionati' : 'Solo le migliori offerte dei migliori fornitori, pensate su misura per te'}</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="120" height="40" loading="lazy">`).join('')}</div></div></section>`;
 }
 
 function pricing(audience: Audience) {
@@ -106,8 +118,8 @@ function pricing(audience: Audience) {
   </div></section>`;
 }
 
-function appSection() {
-  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Scarica l’app Billding.</h2><p>Le tue utenze, in un’unica app.</p></div></div><div class="app-downloads"><a class="download-badge download-badge--apple" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48" loading="lazy"></a><a class="download-badge download-badge--google" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-it.png" alt="Disponibile su Google Play" width="185" height="72" loading="lazy"></a></div></div></section>`;
+function appSection(audience: Audience) {
+  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Scarica l’app Billding.</h2><p>${audience === 'private' ? 'Un’app, le tue utenze.' : 'Le tue utenze, in un’unica app.'}</p></div></div><div class="app-downloads"><a class="download-badge download-badge--apple" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48" loading="lazy"></a><a class="download-badge download-badge--google" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-it.png" alt="Disponibile su Google Play" width="185" height="72" loading="lazy"></a></div></div></section>`;
 }
 
 function editorial() {
@@ -120,10 +132,10 @@ function faq(audience: Audience) {
 }
 
 function italyCta(audience: Audience) {
-  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content"><span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Inizia ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} Bastano 2 minuti</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} Decidi tu se cambiare</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
+  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content"><span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Verifica ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} ${audience === 'private' ? 'Analisi imparziale' : 'Bastano 2 minuti'}</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} ${audience === 'private' ? 'Nessun vincolo' : 'Decidi tu se cambiare'}</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${monitoringSection(audience)}${providersSection()}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${appSection()}${clientWall()}${expertBanner()}${faq(audience)}${audience === 'private' ? editorial() : ''}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${monitoringSection(audience)}${providersSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${appSection(audience)}${clientWall()}${expertBanner()}${faq(audience)}${audience === 'private' ? editorial() : ''}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
   return localizeMarkup(html);
 }

@@ -6,10 +6,16 @@ export function initMetricCounters() {
   const active = new Map<HTMLElement, number>();
   const text = (el: HTMLElement, value: number) =>
     `${el.dataset.prefix || ''}${format.format(value)}${el.dataset.suffix || ''}`;
+  const render = (el: HTMLElement, value: number) => {
+    const formatted = text(el, value);
+    if (el.querySelector('.metric-plus') && el.firstChild)
+      el.firstChild.textContent = formatted.slice(0, -1);
+    else el.textContent = formatted;
+  };
   const complete = (el: HTMLElement) => {
     cancelAnimationFrame(active.get(el) || 0);
     active.delete(el);
-    el.textContent = text(el, Number(el.dataset.count));
+    render(el, Number(el.dataset.count));
   };
   const observer = new IntersectionObserver(
     (entries) => {
@@ -26,7 +32,7 @@ export function initMetricCounters() {
           // Millions remain a meaningful figure while the other numbers count slowly.
           const value =
             target < 100 ? target : Math.round(target * Math.sin((progress * Math.PI) / 2));
-          el.textContent = text(el, value);
+          render(el, value);
           if (progress === 1 || document.hidden) complete(el);
           else active.set(el, requestAnimationFrame(tick));
         };

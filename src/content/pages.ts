@@ -12,8 +12,9 @@ export const pages = {
   private: {
     title: 'Billding — comparatore bollette di luce, gas e internet',
     headline: 'Risparmia fino a <em>500 euro</em> sulle bollette di luce, gas e internet.',
-    description: 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.',
-    cta: 'Inizia ora, è gratis',
+    description:
+      'Billding è il primo comparatore etico in Italia. Se risparmi attivi la nuova offerta in pochi clic e al resto ci pensa Billding.',
+    cta: 'Verifica ora, è gratis',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 mosse.</span>',
     howDescription: 'Confronto gratuito. Decidi tu se cambiare.',
     steps: [

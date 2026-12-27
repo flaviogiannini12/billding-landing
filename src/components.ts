@@ -44,7 +44,7 @@ function hero(audience: Audience) {
         <div class="mobile-audience-slot">${audienceSwitcher(audience)}</div>
         <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description}</p>
         <div class="hero-buttons">${button(page.cta, onboarding(audience, 'hero'), 'button-light')}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div>
-        <div class="hero-assurances"><span>${icon('check')} Bastano 2 minuti</span><span>${icon('check')} Decidi tu se cambiare</span></div>
+        <div class="hero-assurances"><span>${icon('check')} Analisi imparziale</span><span>${icon('check')} Cambio senza burocrazia</span><span>${icon('check')} Nessun vincolo</span></div>
         <p class="mobile-proof-line"><strong>250.000+</strong> Bollette analizzate</p>
       </div>
       <div class="product-stage" data-enter-media>

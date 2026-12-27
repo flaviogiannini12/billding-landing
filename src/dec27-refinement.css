@@ -8,12 +8,41 @@
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   [data-audience='private'] .hero h1 em {
     transition:
-      color 200ms ease,
-      -webkit-text-fill-color 200ms ease;
+      color 350ms ease,
+      -webkit-text-fill-color 350ms ease;
   }
   [data-audience='private'] .hero h1 em:hover {
     color: #522582;
     -webkit-text-fill-color: #522582;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    [data-audience='private'] .hero h1 em {
+      background: linear-gradient(110deg, #51237e, #632c9b 28%, #8b50bf 50%, #632c9b 72%, #51237e);
+      background-size: 240% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: hero-saving-color-flow 5.5s ease-in-out infinite alternate;
+      transition: filter 450ms ease;
+    }
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    [data-audience='private'] .hero h1 em:hover {
+      -webkit-text-fill-color: transparent;
+      filter: brightness(0.82);
+    }
+  }
+}
+@keyframes hero-saving-color-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
   }
 }
 

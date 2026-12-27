@@ -1,4 +1,5 @@
 import { compactMobileMedia } from './media';
+import { monitoringComparison } from './monitoring-example';
 import { localizeMarkup } from './site-path';
 import type { ScrollTrigger as ScrollTriggerInstance } from 'gsap/ScrollTrigger';
 
@@ -23,7 +24,7 @@ function artworks() {
           `<div class="mss-offer-row"><img src="/assets/${provider}" alt=""><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
       )
       .join('')}</div>`,
-    `<div class="mss-art mss-watch"><div class="mss-watch-status"><span class="mss-status-dot"></span>Monitoraggio attivo</div><div class="mss-notification"><span class="mss-bell">${bellIcon}</span><div><strong>La tua offerta non è più conveniente</strong><span>Nuova offerta disponibile. Decidi tu se cambiare.</span></div></div></div>`,
+    `<div class="mss-art mss-watch renewal-demo"><div class="renewal-heading"><span class="renewal-bell">${bellIcon}</span><div><span>Monitoraggio Billding</span><h3>La tua tariffa è aumentata.</h3></div></div>${monitoringComparison()}<div class="renewal-choice">Decidi tu se cambiare offerta.</div><span class="renewal-disclaimer">Esempio illustrativo</span></div>`,
   ];
 }
 /** A natural vertical sequence retains previous steps; motion traces its connectors. */

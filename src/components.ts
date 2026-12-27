@@ -79,7 +79,7 @@ function pressSection() {
       href: 'https://italiaeconomy.it/talentis-2023-tappa-di-napoli-le-start-up/',
     },
   ];
-  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di noi</h2><div class="section-heading reveal"><h2>Parlano di noi</h2></div><div class="press-logo-wall reveal">${logos.map((p) => `<a href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer"><img src="/assets/${p.image}" alt="${p.name}" width="160" height="48" loading="lazy">${icon('arrow-up-right')}</a>`).join('')}</div></div></section>`;
+  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di <span class="press-accent">noi</span></h2><div class="section-heading reveal"><h2>Parlano di <span class="press-accent">noi</span></h2></div><div class="press-logo-wall reveal">${logos.map((p) => `<a href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer"><img src="/assets/${p.image}" alt="${p.name}" width="160" height="48" loading="lazy">${icon('arrow-up-right')}</a>`).join('')}</div></div></section>`;
 }
 
 function steps(audience: Audience) {
@@ -94,16 +94,6 @@ function steps(audience: Audience) {
   return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2><p>${p.howDescription}</p></div>
     <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map((detail) => `<li>${icon('check')} ${detail}</li>`).join('')}</ul>${button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
   </div></div></section>`;
-}
-
-function servicesSection(audience: Audience) {
-  const chips = [
-    ['zap', 'Luce'],
-    ['flame', 'Gas'],
-    ['wifi', 'Internet'],
-    ['smartphone', 'Telefonia'],
-  ];
-  return `<section class="service-directory"><div class="container service-directory-head"><span>Un’app, le tue utenze.</span><div class="service-filters" aria-label="Utenze disponibili">${chips.map(([i, label]) => `<a href="${onboarding(audience, 'utility')}" class="utility-chip">${icon(i)}${label}</a>`).join('')}</div></div></section>`;
 }
 
 function providersSection() {
@@ -134,6 +124,6 @@ function italyCta(audience: Audience) {
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${audience === 'business' ? servicesSection(audience) : ''}${monitoringSection(audience)}${steps(audience)}${audience === 'private' ? servicesSection(audience) : ''}${audience === 'business' ? pricing(audience) : ''}${providersSection()}${clientWall()}${faq(audience)}${appSection()}${expertBanner()}${audience === 'private' ? editorial() : ''}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${monitoringSection(audience)}${providersSection()}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${appSection()}${clientWall()}${expertBanner()}${faq(audience)}${audience === 'private' ? editorial() : ''}</main>${footer}<div class="asset-credits">Foto Italia: <a href="https://science.nasa.gov/earth/earth-observatory/night-light-maps-open-up-new-applications-90008/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / Suomi NPP VIIRS</a>.</div>`;
   return localizeMarkup(html);
 }

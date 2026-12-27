@@ -4,7 +4,10 @@ import type { Audience } from './content/pages';
 const mobileSteps = [
   ['Analizza la tua bolletta.', 'Basta un PDF o una foto.'],
   ['Scegli se cambiare.', 'Scegli l’offerta. Al cambio pensiamo noi.'],
-  ['Il risparmio continua.', 'Ti avvisiamo se la tariffa aumenta.'],
+  [
+    'Il risparmio continua.',
+    'Ti avvisiamo se la tua offerta non è più conveniente. Sei tu a decidere se cambiare.',
+  ],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */

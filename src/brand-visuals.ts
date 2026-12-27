@@ -7,7 +7,7 @@ export function businessHeroContent() {
   return `<div class="business-atmosphere" aria-hidden="true"></div><div class="container hero-grid"><div class="hero-copy"><div class="business-mobile-switch"></div><h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description.replace(' Tu scegli, noi gestiamo il cambio.', ' <span class="hero-choice">Tu scegli, noi gestiamo il cambio.</span>')}</p><div class="hero-buttons">${button(page.cta, onboarding('business', 'hero'))}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div></div></div>
     <div class="business-hero-sculpture" aria-hidden="true">
       <div class="business-sculpture-glow"></div>
-      <img src="/assets/billding-sculpture.svg" alt="" width="142" height="206">
+      <img src="/assets/billding-monogram-sculpture.svg" alt="" width="294" height="206">
       <div class="business-sculpture-ground"></div>
     </div>`;
 }

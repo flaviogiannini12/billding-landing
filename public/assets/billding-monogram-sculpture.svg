@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="108 408 294 206" fill="none">
+<defs>
+<path id="billding-mark" d="M216.67,492.21c-32-.58-57.86-26.75-57.86-58.88h-31.16c0,30.92,15.66,58.24,39.46,74.48-23.8,16.24-39.46,43.56-39.46,74.48h31.16c0-32.13,25.86-58.3,57.86-58.88.36,0,.72.03,1.08.03v-31.25c-.36,0-.72.02-1.08.03"/>
+<path id="billding-b" d="M308.35,554.26c15.64,0,26.15-5.6,26.15-19.15s-9.42-17.88-24.29-17.88h-41.34v37.02h39.47ZM304.94,491.35c14.06,0,22.87-5.17,22.87-17.43s-11.06-14.94-23.21-14.94h-35.73l-.37,32.37h36.43ZM236.18,430.96h71.46c26.86,0,51.65,10.19,51.65,39.15,0,16.64-7.9,25.37-19.55,29.81,16.34,3.97,28.86,15.81,28.86,35.66,0,32-25.22,46.71-58.62,46.71h-73.8v-151.33Z"/>
+<linearGradient id="depth" x1="125" y1="430" x2="230" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#8d53c4"/><stop offset=".18" stop-color="#301344"/><stop offset=".6" stop-color="#492263"/><stop offset="1" stop-color="#210d35"/></linearGradient>
+<linearGradient id="face" x1="122" y1="430" x2="225" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#e4c7ff"/><stop offset=".17" stop-color="#bd8aef"/><stop offset=".38" stop-color="#8043b9"/><stop offset=".59" stop-color="#48216f"/><stop offset=".8" stop-color="#8c50c4"/><stop offset="1" stop-color="#c092ef"/></linearGradient>
+<linearGradient id="edge" x1="120" y1="440" x2="205" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#fff5ff" stop-opacity=".9"/><stop offset=".4" stop-color="#e7c7ff" stop-opacity=".08"/><stop offset="1" stop-color="#b483de" stop-opacity=".55"/></linearGradient>
+<linearGradient id="b-depth" href="#depth" gradientTransform="translate(118 0)"/>
+<linearGradient id="b-face" href="#face" gradientTransform="translate(118 0)"/>
+<linearGradient id="b-edge" href="#edge" gradientTransform="translate(118 0)"/>
+</defs>
+<use href="#billding-mark" transform="translate(10.4 12.4)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(10.4 12.4)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(9.88 11.78)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(9.88 11.78)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(9.36 11.16)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(9.36 11.16)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(8.84 10.54)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(8.84 10.54)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(8.32 9.92)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(8.32 9.92)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(7.800000000000001 9.3)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(7.800000000000001 9.3)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(7.28 8.68)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(7.28 8.68)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(6.76 8.06)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(6.76 8.06)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(6.24 7.4399999999999995)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(6.24 7.4399999999999995)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(5.720000000000001 6.82)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(5.720000000000001 6.82)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(5.2 6.2)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(5.2 6.2)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(4.68 5.58)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(4.68 5.58)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(4.16 4.96)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(4.16 4.96)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(3.64 4.34)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(3.64 4.34)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(3.12 3.7199999999999998)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(3.12 3.7199999999999998)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(2.6 3.1)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(2.6 3.1)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(2.08 2.48)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(2.08 2.48)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(1.56 1.8599999999999999)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(1.56 1.8599999999999999)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(1.04 1.24)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(1.04 1.24)" fill="url(#b-depth)"/>
+<use href="#billding-mark" transform="translate(0.52 0.62)" fill="url(#depth)"/>
+<use href="#billding-b" transform="translate(0.52 0.62)" fill="url(#b-depth)"/>
+<use href="#billding-mark" fill="url(#face)"/>
+<use href="#billding-b" fill="url(#b-face)"/>
+<use href="#billding-mark" stroke="url(#edge)" stroke-width=".7"/>
+<use href="#billding-b" stroke="url(#b-edge)" stroke-width=".7"/>
+</svg>

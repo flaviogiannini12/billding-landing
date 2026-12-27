@@ -324,50 +324,53 @@
   .mobile-plan-card[data-plan='premium'] {
     --pocket-ground: #d6ddd8;
   }
-  .mobile-plan-pocket {
-    margin: 22px -24px -24px;
-    padding: 20px 24px 14px;
-    background: var(--pocket-ground);
-    border-top: 1px solid var(--plan-line);
+  .mobile-plan-card .mobile-plan-pocket {
+    margin: 20px -24px -24px;
     color: var(--plan-ink);
     text-align: left;
-  }
-  .mobile-plan-pocket-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .mobile-plan-pocket-heading .mobile-guarantee-mark {
-    flex: 0 0 24px;
-    width: 24px;
-    height: 27px;
-    margin: 0;
-    color: var(--plan-accent);
-  }
-  .mobile-plan-pocket h4 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-  }
-  .mobile-plan-pocket p {
-    margin: 10px 0 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--plan-muted);
-  }
-  .mobile-plan-pocket .mobile-plan-protection {
-    margin: 12px 0 0;
     border-top: 1px solid var(--plan-line);
   }
-  .mobile-plan-pocket .mobile-plan-protection > summary {
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 400;
+  .mobile-plan-card .mobile-plan-pocket > summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 14px 24px;
+    min-height: 56px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--plan-ink);
   }
-  .mobile-plan-pocket .mobile-plan-protection > p {
-    margin: 0 0 8px;
+  .mobile-plan-card .mobile-plan-pocket > summary .mobile-guarantee-mark {
+    flex: 0 0 23px;
+    width: 23px;
+    height: 25px;
+    margin: 0;
+    color: var(--plan-accent);
+    transform: none;
+  }
+  .mobile-plan-pocket > summary > span {
+    flex: 1;
+  }
+  .mobile-plan-pocket > summary > svg:last-child {
+    color: var(--plan-accent);
+    transition: transform 180ms ease;
+  }
+  .mobile-plan-pocket-content {
+    padding: 15px 24px 20px;
+    background: var(--pocket-ground);
+    border-top: 1px solid var(--plan-line);
+  }
+  .mobile-plan-pocket-content p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--plan-muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-plan-pocket[open] .mobile-plan-pocket-content {
+      animation: pocket-reveal 220ms ease-out both;
+    }
   }
 }
 
@@ -598,5 +601,141 @@
 @media (width >= 600px) and (width < 1024px) and (height < 600px) {
   [data-audience='business'] .mobile-italy-frame figcaption {
     bottom: 24%;
+  }
+}
+
+.mobile-business-preview {
+  display: none;
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  /* A miniature savings dashboard gives the business opening screen a visual focus. */
+  [data-audience='business'] .hero-business .mobile-business-preview {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: calc(100% - 40px);
+    max-width: 360px;
+    margin: 25px auto 0;
+    padding: 17px 18px 12px;
+    text-align: left;
+    color: #eef6f1;
+    background:
+      radial-gradient(ellipse at 92% 0%, #527c6770, transparent 65%),
+      linear-gradient(145deg, #293a33f5, #1c2723f5 65%, #23332bf5);
+    border: 1px solid #a6d9bb45;
+    border-radius: 20px;
+    box-shadow:
+      0 14px 36px #0000003b,
+      inset 0 1px 0 #e3f6e315;
+  }
+  .business-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .business-preview-head > div > span {
+    display: block;
+    font-size: 12px;
+    color: #c4d6ca;
+  }
+  .business-preview-head strong {
+    display: block;
+    margin-top: 2px;
+    color: #b7e5cd;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+  }
+  .business-preview-head small {
+    margin-left: 6px;
+    color: #cee0d5;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .business-preview-trend {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #b7e5cd50;
+    border-radius: 50%;
+    color: #b7e5cd;
+    background: #b7e5cd0b;
+  }
+  .business-preview-trend svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.5;
+  }
+  .business-preview-chart {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .business-preview-chart > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 5px 8px;
+    font-size: 11px;
+    color: #d3ded7;
+  }
+  .business-preview-chart b {
+    color: #edf5ef;
+    font-weight: 500;
+  }
+  .business-preview-chart > div:last-child b {
+    color: #b7e5cd;
+  }
+  .business-preview-bar {
+    display: block;
+    grid-column: 1 / -1;
+    height: 5px;
+    background: #8c9d9390;
+    border-radius: 999px;
+    transform-origin: left;
+  }
+  .business-preview-bar.is-new {
+    width: 55.56%;
+    background: linear-gradient(90deg, #6ea88b, #b3e4c9);
+  }
+  .mobile-business-preview figcaption {
+    margin-top: 11px;
+    text-align: center;
+    color: #afc0b5;
+    font-size: 10px;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 {
+    margin-top: 25px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .business-preview-bar {
+      animation: business-preview-fill 1s 0.2s cubic-bezier(0.18, 0.75, 0.22, 1) both;
+    }
+    .business-preview-bar.is-new {
+      animation-delay: 0.45s;
+    }
+  }
+}
+@keyframes business-preview-fill {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pocket-reveal {
+  from {
+    opacity: 0.6;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

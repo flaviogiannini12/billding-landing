@@ -1,105 +1,37 @@
 import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
+const services = [
+  ['Luce', '<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/>'],
+  ['Gas', '<path d="M12 3c2 4 5 5 5 9a5 5 0 1 1-10 0c0-2 2-5 3-6 0 3 2 4 2 4 1-2 1-5 0-7Z"/>'],
+  [
+    'Internet',
+    '<path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r=".7"/>',
+  ],
+  ['Telefonia', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>'],
+];
+
+/** A quiet, readable service strip in place of the revolving mobile headline. */
 export function initMobileServices(audience: Audience) {
   if (audience !== 'private') return;
   const section = document.querySelector<HTMLElement>('#impatto');
-  const board = section?.querySelector<HTMLElement>('.service-wordboard');
-  if (section && board) initMobileServiceWheel(section, board);
-}
-
-function initMobileServiceWheel(section: HTMLElement, board: HTMLElement) {
   const heading = document.querySelector<HTMLElement>('#hero-title');
-  const services = [...board.querySelectorAll('.service-word')]
-    .map((word) => word.getAttribute('aria-label'))
-    .filter((label): label is string => Boolean(label));
-  if (!heading || services.length < 2) return;
-
-  const wheel = document.createElement('div');
-  wheel.className = 'mobile-service-wheel';
-  wheel.innerHTML = `
-    <ul class="mobile-service-wheel-list" aria-label="Servizi Billding" role="list"></ul>
-    <button type="button" class="mobile-service-wheel-window"
-      aria-label="Pausa rotazione servizi" aria-pressed="false">
-      <span class="mobile-service-wheel-mask" aria-hidden="true">
-        <span class="mobile-service-wheel-track"></span>
-      </span>
-    </button>`;
-  const list = wheel.querySelector('.mobile-service-wheel-list')!;
-  const track = wheel.querySelector<HTMLElement>('.mobile-service-wheel-track')!;
-  const toggle = wheel.querySelector<HTMLButtonElement>('.mobile-service-wheel-window')!;
-  for (const label of services) {
-    const item = document.createElement('li');
-    item.textContent = label;
-    list.append(item);
-  }
-  // Repeat the neighboring words at both ends so the loop joins on the same frame.
-  for (const label of [services.at(-1), ...services, ...services.slice(0, 2)]) {
-    const row = document.createElement('span');
-    row.textContent = label ?? '';
-    track.append(row);
-  }
-
+  if (!section || !heading) return;
   const compact = matchMedia(compactMobileMedia);
-  const row = document.createElement('div');
-  row.className = 'mobile-hero-service-row';
+  const strip = document.createElement('ul');
+  strip.className = 'mobile-service-strip';
+  strip.setAttribute('aria-label', 'Servizi Billding');
+  strip.innerHTML = services
+    .map(
+      ([label, shape]) =>
+        `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg><span>${label}</span></li>`,
+    )
+    .join('');
   const mount = () => {
-    if (compact.matches && !row.isConnected) {
-      heading.before(row);
-      row.append(heading, wheel);
-    } else if (!compact.matches && row.isConnected) {
-      row.before(heading);
-      row.remove();
-    }
+    if (compact.matches) heading.after(strip);
+    else strip.remove();
     section.classList.toggle('has-mobile-service-wheel', compact.matches);
   };
   compact.addEventListener('change', mount);
   mount();
-  if (typeof track.animate !== 'function') return;
-
-  const step = 100 / track.childElementCount;
-  const position = (index: number) => `translateY(${-index * step}%)`;
-  const stepDuration = 1500;
-  const transitionDuration = 420;
-  const holdFraction = 1 - transitionDuration / stepDuration;
-  const rotation = track.animate(
-    [
-      ...services.flatMap((_, index) => [
-        { offset: index / services.length, transform: position(index) },
-        {
-          offset: (index + holdFraction) / services.length,
-          transform: position(index),
-          easing: 'ease-in-out',
-        },
-      ]),
-      { offset: 1, transform: position(services.length) },
-    ],
-    { duration: services.length * stepDuration, iterations: Infinity },
-  );
-  rotation.pause();
-  wheel.classList.add('has-rotation');
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let paused = false;
-  const syncPlayback = () => {
-    if (compact.matches && visible && !paused && !reduced.matches && !document.hidden)
-      rotation.play();
-    else rotation.pause();
-  };
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.intersectionRatio >= 0.25;
-      syncPlayback();
-    },
-    { threshold: 0.25 },
-  ).observe(wheel);
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.setAttribute('aria-pressed', String(paused));
-    syncPlayback();
-  });
-  compact.addEventListener('change', syncPlayback);
-  reduced.addEventListener('change', syncPlayback);
-  document.addEventListener('visibilitychange', syncPlayback);
 }

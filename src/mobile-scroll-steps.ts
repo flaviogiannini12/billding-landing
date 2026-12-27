@@ -25,6 +25,17 @@ export function initMobileScrollSteps() {
     (original, index) => {
       const card = original.cloneNode(true) as HTMLElement;
       card.classList.add('mss-art', 'mobile-product-demo', 'is-demo-active');
+      if (index < 2) {
+        const header = card.querySelector('.demo-header');
+        const title = card.querySelector('.demo-title');
+        if (header && title) header.prepend(title);
+        if (index === 0) {
+          const status = card.querySelector('.demo-status');
+          if (status?.lastChild) status.lastChild.textContent = ' Completata';
+          const saving = card.querySelector('.demo-savings > div > span');
+          if (saving) saving.textContent = 'Risparmio stimato';
+        }
+      }
       if (index === 2) {
         const label = card.querySelector('.renewal-heading > div > span');
         if (label) label.textContent = 'Monitoraggio Billding';
@@ -115,13 +126,13 @@ export function initMobileScrollSteps() {
       )
       .fromTo(
         copy,
-        { y: 10, opacity: 0 },
+        { y: 6, opacity: 0.8 },
         { y: 0, opacity: 1, stagger: 0.06, clearProps: 'transform,opacity' },
         0,
       )
       .fromTo(
         art,
-        { yPercent: 35, opacity: 0 },
+        { yPercent: 4, opacity: 0.85 },
         { yPercent: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
         0.12,
       );
@@ -129,7 +140,7 @@ export function initMobileScrollSteps() {
       // Reveal the activation summary and completion stages in order.
       timeline.fromTo(
         art.children,
-        { y: 6, opacity: 0 },
+        { y: 3, opacity: 0.85 },
         { y: 0, opacity: 1, stagger: 0.08, duration: 0.4, clearProps: 'transform,opacity' },
         0.26,
       );
@@ -178,8 +189,8 @@ export function initMobileScrollSteps() {
     }
     items.forEach((item, index) => {
       if (!entered.has(item) && item.getBoundingClientRect().top > innerHeight * 0.76) {
-        engine!.set(item.querySelectorAll('.mss-copy > *'), { y: 10, opacity: 0 });
-        engine!.set(item.querySelector('.mss-art'), { yPercent: 35, opacity: 0 });
+        engine!.set(item.querySelectorAll('.mss-copy > *'), { y: 6, opacity: 0.8 });
+        engine!.set(item.querySelector('.mss-art'), { yPercent: 4, opacity: 0.85 });
       } else if (item.getBoundingClientRect().bottom < 0) {
         entered.add(item);
       }

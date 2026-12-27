@@ -370,3 +370,233 @@
     margin: 0 0 8px;
   }
 }
+
+/* Mobile editorial rhythm: a clean headline, lightweight service strip, slim demos. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='private'] .hero #hero-title {
+    max-width: 13ch;
+    margin: 0 auto 18px;
+    font-size: clamp(32px, 9.2vw, 40px);
+    line-height: 1.08;
+    text-align: center;
+    text-wrap: balance;
+  }
+  [data-audience='private'] .hero #hero-title em {
+    font-style: normal;
+    color: #632c9b;
+    -webkit-text-fill-color: #632c9b;
+  }
+  .mobile-service-strip {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 2.4vw, 12px);
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto 24px;
+    padding: 9px 12px;
+    border: 1px solid #632c9b18;
+    border-radius: 999px;
+    background: #f7f3fa;
+    color: #5e3a79;
+  }
+  .mobile-service-strip li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(10px, 3.05vw, 13px);
+    white-space: nowrap;
+  }
+  .mobile-service-strip svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-service-strip li {
+      animation: service-strip-arrive 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .mobile-service-strip li:nth-child(2) {
+      animation-delay: 80ms;
+    }
+    .mobile-service-strip li:nth-child(3) {
+      animation-delay: 160ms;
+    }
+    .mobile-service-strip li:nth-child(4) {
+      animation-delay: 240ms;
+    }
+  }
+
+  [data-audience='business'] .mobile-italy-frame figcaption {
+    bottom: 30%;
+    inset-inline: max(24px, 6vw);
+  }
+  [data-audience='business'] .mobile-italy-frame .action--outline {
+    inset-block-start: calc(100% + 24px);
+  }
+  .service-journey.has-mobile-scroll-steps {
+    padding-block: 44px 48px;
+  }
+  .has-mobile-scroll-steps .section-heading {
+    margin-bottom: 32px;
+  }
+  .has-mobile-scroll-steps .mss-step:not(:last-child) {
+    padding-bottom: 65px;
+  }
+  .has-mobile-scroll-steps .mss-step .mss-connector {
+    height: 30px;
+    bottom: 16px;
+  }
+  .has-mobile-scroll-steps .mss-stage {
+    padding: 0;
+    margin-top: 16px;
+    background: transparent;
+    border-radius: 16px;
+  }
+  [data-audience='business'] .has-mobile-scroll-steps .mss-stage {
+    background: transparent;
+  }
+  .has-mobile-scroll-steps .mss-art.mobile-product-demo {
+    padding: 14px;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-header {
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 550;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-status {
+    font-size: 10px;
+    white-space: nowrap;
+    gap: 3px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-file {
+    padding: 5px 0 9px;
+    gap: 8px;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #8a909b30;
+    background: transparent;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-file-icon {
+    width: 23px;
+    height: 23px;
+    background: transparent;
+    border: 0;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-file-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-reading {
+    padding: 11px 0;
+    gap: 8px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-reading strong {
+    font-size: 21px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-reading span {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs {
+    gap: 7px;
+    padding-bottom: 12px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs > div {
+    grid-template-columns: 76px minmax(0, 1fr) 48px;
+    font-size: 10px;
+    gap: 6px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .demo-costs > div > span {
+    font-size: 10px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo :is(.demo-savings, .renewal-saving) {
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo :is(.demo-savings, .renewal-saving) strong {
+    font-size: 27px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo :is(.demo-savings-symbol, .monitor-saving-symbol) {
+    width: 30px;
+    height: 30px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo :is(.demo-disclaimer, .renewal-disclaimer) {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-summary {
+    padding: 4px 0 12px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-energy {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-timeline {
+    margin: 12px 0;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-timeline li {
+    padding-bottom: 10px;
+    align-items: center;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-timeline li:last-child {
+    padding-bottom: 0;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .activation-continuity {
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-heading {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-heading h3 {
+    font-size: 16px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-prices {
+    padding: 2px 0 12px;
+  }
+  .has-mobile-scroll-steps .mss-step .mss-secondary-action {
+    margin-top: 16px;
+  }
+
+  [data-audience] .faq-section {
+    padding-block: 42px 32px;
+  }
+  [data-audience] .faq-section .faq-intro h2 {
+    margin-bottom: 22px;
+  }
+  [data-audience] .faq-section .faq-item summary {
+    min-height: 58px;
+    padding-block: 14px;
+  }
+  [data-audience] .faq-section .mobile-faq-toggle {
+    margin-top: 18px;
+  }
+}
+@keyframes service-strip-arrive {
+  from {
+    opacity: 0.6;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (width >= 600px) and (width < 1024px) and (height < 600px) {
+  [data-audience='business'] .mobile-italy-frame figcaption {
+    bottom: 24%;
+  }
+}

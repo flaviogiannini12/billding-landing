@@ -22,37 +22,14 @@ export function initMobilePress() {
     second.append(clone);
   });
   track.append(first, second);
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'mobile-press-toggle';
-  toggle.setAttribute('aria-label', 'Metti in pausa lo scorrimento dei giornali');
-  toggle.setAttribute('aria-pressed', 'false');
-  const pauseIcon =
-    '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 5.5v9M12.5 5.5v9"/></svg>';
-  const playIcon =
-    '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m7 4.5 8 5.5-8 5.5Z"/></svg>';
-  toggle.innerHTML = pauseIcon;
-  let paused = false;
   let visible = false;
   let mounted = false;
   const playback = () => {
     wall.classList.toggle(
       'is-press-playing',
-      mounted && !reduced.matches && visible && !paused && !document.hidden,
+      mounted && !reduced.matches && visible && !document.hidden,
     );
   };
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute(
-      'aria-label',
-      paused
-        ? 'Riprendi lo scorrimento dei giornali'
-        : 'Metti in pausa lo scorrimento dei giornali',
-    );
-    toggle.innerHTML = paused ? playIcon : pauseIcon;
-    playback();
-  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     playback();
@@ -63,12 +40,10 @@ export function initMobilePress() {
       first.append(...links);
       wall.append(track);
       wall.classList.add('has-mobile-press');
-      section.querySelector('.mobile-press-title')?.after(toggle);
     } else if (!compact.matches && mounted) {
       mounted = false;
       wall.append(...links);
       track.remove();
-      toggle.remove();
       wall.classList.remove('has-mobile-press');
     }
     playback();

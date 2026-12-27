@@ -39,18 +39,15 @@ export function initMobileCopy(audience: Audience) {
     '.hero-assurances',
     '<span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Analisi gratuita. Decidi tu se cambiare.</span>',
   );
-  replace(
-    '#journey-title',
-    audience === 'private'
-      ? 'Dalla bolletta al risparmio,<br><span>in 3 passaggi</span>'
-      : 'Dalla bolletta<br><span>al risparmio.</span>',
-  );
+  replace('#journey-title', 'Dalla bolletta al risparmio,<br><span>in 3 passaggi</span>');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
     const [title, originalBody] = mobileSteps[index];
     const body =
-      audience === 'private' && index === 0
-        ? 'Carica un PDF o una foto: troviamo le offerte più convenienti per te.'
-        : audience === 'private' && index === 1
+      index === 0
+        ? audience === 'private'
+          ? 'Carica un PDF o una foto: troviamo le offerte più convenienti per te.'
+          : 'Carica un PDF o una foto: troviamo le offerte più convenienti per la tua impresa.'
+        : index === 1
           ? 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.'
           : originalBody;
     step.dataset.mobileTitle = title;

@@ -706,3 +706,212 @@
     gap: 8px 14px;
   }
 }
+
+/* Business: apply the same editorial refinements without changing the audience's palette. */
+[data-audience='business'] .metric-plus {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.85em;
+  vertical-align: 0.1em;
+}
+[data-audience='business'] .monitor-preview-header {
+  justify-content: flex-end;
+}
+@media (min-width: 768px) and (min-height: 600px), (min-width: 1024px) {
+  [data-audience='business'] .press-v2 {
+    padding-block: 36px;
+  }
+  [data-audience='business'] .press-v2 .section-heading {
+    margin-bottom: 16px;
+  }
+  [data-audience='business'] .press-v2 .section-heading h2 {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--business-secondary);
+  }
+  [data-audience='business'] .press-v2 .press-accent {
+    color: inherit;
+  }
+  [data-audience='business'] .press-v2 .press-logo-wall {
+    padding-block: 20px;
+  }
+}
+
+/* Business product previews: charcoal cards with restrained green accents. */
+[data-audience='business'] .service-journey .feature-visual {
+  background: #202321;
+}
+[data-audience='business'] .service-journey .product-demo {
+  --demo-ink: #edf2ef;
+  --demo-muted: #b7c1bc;
+  --demo-border: #ffffff20;
+  --demo-panel: #303833;
+  --demo-green: #a4d5ba;
+  --demo-saving: #30453b;
+  color: var(--demo-ink);
+  background: #282e2b;
+  border-color: var(--demo-border);
+  box-shadow: 0 12px 30px #00000014;
+}
+[data-audience='business']
+  .product-demo
+  :is(
+    .demo-title,
+    .demo-file b,
+    .demo-reading strong,
+    .activation-summary strong,
+    .activation-timeline b,
+    .demo-costs b
+  ) {
+  color: var(--demo-ink);
+}
+[data-audience='business']
+  .product-demo
+  :is(
+    .demo-reading span,
+    .demo-reading small,
+    .demo-costs > div > span,
+    .demo-disclaimer,
+    .activation-summary small,
+    .activation-summary strong > span,
+    .activation-timeline small
+  ) {
+  color: var(--demo-muted);
+}
+[data-audience='business']
+  .product-demo
+  :is(.demo-file, .demo-file-icon, .activation-energy, .activation-continuity) {
+  background: var(--demo-panel);
+  border-color: var(--demo-border);
+  color: var(--demo-muted);
+}
+[data-audience='business']
+  .product-demo
+  :is(.demo-status, .demo-file > .lucide, .activation-continuity > .lucide) {
+  color: var(--demo-green);
+}
+[data-audience='business'] .product-demo :is(.demo-reading > div + div, .activation-summary) {
+  border-color: var(--demo-border);
+}
+[data-audience='business']
+  .product-demo
+  :is(.demo-savings, .activation-saving, .activation-timeline li > span) {
+  background: var(--demo-saving);
+  color: var(--demo-green);
+  border-color: #a4d5ba25;
+}
+[data-audience='business'] .product-demo .demo-savings-symbol {
+  border-color: #a4d5ba55;
+}
+[data-audience='business'] .product-demo .demo-bar-old {
+  background: #838e88;
+}
+[data-audience='business'] .product-demo .demo-bar-new {
+  background: #8cbe9f;
+}
+[data-audience='business'] .product-demo .activation-timeline li:not(:last-child)::after {
+  background: #a4d5ba35;
+}
+[data-audience='business'] .service-journey .renewal-demo {
+  --renewal-ink: #edf2ef;
+  --renewal-muted: #b7c1bc;
+  --renewal-line: #ffffff20;
+  --renewal-green: #a4d5ba;
+  --renewal-good: #30453b;
+  --renewal-good-line: #a4d5ba25;
+  --renewal-symbol-line: #a4d5ba55;
+  --renewal-neutral: #303833;
+  --renewal-icon: #c4d2ca;
+}
+
+/* Pricing: compact hierarchy, airy outline controls, and a distinct protection banner. */
+[data-audience='business'] .pricing-section [data-plan] {
+  --plan-button-ink: var(--plan-ink);
+  --plan-button-line: color-mix(in srgb, var(--plan-accent) 70%, transparent);
+  --plan-button-hover: color-mix(in srgb, var(--plan-accent) 12%, transparent);
+}
+[data-audience='business']
+  .pricing-section
+  :is(.pricing-grid article.price-card, .mobile-plan-card)
+  > .action {
+  --action-bg: transparent;
+  --action-ink: var(--plan-button-ink);
+  --action-border: var(--plan-button-line);
+  --action-hover: var(--plan-button-hover);
+  color: var(--plan-button-ink);
+  border: 1px solid var(--plan-button-line);
+  background: transparent;
+  box-shadow: none;
+  min-height: 44px;
+}
+[data-audience='business']
+  .pricing-section
+  :is(.price-card, .mobile-plan-card)
+  > .action:is(:hover, :focus-visible) {
+  color: var(--plan-button-ink);
+  border-color: var(--plan-accent);
+  background: var(--plan-button-hover);
+}
+[data-audience='business']
+  .pricing-section
+  :is(.pricing-grid article.price-card, .mobile-plan-card)
+  > .action::before,
+[data-audience='business']
+  .pricing-section
+  :is(.pricing-grid article.price-card, .mobile-plan-card)
+  > .action::after {
+  display: none;
+}
+[data-audience='business'] .pricing-section.has-pricing-revision .plan-guarantee {
+  border: 1px solid #78b49375;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #27453a, #1d2c26);
+  color: #eff8f2;
+  margin-top: 20px;
+  padding: clamp(20px, 2.4vw, 30px);
+}
+[data-audience='business'] .plan-guarantee h3 {
+  color: #eff8f2;
+  font-size: clamp(23px, 2vw, 28px);
+}
+[data-audience='business'] .plan-guarantee > p,
+[data-audience='business'] .plan-guarantee details p {
+  color: #cbded2;
+}
+[data-audience='business'] .plan-guarantee summary {
+  color: #e4f3e9;
+  border: 1px solid #a4d5ba60;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+[data-audience='business'] .plan-guarantee .mobile-guarantee-mark {
+  color: #b5e3c9;
+}
+@media (min-width: 768px) and (min-height: 600px), (min-width: 1024px) {
+  [data-audience='business'] .pricing-section.has-pricing-revision .plan-guarantee {
+    grid-template-columns: 44px minmax(0, 1fr) 210px;
+    gap: 6px 20px;
+  }
+  [data-audience='business'] .plan-guarantee .mobile-guarantee-mark {
+    width: 42px;
+    height: 46px;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='business'] .has-mobile-scroll-steps .mss-art {
+    background: #282e2b;
+    border-color: #ffffff20;
+  }
+  [data-audience='business'] .pricing-section.has-mobile-plans .plan-guarantee {
+    display: block;
+    text-align: center;
+  }
+  [data-audience='business'] .plan-guarantee h3 br {
+    display: none;
+  }
+  [data-audience='business'] .pricing-section .mobile-plan-card .mobile-plan-heading {
+    margin-bottom: 16px;
+  }
+}

@@ -261,3 +261,112 @@
     height: 16px;
   }
 }
+
+/* Business: a shorter opening screen and protection built into the paid plan itself. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='business'] .hero.hero-business {
+    min-height: 0;
+    padding: calc(164px + env(safe-area-inset-top)) 0 34px;
+  }
+  [data-audience='business'] .hero.hero-business .hero-grid {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 40px);
+    max-width: 420px;
+    margin: 34px auto 0;
+    padding: 20px 0 0;
+    border-top: 1px solid #ffffff26;
+    gap: 0;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    border: 0;
+    text-align: center;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat:first-child {
+    display: none;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat:last-child {
+    border-left: 1px solid #ffffff26;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat strong {
+    color: #b0dac5;
+    font-size: clamp(24px, 7.2vw, 34px);
+    line-height: 1.15;
+  }
+  [data-audience='business'] .hero.hero-business .hero-stats.metrics-v2 .stat > span {
+    max-width: none;
+    color: #d3ddd7;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  [data-audience='business']
+    .pricing-section.has-pricing-revision.has-mobile-plans
+    .plan-guarantee {
+    display: none;
+  }
+  [data-audience='business'] .mobile-plan-card {
+    overflow: hidden;
+  }
+  .mobile-plan-card[data-plan='pro'] {
+    --pocket-ground: #122f27;
+  }
+  .mobile-plan-card[data-plan='premium'] {
+    --pocket-ground: #d6ddd8;
+  }
+  .mobile-plan-pocket {
+    margin: 22px -24px -24px;
+    padding: 20px 24px 14px;
+    background: var(--pocket-ground);
+    border-top: 1px solid var(--plan-line);
+    color: var(--plan-ink);
+    text-align: left;
+  }
+  .mobile-plan-pocket-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mobile-plan-pocket-heading .mobile-guarantee-mark {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 27px;
+    margin: 0;
+    color: var(--plan-accent);
+  }
+  .mobile-plan-pocket h4 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .mobile-plan-pocket p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--plan-muted);
+  }
+  .mobile-plan-pocket .mobile-plan-protection {
+    margin: 12px 0 0;
+    border-top: 1px solid var(--plan-line);
+  }
+  .mobile-plan-pocket .mobile-plan-protection > summary {
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .mobile-plan-pocket .mobile-plan-protection > p {
+    margin: 0 0 8px;
+  }
+}

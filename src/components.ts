@@ -59,14 +59,14 @@ function hero(audience: Audience) {
         { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
       ]
     : [
-        { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
-        { number: 3, prefix: '€', suffix: 'M', label: 'Di risparmio generato' },
         { number: 30000, prefix: '', suffix: '', label: 'Aziende che usano Billding' },
+        { number: 3, prefix: '€', suffix: 'M+', label: 'Di risparmio generato' },
+        { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
       ]
   )
     .map(
       (stat) =>
-        `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${audience === 'private' ? stat.suffix.replace('+', '<b class="metric-plus">+</b>') : stat.suffix}</strong><span>${stat.label}</span></div>`,
+        `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix.replace('+', '<b class="metric-plus">+</b>')}</strong><span>${stat.label}</span></div>`,
     )
     .join('')}</div>
   </section>`;
@@ -97,7 +97,7 @@ function steps(audience: Audience) {
     [
       'Contratto e pratiche gestiti da noi',
       'Nessuna interruzione di servizio',
-      ...(audience === 'private' ? ['Nessun intervento tecnico'] : []),
+      'Nessun intervento tecnico',
     ],
     ['Avvisi in caso di aumenti', 'Decidi tu se cambiare offerta'],
   ];
@@ -108,17 +108,17 @@ function steps(audience: Audience) {
 }
 
 function providersSection(audience: Audience) {
-  return `<section class="providers-section"><div class="container"><p>${audience === 'private' ? 'Solo le migliori offerte dei nostri fornitori selezionati' : 'Solo le migliori offerte dei migliori fornitori, pensate su misura per te'}</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="120" height="40" loading="lazy">`).join('')}</div></div></section>`;
+  return `<section class="providers-section"><div class="container"><p>Solo le migliori offerte dei nostri fornitori selezionati</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="120" height="40" loading="lazy">`).join('')}</div></div></section>`;
 }
 
 function pricing(audience: Audience) {
-  return `<section class="pricing-section dark-section section-space" id="prezzi"><div class="container"><div class="section-heading reveal"><span class="eyebrow">I piani Billding</span><h2>Scegli il piano <br><span>perfetto.</span></h2></div><div class="pricing-grid">${plans.map((plan, index) => `<article class="price-card reveal ${index === 1 ? 'featured-plan' : ''}">${index === 1 ? '<span class="plan-popular">Più popolare</span>' : ''}<span class="plan-icon">${icon(index === 0 ? 'layers' : index === 1 ? 'sparkles' : 'gem')}</span><h3>${plan.name}</h3><p class="plan-description">${plan.description}</p><div class="plan-price">${index === 2 ? '<small>a partire da</small>' : ''}<strong>${plan.price}</strong>${index ? ' <span>/mese</span>' : ''}</div><p class="plan-note ${index === 2 ? 'plan-note--empty' : ''}">${index === 2 ? '&nbsp;' : plan.note}</p>${button(plan.cta, onboarding(audience, 'pricing'), index === 1 ? 'button-ink' : 'button-outline')}<details class="plan-features" data-plan-features open><summary><span>Cosa include<span class="plan-summary-sr"> il piano ${plan.name}</span></span>${icon('plus')}</summary><ul>${plan.features.map((feature, i) => `<li class="${index && i === 0 ? 'inherit-feature' : ''}">${index && i === 0 ? '' : icon('check')}<span>${feature}</span></li>`).join('')}</ul></details></article>`).join('')}</div>
+  return `<section class="pricing-section dark-section section-space" id="prezzi"><div class="container"><div class="section-heading reveal"><span class="eyebrow">I piani Billding</span><h2>Scegli il piano <br><span>perfetto.</span></h2></div><div class="pricing-grid">${plans.map((plan, index) => `<article class="price-card reveal ${index === 1 ? 'featured-plan' : ''}">${index === 1 ? '<span class="plan-popular">Più popolare</span>' : ''}<span class="plan-icon">${icon(index === 0 ? 'layers' : index === 1 ? 'sparkles' : 'gem')}</span><h3>${plan.name}</h3><div class="plan-price">${index === 2 ? '<small>a partire da</small>' : ''}<strong>${plan.price}</strong>${index ? ' <span>/mese</span>' : ''}</div><p class="plan-note ${index === 2 ? 'plan-note--empty' : ''}">${index === 2 ? '&nbsp;' : plan.note}</p>${button(plan.cta, onboarding(audience, 'pricing'), index === 1 ? 'button-ink' : 'button-outline')}<details class="plan-features" data-plan-features open><summary><span>Cosa include<span class="plan-summary-sr"> il piano ${plan.name}</span></span>${icon('plus')}</summary><ul>${plan.features.map((feature, i) => `<li class="${index && i === 0 ? 'inherit-feature' : ''}">${index && i === 0 ? '' : icon('check')}<span>${feature}</span></li>`).join('')}</ul></details></article>`).join('')}</div>
     <div class="guarantee-card glass reveal"><div class="guarantee-icon">${icon('shield-check')}<span>100%</span></div><div><h3>Se non risparmi, ti rimborsiamo il piano.</h3><p>Se il risparmio stimato nella tua analisi non arriva in bolletta, ti restituiamo quanto hai pagato per Pro o Premium: ci mandi le bollette del periodo e le confrontiamo con la stima.</p><div class="guarantee-benefits"><span>${icon('circle-check')} Nessun mandato esclusivo</span><span>${icon('circle-check')} Analisi della bolletta gratuita</span></div></div></div>
   </div></section>`;
 }
 
 function appSection(audience: Audience) {
-  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Scarica l’app Billding.</h2><p>${audience === 'private' ? 'Un’app, le tue utenze.' : 'Le tue utenze, in un’unica app.'}</p></div></div><div class="app-downloads"><a class="download-badge download-badge--apple" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48" loading="lazy"></a><a class="download-badge download-badge--google" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-it.png" alt="Disponibile su Google Play" width="185" height="72" loading="lazy"></a></div></div></section>`;
+  return `<section class="app-compact"><div class="container app-compact-inner"><div><span class="app-compact-icon">${icon('smartphone')}</span><div><h2>Scarica l’app Billding.</h2><p>Un’app, le tue utenze.</p></div></div><div class="app-downloads"><a class="download-badge download-badge--apple" href="https://apps.apple.com/it/app/billding/id6738417214" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48" loading="lazy"></a><a class="download-badge download-badge--google" href="https://play.google.com/store/apps/details?id=com.billding&hl=it" target="_blank" rel="noopener noreferrer"><img src="/assets/store-badges/google-play-it.png" alt="Disponibile su Google Play" width="185" height="72" loading="lazy"></a></div></div></section>`;
 }
 
 function editorial() {

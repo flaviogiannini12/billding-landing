@@ -56,23 +56,23 @@ export const pages = {
     description:
       'Confrontiamo le offerte dei fornitori partner sui consumi della tua impresa. Tu scegli, noi gestiamo il cambio.',
     cta: 'Inizia ora',
-    howTitle: 'Tre mosse per tenere i costi <span>sotto controllo.</span>',
-    howDescription: 'Analisi, cambio e monitoraggio. Tu decidi.',
+    howTitle: 'Dalla bolletta al risparmio, <span>in 3 passaggi</span>',
+    howDescription: '',
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Scopri la tua stima di risparmio, gratis.',
+        body: 'Carica un PDF o una foto: troviamo le offerte più convenienti per la tua impresa.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
-        title: 'Scegli la tua offerta',
-        body: 'Gestiamo le pratiche. La fornitura continua.',
+        title: 'Scegli se cambiare',
+        body: 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
-        title: 'Tieni d’occhio i costi',
+        title: 'Ricevi avvisi sui rincari',
         body: 'Monitoriamo le tariffe e ti segnaliamo gli aumenti.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
@@ -166,7 +166,7 @@ export const plans = [
     name: 'Pro',
     description: 'Per le aziende che vogliono il massimo, con un esperto al loro fianco.',
     price: '29 €',
-    note: 'con addebito annuale di 348 euro',
+    note: 'Con addebito annuale',
     cta: 'Inizia con Pro',
     features: [
       'Tutto ciò che offre il piano Basic, più:',

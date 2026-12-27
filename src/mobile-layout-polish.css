@@ -311,14 +311,6 @@
     font-weight: 500;
     color: var(--plan-ink);
   }
-  .mobile-plan-card .mobile-plan-pocket > summary .mobile-guarantee-mark {
-    flex: 0 0 23px;
-    width: 23px;
-    height: 25px;
-    margin: 0;
-    color: var(--plan-accent);
-    transform: none;
-  }
   .mobile-plan-pocket > summary > span {
     flex: 1;
   }
@@ -327,9 +319,25 @@
     transition: transform 180ms ease;
   }
   .mobile-plan-pocket-content {
-    padding: 15px 24px 20px;
+    padding: 22px 24px 24px;
     background: var(--pocket-ground);
     border-top: 1px solid var(--plan-line);
+    text-align: center;
+  }
+  .mobile-plan-pocket-content .mobile-guarantee-mark {
+    display: block;
+    width: 36px;
+    height: 39px;
+    margin: 0 auto 12px;
+    color: var(--plan-accent);
+  }
+  .mobile-plan-pocket-content h4 {
+    margin: 0 0 10px;
+    color: var(--plan-ink);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .mobile-plan-pocket-content p {
     margin: 0;

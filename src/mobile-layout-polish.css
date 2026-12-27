@@ -597,7 +597,7 @@
     z-index: 1;
     position: relative;
     display: block;
-    width: clamp(120px, 44vw, 180px);
+    width: clamp(232px, 81vw, 340px);
     height: auto;
     max-height: 260px;
     object-fit: contain;
@@ -684,7 +684,7 @@
     min-height: 140px;
   }
   .business-hero-sculpture img {
-    width: 90px;
+    width: 180px;
     max-height: 140px;
   }
 }

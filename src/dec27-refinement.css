@@ -464,3 +464,93 @@
     pointer-events: none;
   }
 }
+
+/* A compact, softly tinted contact banner instead of another white section. */
+.advisor-section {
+  padding-block: 24px 36px;
+}
+.advisor-section .advisor-layout {
+  --advisor-tint: #f0e9f8;
+  --advisor-accent: #632c9b;
+  --advisor-portrait-ring: #ece3f5;
+  background: linear-gradient(115deg, #f8f4fc, var(--advisor-tint));
+  border: 1px solid #e8def2;
+  border-radius: 28px;
+  padding: clamp(32px, 4vw, 56px) clamp(28px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  gap: clamp(24px, 4vw, 60px);
+}
+.advisor-section .advisor-copy h2 {
+  margin-bottom: 16px;
+}
+.advisor-section .advisor-copy h2 span {
+  color: var(--advisor-accent);
+}
+.advisor-section .advisor-copy p {
+  margin-bottom: 0;
+  color: #625c6b;
+}
+.advisor-section .advisor-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.advisor-section .advisor-contact-faces {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.advisor-section .advisor-contact-faces img {
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--advisor-portrait-ring);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.advisor-section .advisor-contact-faces img + img {
+  margin-left: -13px;
+}
+.advisor-section .advisor-contact .action {
+  min-width: min(220px, 100%);
+}
+[data-audience='business'] .advisor-section .advisor-layout {
+  --advisor-tint: #293630;
+  --advisor-accent: var(--business-emphasis);
+  --advisor-portrait-ring: #303e36;
+  background: linear-gradient(115deg, #232725, var(--advisor-tint));
+  border-color: #ffffff19;
+}
+[data-audience='business'] .advisor-section .advisor-copy p {
+  color: var(--business-copy);
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .advisor-section {
+    padding-block: 18px 24px;
+  }
+  .advisor-section .advisor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 20px;
+    border-radius: 22px;
+  }
+  .advisor-section .advisor-copy h2 {
+    margin-bottom: 12px;
+  }
+  .advisor-section .advisor-copy p {
+    margin-inline: auto;
+  }
+  .advisor-section .advisor-contact {
+    gap: 14px;
+  }
+  .advisor-section .advisor-contact .action {
+    min-width: 0;
+  }
+  .advisor-section .advisor-contact-faces img {
+    width: 50px;
+    height: 50px;
+  }
+}

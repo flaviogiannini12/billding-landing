@@ -647,37 +647,6 @@
   }
 }
 
-/* Country accent, with contrast-preserving middle letters on light surfaces. */
-.italy-flag {
-  white-space: nowrap;
-}
-[data-audience='private'] .hero-description .italy-flag > span:first-child {
-  color: #008744;
-}
-[data-audience='private'] .hero-description .italy-flag > span:nth-child(2) {
-  color: #252525;
-}
-[data-audience='private'] .hero-description .italy-flag > span:last-child {
-  color: #c62837;
-}
-[data-audience='business']
-  :is(.final-content h2, .mobile-italy-frame h2)
-  .italy-flag
-  > span:first-child {
-  color: #58c68a;
-}
-[data-audience='business']
-  :is(.final-content h2, .mobile-italy-frame h2)
-  .italy-flag
-  > span:nth-child(2) {
-  color: #fff;
-}
-[data-audience='business']
-  :is(.final-content h2, .mobile-italy-frame h2)
-  .italy-flag
-  > span:last-child {
-  color: #ff696f;
-}
 [data-audience='business'] .italy-cta .final-content h2 {
   max-width: 22ch;
   margin-inline: auto;
@@ -914,4 +883,164 @@
   [data-audience='business'] .pricing-section .mobile-plan-card .mobile-plan-heading {
     margin-bottom: 16px;
   }
+}
+
+/* Fluid business highlight with the same timing as the Private savings headline. */
+[data-audience='business'] .hero-business .hero-description .hero-choice {
+  display: block;
+  font-weight: 400;
+  text-wrap: balance;
+}
+[data-audience='business'] .hero-business .hero-description {
+  max-width: 76ch;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    [data-audience='business'] .hero-business h1 em {
+      background: linear-gradient(110deg, #72af90, #92c9ae 28%, #d2eadb 50%, #92c9ae 72%, #72af90);
+      background-size: 240% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: hero-saving-color-flow 5.5s ease-in-out infinite alternate;
+      transition: filter 450ms ease;
+    }
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-audience='business'] .hero-business h1 em:hover {
+    filter: brightness(1.12);
+  }
+}
+
+/* The flag is a small accent, not three competing colors on individual letters. */
+.italy-flag {
+  display: inline;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  background: linear-gradient(90deg, #28945a 0 32%, #eceeea 34% 65%, #d85b60 67% 100%) no-repeat
+    left bottom / 100% 0.075em;
+  padding-bottom: 0.07em;
+}
+[data-audience='private'] .hero-description .italy-flag {
+  background-image: linear-gradient(90deg, #329061 0 32%, #bdbfbe 34% 65%, #cf5b62 67% 100%);
+}
+[data-audience='business'] .italy-cta .final-content h2 {
+  font-weight: 500;
+  max-width: 25ch;
+  font-size: clamp(44px, 4.7vw, 68px);
+  line-height: 1.12;
+}
+[data-audience='business'] .italy-cta .final-assurances,
+[data-audience='business'] .italy-cta .final-assurances > span,
+[data-audience='business'] .italy-cta .final-content .action,
+[data-audience='business'] .mobile-italy-frame .action {
+  font-weight: 400;
+}
+[data-audience='business'] .mobile-italy-frame h2 strong {
+  font-weight: 500;
+}
+
+/* Pricing hierarchy: larger gutters, fewer repeated words, regular-weight detail. */
+[data-audience='business']
+  .pricing-section
+  :is(.price-card, .mobile-plan-card)
+  :is(li, .plan-note, .mobile-plan-note, .mobile-plan-inherits, .inherit-feature) {
+  font-weight: 400;
+}
+[data-audience='business']
+  .pricing-section
+  :is(.pricing-grid article.price-card, .mobile-plan-card)
+  > .action {
+  font-weight: 450;
+}
+[data-audience='business'] .pricing-section :is(.price-card, .mobile-plan-card) h3 {
+  font-weight: 500;
+}
+[data-audience='business'] .plan-guarantee h3 {
+  font-weight: 500;
+}
+[data-audience='business'] .plan-guarantee summary {
+  font-weight: 400;
+  width: 100%;
+  justify-content: center;
+}
+@media (min-width: 768px) and (min-height: 600px), (min-width: 1024px) {
+  [data-audience='business'] .pricing-section > .container {
+    max-width: 1120px;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid {
+    gap: clamp(14px, 1.6vw, 24px);
+    margin-top: 30px;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card {
+    padding: clamp(18px, 2vw, 28px);
+    border-radius: 20px;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card h3 {
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card .plan-note {
+    margin: 8px 0 18px;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card ul {
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card li {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  [data-audience='business'] .pricing-section .pricing-grid article.price-card .inherit-feature {
+    margin-bottom: 2px;
+    font-size: 13px;
+  }
+  [data-audience='business'] .pricing-section.has-pricing-revision .plan-guarantee {
+    margin-top: 24px;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(215px, 245px);
+  }
+  [data-audience='business'] .plan-guarantee summary {
+    white-space: nowrap;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='business'] .hero-business .hero-description {
+    max-width: 34ch;
+  }
+  [data-audience='business'] .italy-cta .final-content h2 {
+    font-size: clamp(28px, 7.5vw, 36px);
+    max-width: 25ch;
+  }
+  [data-audience='business'] .pricing-section .mobile-plan-card .mobile-plan-note {
+    min-height: 0;
+    margin: 8px 0 24px;
+  }
+  [data-audience='business'] .pricing-section .mobile-plan-price + .mobile-plan-inherits {
+    margin-top: 24px;
+  }
+  [data-audience='business'] .pricing-section .mobile-plan-card .mobile-plan-inherits {
+    padding-top: 18px;
+  }
+  [data-audience='business'] .pricing-section .mobile-plan-card li {
+    font-size: 15px;
+  }
+  [data-audience='business'] .mobile-italy-frame .action--outline {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+[data-audience='business'] :is(.final-content h2, .mobile-italy-frame h2) .community-count {
+  white-space: nowrap;
+}
+[data-audience='business'] :is(.final-content h2, .mobile-italy-frame h2) .italy-flag {
+  color: #f5f8f6;
+}
+[data-audience='private'] .hero-description .italy-flag {
+  color: inherit;
 }

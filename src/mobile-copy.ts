@@ -29,7 +29,7 @@ export function initMobileCopy(audience: Audience) {
     '.hero-description',
     audience === 'private'
       ? 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.'
-      : 'Confronta le offerte per la tua impresa. Se scegli di cambiare, gestiamo noi il passaggio.',
+      : 'Confronta le offerte per la tua impresa. <span class="hero-choice">Tu scegli, noi gestiamo il cambio.</span>',
   );
   replace(
     '.hero-buttons .action-label',
@@ -108,7 +108,7 @@ export function initMobileCopy(audience: Audience) {
   replace('.final-content > p', 'Scopri gratis quanto puoi risparmiare.');
   replace(
     '.final-content .action-label',
-    audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta gratis',
+    audience === 'private' ? 'Verifica ora, è gratis' : 'Verifica anche tu gratuitamente',
   );
 
   const update = () => {

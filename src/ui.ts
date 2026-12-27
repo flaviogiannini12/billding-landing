@@ -13,6 +13,5 @@ export const button = (label: string, href: string, variant = '', extra = '') =>
   return `<a class="${classes.join(' ')}" href="${href}" ${extra}><span class="action-label">${label}</span></a>`;
 };
 
-/** The country name remains readable as one word, with three colored letter groups. */
-export const italyFlag =
-  '<span class="italy-flag"><span>It</span><span>al</span><span>ia</span></span>';
+/** A discreet tricolor underline keeps the country name legible as a single word. */
+export const italyFlag = '<span class="italy-flag">Italia</span>';

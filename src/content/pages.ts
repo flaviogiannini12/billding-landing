@@ -154,7 +154,7 @@ export const plans = [
     name: 'Basic',
     description: 'Per chi vuole iniziare a risparmiare. Subito, senza costi.',
     price: 'Gratis',
-    note: 'Sempre gratis, nessun impegno',
+    note: 'Nessun impegno',
     cta: 'Analizza bolletta gratis',
     features: [
       'Analisi bolletta gratuita',
@@ -169,7 +169,7 @@ export const plans = [
     note: 'Con addebito annuale',
     cta: 'Inizia con Pro',
     features: [
-      'Tutto ciò che offre il piano Basic, più:',
+      'Include Basic, più:',
       'Consulente dedicato',
       'Offerte business esclusive',
       'Monitoraggio offerte',
@@ -182,7 +182,7 @@ export const plans = [
     note: 'a partire da 99 € /mese',
     cta: 'Richiedi Premium',
     features: [
-      'Tutto ciò che offre il piano Pro, più:',
+      'Include Pro, più:',
       'Assicurazione catastrofale',
       'Conti e Carte Business',
       'Convenzioni dedicate',

@@ -41,9 +41,16 @@ function initMobileServiceWheel(section: HTMLElement, board: HTMLElement) {
   }
 
   const compact = matchMedia(compactMobileMedia);
+  const row = document.createElement('div');
+  row.className = 'mobile-hero-service-row';
   const mount = () => {
-    if (compact.matches) heading.after(wheel);
-    else wheel.remove();
+    if (compact.matches && !row.isConnected) {
+      heading.before(row);
+      row.append(heading, wheel);
+    } else if (!compact.matches && row.isConnected) {
+      row.before(heading);
+      row.remove();
+    }
     section.classList.toggle('has-mobile-service-wheel', compact.matches);
   };
   compact.addEventListener('change', mount);

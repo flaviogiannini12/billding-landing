@@ -1,32 +1,11 @@
 import { compactMobileMedia } from './media';
-import { monitoringComparison } from './monitoring-example';
-import { localizeMarkup } from './site-path';
 import type { ScrollTrigger as ScrollTriggerInstance } from 'gsap/ScrollTrigger';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const escapeText = (value: string) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-const documentIcon = `<svg viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M5 1h9l5 5v20H5V1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 1v6h5M8 12h8M8 16h8M8 20h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 const checkIcon = `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const bellIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-function artworks() {
-  return [
-    `<div class="mss-art mss-file"><div class="mss-document-head"><span class="mss-file-icon">${documentIcon}</span><strong>La tua bolletta</strong><span class="mss-done">${checkIcon}</span></div><dl><div><dt>Consumi annui</dt><dd>2.700 <small>kWh</small></dd></div><div><dt>Spesa annua</dt><dd>1.080 <small>€</small></dd></div></dl></div>`,
-    `<div class="mss-art mss-offers"><div class="mss-offers-heading"><strong>3 offerte</strong><span>Risparmio annuo</span></div>${[
-      ['enel.jI6XDgNT.svg', 502],
-      ['eon.haC3O3VG.png', 438],
-      ['a2a.n02uKt5K.png', 371],
-    ]
-      .map(
-        ([provider, value]) =>
-          `<div class="mss-offer-row"><img src="/assets/${provider}" alt=""><div><strong>${value} <small>€</small></strong><span>all’anno</span></div></div>`,
-      )
-      .join('')}</div>`,
-    `<div class="mss-art mss-watch renewal-demo"><div class="renewal-heading"><span class="renewal-bell">${bellIcon}</span><div><span>Monitoraggio Billding</span><h3>La tua tariffa è aumentata.</h3></div></div>${monitoringComparison()}<div class="renewal-choice">Decidi tu se cambiare offerta.</div><span class="renewal-disclaimer">Esempio illustrativo</span></div>`,
-  ];
-}
 /** A natural vertical sequence retains previous steps; motion traces its connectors. */
 export function initMobileScrollSteps() {
   const section = document.querySelector<HTMLElement>('#come-funziona');
@@ -42,8 +21,20 @@ export function initMobileScrollSteps() {
   if (steps.length !== 3) return;
   const scene = document.createElement('div');
   scene.className = 'mobile-scroll-scene';
-  scene.setAttribute('aria-hidden', 'true');
-  const visuals = artworks();
+  const visuals = [...source.querySelectorAll<HTMLElement>('.product-demo')].map(
+    (original, index) => {
+      const card = original.cloneNode(true) as HTMLElement;
+      card.classList.add('mss-art', 'mobile-product-demo', 'is-demo-active');
+      if (index === 2) {
+        const label = card.querySelector('.renewal-heading > div > span');
+        if (label) label.textContent = 'Monitoraggio Billding';
+        card.querySelector('.renewal-choice')?.remove();
+      }
+      return card.outerHTML;
+    },
+  );
+  if (visuals.length !== 3) return;
+  const sourceAriaHidden = source.getAttribute('aria-hidden');
 
   scene.innerHTML =
     '<ol class="mss-sequence">' +
@@ -59,7 +50,7 @@ export function initMobileScrollSteps() {
           '</h3><p>' +
           escapeText(step.body) +
           '</p></div><div class="mss-stage">' +
-          localizeMarkup(visuals[index]) +
+          visuals[index] +
           '</div><a class="action action--outline mss-secondary-action" href="' +
           (index === 2 && document.querySelector('#prezzi') ? '#prezzi' : step.href) +
           '"><span class="action-label">' +
@@ -134,8 +125,8 @@ export function initMobileScrollSteps() {
         { yPercent: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
         0.12,
       );
-    if (art.matches('.mss-offers')) {
-      // The current offer comes first; the chosen offer follows it.
+    if (art.matches('.activation-demo')) {
+      // Reveal the activation summary and completion stages in order.
       timeline.fromTo(
         art.children,
         { y: 6, opacity: 0 },
@@ -143,7 +134,7 @@ export function initMobileScrollSteps() {
         0.26,
       );
     }
-    const done = art.querySelector('.mss-done svg');
+    const done = art.querySelector('.demo-status svg');
     if (done) {
       timeline.fromTo(
         done,
@@ -165,6 +156,9 @@ export function initMobileScrollSteps() {
     if (mounted !== next) {
       mounted = next;
       section.classList.toggle('has-mobile-scroll-steps', next);
+      if (next) source.setAttribute('aria-hidden', 'true');
+      else if (sourceAriaHidden === null) source.removeAttribute('aria-hidden');
+      else source.setAttribute('aria-hidden', sourceAriaHidden);
       controls.forEach(({ element, tabindex }) => {
         if (next) element.setAttribute('tabindex', '-1');
         else if (tabindex === null) element.removeAttribute('tabindex');

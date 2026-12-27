@@ -32,7 +32,7 @@ export function initMobilePricing() {
           .map((feature) => `<li>${check}<span>${feature}</span></li>`)
           .join(
             '',
-          )}</ul><a class="action mobile-plan-action" href="${desktopActions[index].href}"><span class="action-label">${plan.cta}</span></a>${index ? `<details class="mobile-plan-pocket mobile-plan-protection"><summary>${shield}<span>Il tuo piano è protetto.</span>${arrow}</summary><div class="mobile-plan-pocket-content"><p>${conditions.replace('Pro o Premium', plan.name)}</p></div></details>` : ''}</article></div>`,
+          )}</ul><a class="action mobile-plan-action" href="${desktopActions[index].href}"><span class="action-label">${plan.cta}</span></a>${index ? `<details class="mobile-plan-pocket mobile-plan-protection"><summary><span>Soddisfatto o rimborsato</span>${arrow}</summary><div class="mobile-plan-pocket-content">${shield}<h4>Il tuo piano è protetto.</h4><p>${conditions.replace('Pro o Premium', plan.name)}</p></div></details>` : ''}</article></div>`,
     )
     .join('')}`;
 

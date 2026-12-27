@@ -12,3 +12,7 @@ export const button = (label: string, href: string, variant = '', extra = '') =>
   if (variant.includes('button-outline')) classes.push('action--outline');
   return `<a class="${classes.join(' ')}" href="${href}" ${extra}><span class="action-label">${label}</span></a>`;
 };
+
+/** The country name remains readable as one word, with three colored letter groups. */
+export const italyFlag =
+  '<span class="italy-flag"><span>It</span><span>al</span><span>ia</span></span>';

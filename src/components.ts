@@ -2,7 +2,7 @@ import { localizeMarkup } from './site-path';
 import { pages, press, plans, providers, offers, articles, type Audience } from './content/pages';
 import guide from './guide.html?raw';
 import footer from './footer.html?raw';
-import { icon, onboarding, button } from './ui';
+import { icon, onboarding, button, italyFlag } from './ui';
 import { clientWall, expertBanner } from './sections';
 import { offerPhone } from './phone';
 import { monitoringSection } from './monitoring';
@@ -42,9 +42,8 @@ function hero(audience: Audience) {
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="mobile-audience-slot">${audienceSwitcher(audience)}</div>
-        <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description}</p>
+        <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description.replace('Italia', italyFlag)}</p>
         <div class="hero-buttons">${button(page.cta, onboarding(audience, 'hero'), 'button-light')}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div>
-        <div class="hero-assurances"><span>${icon('check')} Analisi imparziale</span><span>${icon('check')} Cambio senza burocrazia</span><span>${icon('check')} Nessun vincolo</span></div>
         <p class="mobile-proof-line"><strong>250.000+</strong> Bollette analizzate</p>
       </div>
       <div class="product-stage" data-enter-media>
@@ -56,7 +55,7 @@ function hero(audience: Audience) {
   'private'
     ? [
         { number: 20000, prefix: '', suffix: '+', label: 'Privati che usano Billding' },
-        { number: 3, prefix: '€', suffix: '+ M', label: 'Di risparmio generato' },
+        { number: 3, prefix: '€', suffix: 'M+', label: 'Di risparmio generato' },
         { number: 250000, prefix: '', suffix: '+', label: 'Bollette analizzate' },
       ]
     : [
@@ -67,7 +66,7 @@ function hero(audience: Audience) {
   )
     .map(
       (stat) =>
-        `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${stat.suffix}</strong><span>${stat.label}</span></div>`,
+        `<div class="stat"><strong data-metric data-count="${stat.number}" data-prefix="${stat.prefix}" data-suffix="${stat.suffix}">${stat.prefix}${new Intl.NumberFormat('it-IT').format(stat.number)}${audience === 'private' ? stat.suffix.replace('+', '<b class="metric-plus">+</b>') : stat.suffix}</strong><span>${stat.label}</span></div>`,
     )
     .join('')}</div>
   </section>`;
@@ -132,7 +131,7 @@ function faq(audience: Audience) {
 }
 
 function italyCta(audience: Audience) {
-  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content"><span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Verifica ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} ${audience === 'private' ? 'Analisi imparziale' : 'Bastano 2 minuti'}</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} ${audience === 'private' ? 'Nessun vincolo' : 'Decidi tu se cambiare'}</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
+  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content">${audience === 'business' ? `<h2 id="italy-title">Unisciti anche tu alle 30.000 imprese che utilizzano Billding in ${italyFlag}.</h2>` : `<span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>`}${button(audience === 'business' ? 'Analizza la bolletta gratis' : 'Verifica ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} ${audience === 'private' ? 'Analisi imparziale' : 'Bastano 2 minuti'}</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} ${audience === 'private' ? 'Nessun vincolo' : 'Decidi tu se cambiare'}</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
 }
 
 export function renderPage(audience: Audience) {

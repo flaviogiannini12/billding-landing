@@ -65,7 +65,7 @@ export function initMobileCopy(audience: Audience) {
     '.client-copy > p',
     '«Mi hanno seguito passo passo con attenzione, pazienza e competenza.»',
   );
-  replace('.faq-intro h2', 'Domande frequenti.');
+  replace('.faq-intro h2', 'Domande <span>frequenti.</span>');
   const faqCopy: [number, string, string][] =
     audience === 'private'
       ? [
@@ -106,11 +106,12 @@ export function initMobileCopy(audience: Audience) {
     replace(`.faq-item:nth-child(${index + 1}) summary > span:nth-child(2)`, question);
     replace(`.faq-item:nth-child(${index + 1}) .faq-answer p`, answer);
   });
-  replace('.final-content h2', 'Inizia a risparmiare<br><span>sulle tue bollette.</span>');
+  if (audience === 'private')
+    replace('.final-content h2', 'Inizia a risparmiare<br><span>sulle tue bollette.</span>');
   replace('.final-content > p', 'Scopri gratis quanto puoi risparmiare.');
   replace(
     '.final-content .action-label',
-    audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta',
+    audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta gratis',
   );
 
   const update = () => {

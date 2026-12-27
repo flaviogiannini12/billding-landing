@@ -19,20 +19,20 @@ export function initMobileCounters(audience: Audience) {
       value: 20000,
       label: 'Privati che usano Billding',
       readable: 'Più di 20.000',
-      format: (n: number) => integers.format(Math.floor(n)) + '+',
+      format: (n: number) => integers.format(Math.floor(n)),
     },
     {
       value: 3000000,
       label: 'Di risparmio generato',
       readable: 'Più di 3 milioni di euro',
       format: (n: number) =>
-        n === 3000000 ? '€3+ M' : '€' + millions.format(Math.floor(n / 10000) / 100) + 'M',
+        n === 3000000 ? '€3M' : '€' + millions.format(Math.floor(n / 10000) / 100) + 'M',
     },
     {
       value: 250000,
       label: 'Bollette analizzate',
       readable: 'Più di 250.000',
-      format: (n: number) => integers.format(Math.floor(n)) + '+',
+      format: (n: number) => integers.format(Math.floor(n)),
     },
   ];
   const section = document.createElement('section');
@@ -43,7 +43,7 @@ export function initMobileCounters(audience: Audience) {
     metrics
       .map(
         (metric, i) =>
-          `<div class="mobile-metric" data-counting="waiting"><dt>${metric.label}</dt><dd><span class="mobile-counter-value" data-counter="${i}" aria-hidden="true">${reduced.matches ? metric.format(metric.value) : metric.format(0)}</span><span class="mobile-counter-sr">${metric.readable}</span></dd></div>`,
+          `<div class="mobile-metric" data-counting="waiting"><dt>${metric.label}</dt><dd><span class="mobile-counter-value" aria-hidden="true"><span data-counter="${i}">${reduced.matches ? metric.format(metric.value) : metric.format(0)}</span><b class="metric-plus">+</b></span><span class="mobile-counter-sr">${metric.readable}</span></dd></div>`,
       )
       .join('') +
     '</dl><div class="mobile-counter-action">' +

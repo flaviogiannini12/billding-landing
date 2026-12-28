@@ -59,6 +59,8 @@ export function initMobileScrollSteps() {
   if (visuals.length !== 3) return;
   const sourceAriaHidden = source.getAttribute('aria-hidden');
 
+  const hasPricing = Boolean(document.querySelector('#prezzi'));
+  const ctaLabels = ['Verifica ora, è gratis', 'Confronta le offerte', 'Attiva il monitoraggio'];
   scene.innerHTML =
     '<ol class="mss-sequence">' +
     steps
@@ -74,15 +76,15 @@ export function initMobileScrollSteps() {
           escapeText(step.body) +
           '</p></div><div class="mss-stage">' +
           visuals[index] +
-          '</div><a class="action action--outline mss-secondary-action" href="' +
-          (index === 2 && document.querySelector('#prezzi') ? '#prezzi' : step.href) +
-          '"><span class="action-label">' +
-          escapeText(
-            index === 2 && document.querySelector('#prezzi')
-              ? 'Scopri i piani'
-              : ['Verifica ora, è gratis', 'Confronta le offerte', 'Attiva il monitoraggio'][index],
-          ) +
-          '</span></a></li>',
+          '</div>' +
+          (index === 2 && hasPricing
+            ? ''
+            : '<a class="action action--outline mss-secondary-action" href="' +
+              step.href +
+              '"><span class="action-label">' +
+              escapeText(ctaLabels[index]) +
+              '</span></a>') +
+          '</li>',
       )
       .join('') +
     '</ol>';

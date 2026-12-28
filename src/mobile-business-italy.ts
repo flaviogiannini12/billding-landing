@@ -42,7 +42,8 @@ export function initMobileBusinessItaly(audience: Audience) {
   };
   const paint = () => {
     const opening = smooth(clamp(current / 0.34));
-    const closing = smooth(clamp((current - 0.64) / 0.36));
+    const closingStart = 0.70;
+    const closing = smooth(clamp((current - closingStart) / (1 - closingStart)));
     const expansion = opening * (1 - closing);
     const side = 20 * (1 - expansion);
     const top = sticky.offsetHeight * (0.075 * (1 - opening) + 0.12 * closing);
@@ -54,7 +55,7 @@ export function initMobileBusinessItaly(audience: Audience) {
     caption.style.opacity = String(text);
     caption.style.transform = `translateY(${(1 - text) * 14}px)`;
     action.style.visibility = text > 0.1 ? 'visible' : 'hidden';
-    scene.dataset.phase = current < 0.34 ? 'opening' : current < 0.64 ? 'full' : 'closing';
+    scene.dataset.phase = current < 0.34 ? 'opening' : current < closingStart ? 'full' : 'closing';
   };
   const draw = (now: number) => {
     raf = 0;

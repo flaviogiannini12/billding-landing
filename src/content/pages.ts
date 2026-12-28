@@ -53,8 +53,7 @@ export const pages = {
   business: {
     title: 'Billding — analisi bollette aziendali: luce, gas e internet',
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
-    description:
-      'Riduci i costi di luce, gas e internet della tua attività con un confronto basato sui consumi reali. Al cambio pensiamo noi.',
+    description: 'Riduci i costi per la tua attività.',
     cta: 'Scopri quanto puoi risparmiare',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
     howDescription: '',

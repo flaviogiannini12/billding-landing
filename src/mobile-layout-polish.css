@@ -933,7 +933,6 @@
 [data-audience] :is(a[href], button:not(:disabled)).action--outline,
 [data-audience] .mss-step .action.action--outline.mss-secondary-action,
 [data-audience] .mobile-italy-frame .action--outline,
-[data-audience] .mobile-review-controls > a,
 [data-audience] .faq-section .mobile-faq-toggle,
 [data-audience='business'] .pricing-section :is(.pricing-grid article.price-card, .mobile-plan-card) > .action,
 [data-audience='business'] .pricing-section .mobile-plan-card > .action.mobile-plan-action {

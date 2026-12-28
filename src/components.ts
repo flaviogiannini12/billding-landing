@@ -91,7 +91,7 @@ function pressSection() {
 
 function steps(audience: Audience) {
   const p = pages[audience];
-  const visuals = [analysisVisual(), activationVisual(), protectionVisual(audience)];
+  const visuals = [analysisVisual(audience), activationVisual(audience), protectionVisual(audience)];
   const details = [
     ['Dati estratti automaticamente dalla bolletta', 'Confronto sui consumi reali', 'Nessun obbligo di cambio'],
     [

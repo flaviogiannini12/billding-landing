@@ -54,26 +54,26 @@ export const pages = {
     title: 'Billding — analisi bollette aziendali: luce, gas e internet',
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
     description:
-      'Confrontiamo le offerte dei fornitori partner sui consumi della tua impresa. Tu scegli, noi gestiamo il cambio.',
-    cta: 'Inizia ora',
+      'Riduci i costi di luce, gas e internet della tua attività con un confronto basato sui consumi reali. Al cambio pensiamo noi.',
+    cta: 'Scopri quanto puoi risparmiare',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 passaggi</span>',
     howDescription: '',
     steps: [
       {
-        title: 'Analizza la tua bolletta',
+        title: 'Analizza le bollette aziendali',
         body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della bolletta della tua impresa e confronta le offerte dei fornitori partner sui consumi effettivi. Scopri gratuitamente quanto puoi risparmiare.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se trovi un’offerta più conveniente, attivala in pochi clic. Gestiamo noi il cambio di fornitore: gratis, senza burocrazia e senza interruzioni del servizio.',
+        body: 'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio di fornitore, gratis e senza burocrazia, garantendo la continuità della fornitura.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Con il monitoraggio Billding, non devi più controllare le tariffe della tua impresa. Quando troviamo un’offerta più conveniente, ti inviamo una notifica: sei tu a decidere se attivarla.',
+        body: 'Con il monitoraggio dei piani Pro e Premium, Billding controlla le offerte per la tua impresa. Quando trova condizioni più convenienti, ti invia una notifica: sei tu a decidere se cambiare.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

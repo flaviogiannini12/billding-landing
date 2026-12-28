@@ -18,5 +18,5 @@ export function clientWall() {
 
 export function expertBanner() {
   const faces = ['nicolo-sozzi.webp', 'alessandro-ferraro.webp', 'pino-surace.webp'];
-  return `<section class="expert-section advisor-section" id="assistenza"><div class="container advisor-layout"><div class="advisor-copy"><h2>Un esperto per<br><span>le tue utenze.</span></h2><p>Hai dubbi? Parla con un esperto Billding.</p></div><div class="advisor-contact"><div class="advisor-contact-faces" aria-hidden="true">${faces.map((file) => `<img src="/assets/${file}" alt="" loading="lazy" width="64" height="64">`).join('')}</div>${button('Contatta Billding', 'mailto:support@billding.it')}</div></div></section>`;
+  return `<section class="expert-section advisor-section" id="assistenza"><div class="container advisor-layout"><div class="advisor-copy"><h2>Un esperto per<br><span>le tue utenze.</span></h2><p>Hai dubbi? Siamo qui per aiutarti.</p></div><div class="advisor-contact"><div class="advisor-contact-faces" aria-hidden="true">${faces.map((file) => `<img src="/assets/${file}" alt="" loading="lazy" width="64" height="64">`).join('')}</div>${button('Parla con un consulente Billding', 'mailto:support@billding.it')}</div></div></section>`;
 }

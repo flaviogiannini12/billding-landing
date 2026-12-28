@@ -301,18 +301,24 @@
     border-top: 1px solid var(--plan-line);
   }
   .mobile-plan-card .mobile-plan-pocket > summary {
-    display: flex;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) 16px;
     align-items: center;
-    justify-content: flex-start;
-    gap: 11px;
+    gap: 8px;
     padding: 14px 24px;
     min-height: 56px;
     font-size: 15px;
     font-weight: 500;
     color: var(--plan-ink);
   }
-  .mobile-plan-pocket > summary > span {
-    flex: 1;
+  .mobile-plan-pocket > summary > .mobile-plan-pocket-label {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    text-align: center;
   }
   .mobile-plan-pocket > summary > svg:last-child {
     color: var(--plan-accent);
@@ -423,17 +429,17 @@
     inset-block-start: calc(100% + 24px);
   }
   .service-journey.has-mobile-scroll-steps {
-    padding-block: 44px 48px;
+    padding-block: 68px 64px;
   }
   .has-mobile-scroll-steps .section-heading {
-    margin-bottom: 32px;
+    margin-bottom: 40px;
   }
   .has-mobile-scroll-steps .mss-step:not(:last-child) {
-    padding-bottom: 65px;
+    padding-bottom: 76px;
   }
   .has-mobile-scroll-steps .mss-step .mss-connector {
-    height: 30px;
-    bottom: 16px;
+    height: 36px;
+    bottom: 18px;
   }
   .has-mobile-scroll-steps .mss-stage {
     padding: 0;
@@ -656,13 +662,14 @@
   .has-mobile-scroll-steps .mss-copy h3 {
     font-size: 20px;
     font-weight: 550;
+    margin-bottom: 13px;
   }
   .has-mobile-scroll-steps .mss-copy p {
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.65;
   }
   .has-mobile-scroll-steps .mss-stage {
-    margin-top: 23px;
+    margin-top: 29px;
   }
   .has-mobile-scroll-steps .mss-art.mobile-product-demo {
     padding: 18px 17px 14px;
@@ -686,7 +693,7 @@
     padding: 11px 13px;
   }
   .has-mobile-scroll-steps .mss-step .mss-secondary-action {
-    margin-top: 22px;
+    margin-top: 25px;
   }
 }
 @media (width >= 600px) and (width < 1024px) and (height < 600px) {
@@ -777,7 +784,7 @@
     font-weight: 600;
     font-size: 15px;
   }
-  .mobile-plan-pocket > summary > .mobile-guarantee-mark {
+  .mobile-plan-pocket > summary .mobile-guarantee-mark {
     display: block;
     width: 23px;
     height: 25px;
@@ -792,12 +799,14 @@
     line-height: 1.25;
   }
   .mobile-plan-pocket > summary > svg:last-child {
+    grid-column: 3;
     display: block;
     margin: 0;
     flex-shrink: 0;
     align-self: center;
+    justify-self: center;
   }
-  .mobile-plan-pocket[open] > summary > .mobile-guarantee-mark {
+  .mobile-plan-pocket[open] > summary .mobile-guarantee-mark {
     transform: none;
   }
   .mobile-plan-pocket > summary:focus-visible {
@@ -944,4 +953,20 @@
 
 [data-audience='business'] .pricing-section [data-plan='premium'] {
   --landing-outline-depth: 0 4px 10px #182b2326;
+}
+
+/* Match the editorial rhythm and separate the pricing chapter. */
+[data-audience='business'] .service-journey + .pricing-section {
+  border-top: 1px solid var(--business-rule);
+}
+@media (width >= 1024px), (width >= 768px) and (height >= 600px) {
+  [data-audience] .service-journey.section-space {
+    padding-block-start: 84px;
+  }
+  [data-audience] .service-journey .section-heading {
+    margin-bottom: 44px;
+  }
+  [data-audience='business'] .service-journey + .pricing-section.section-space {
+    padding-block-start: 56px;
+  }
 }

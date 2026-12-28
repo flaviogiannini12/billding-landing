@@ -92,7 +92,8 @@
     opacity: 0;
   }
   .mobile-business-italy.is-scroll-scene {
-    height: 240svh;
+    /* Keep the expansion and contraction, but reserve just over half a screen of pinned travel. */
+    height: 155svh;
   }
   .is-scroll-scene .mobile-italy-sticky {
     position: sticky;

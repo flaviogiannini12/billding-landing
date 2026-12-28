@@ -17,6 +17,7 @@ export function initMobileCounters(audience: Audience) {
   const metrics = [
     {
       value: 3000000,
+      static: true,
       label: 'Di risparmio generato',
       readable: 'Più di 3 milioni di euro',
       format: (n: number) =>
@@ -24,6 +25,7 @@ export function initMobileCounters(audience: Audience) {
     },
     {
       value: 250000,
+      static: false,
       label: 'Bollette analizzate',
       readable: 'Più di 250.000',
       format: (n: number) => integers.format(Math.floor(n)),
@@ -37,12 +39,12 @@ export function initMobileCounters(audience: Audience) {
     metrics
       .map(
         (metric, i) =>
-          `<div class="mobile-metric" data-counting="waiting"><dt>${metric.label}</dt><dd><span class="mobile-counter-value" aria-hidden="true"><span data-counter="${i}">${reduced.matches ? metric.format(metric.value) : metric.format(0)}</span><b class="metric-plus">+</b></span><span class="mobile-counter-sr">${metric.readable}</span></dd></div>`,
+          `<div class="mobile-metric" data-counting="${metric.static || reduced.matches ? 'complete' : 'waiting'}"><dt>${metric.label}</dt><dd><span class="mobile-counter-value" aria-hidden="true"><span data-counter="${i}">${metric.static || reduced.matches ? metric.format(metric.value) : metric.format(0)}</span><b class="metric-plus">+</b></span><span class="mobile-counter-sr">${metric.readable}</span></dd></div>`,
       )
       .join('') +
     '</dl><div class="mobile-counter-action">' +
     button(
-      audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta',
+      'Scopri anche tu se puoi risparmiare',
       onboarding(audience, 'mobile-numeri'),
     ) +
     '</div></div>';
@@ -71,7 +73,9 @@ export function initMobileCounters(audience: Audience) {
   const render = (ratio: number) =>
     numbers.forEach((number, i) => {
       number.textContent = metrics[i].format(
-        ratio === 1 ? metrics[i].value : Math.min(metrics[i].value - 1, metrics[i].value * ratio),
+        metrics[i].static || ratio === 1
+          ? metrics[i].value
+          : Math.min(metrics[i].value - 1, metrics[i].value * ratio),
       );
     });
   const finish = () => {
@@ -95,8 +99,8 @@ export function initMobileCounters(audience: Audience) {
     dwell += dt;
     if (dwell >= 220) {
       elapsed += dt;
-      rows.forEach((row) => {
-        row.dataset.counting = 'running';
+      rows.forEach((row, i) => {
+        if (!metrics[i].static) row.dataset.counting = 'running';
       });
       const p = Math.min(1, elapsed / duration);
       // A brisk linear start, then a long cubic deceleration with continuous velocity.

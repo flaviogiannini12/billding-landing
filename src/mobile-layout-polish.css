@@ -717,11 +717,12 @@
   }
 }
 
-/* Restore the compact opening: the brand sculpture sits on the original lower edge. */
+/* Center the hero copy within the opening while reserving the lower edge for the sculpture. */
 @media (width < 768px) and (height >= 600px) {
   [data-audience='business'] .hero.hero-business .hero-grid {
     min-height: 0;
     justify-content: flex-start;
+    padding-top: clamp(0px, calc(100svh - 625px - env(safe-area-inset-top)), 64px);
   }
   [data-audience='business'] .hero-business .business-hero-sculpture {
     flex: 1 0 auto;
@@ -741,6 +742,11 @@
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {
   [data-audience='business'] .hero-business .hero-copy {
+    text-align: center;
+  }
+  [data-audience='private'] .mobile-counter-action .action {
+    max-width: 100%;
+    white-space: normal;
     text-align: center;
   }
   [data-audience='business'] .hero-business .hero-buttons .action {

@@ -25,7 +25,7 @@ export function initMetricCounters() {
         observer.unobserve(el);
         const target = Number(el.dataset.count);
         el.setAttribute('aria-label', text(el, target));
-        if (reduced.matches || document.hidden) return;
+        if (el.dataset.prefix === '€' || reduced.matches || document.hidden) return;
         const start = performance.now();
         const tick = (now: number) => {
           const progress = Math.min(1, (now - start) / 3600);

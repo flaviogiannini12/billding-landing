@@ -778,11 +778,24 @@
     font-size: 15px;
   }
   .mobile-plan-pocket > summary > .mobile-guarantee-mark {
+    display: block;
     width: 23px;
     height: 25px;
-    flex-shrink: 0;
+    margin: 0;
+    flex: 0 0 23px;
+    align-self: center;
     color: var(--plan-accent);
     transform: none;
+  }
+  .mobile-plan-pocket > summary > span {
+    align-self: center;
+    line-height: 1.25;
+  }
+  .mobile-plan-pocket > summary > svg:last-child {
+    display: block;
+    margin: 0;
+    flex-shrink: 0;
+    align-self: center;
   }
   .mobile-plan-pocket[open] > summary > .mobile-guarantee-mark {
     transform: none;

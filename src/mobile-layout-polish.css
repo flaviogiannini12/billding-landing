@@ -390,9 +390,15 @@
     white-space: nowrap;
   }
   .mobile-service-strip svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    align-self: center;
+  }
+  .mobile-service-strip li > span {
+    display: block;
+    line-height: 1.2;
   }
   @media (prefers-reduced-motion: no-preference) {
     .mobile-service-strip li {
@@ -863,4 +869,48 @@
   }
   .activation-demo.is-demo-active .activation-timeline li:nth-child(2) > span { transition-delay: 150ms; }
   .activation-demo.is-demo-active .activation-timeline li:nth-child(3) > span { transition-delay: 300ms; }
+}
+
+/* Mobile micro-polish: animated violet type, and subtle depth on actionable controls. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='private'] .hero #hero-title em {
+    display: inline-block;
+    padding-inline-end: .045em;
+    margin-inline-end: -.045em;
+    white-space: nowrap;
+  }
+  [data-audience='private'] {
+    --mobile-action-depth: 0 3px 8px #2b124318;
+    --mobile-outline-depth: 0 2px 6px #2b12430d;
+  }
+  [data-audience='business'] {
+    --mobile-action-depth: 0 3px 8px #00000036;
+    --mobile-outline-depth: 0 2px 6px #00000026;
+  }
+  [data-audience] :is(a[href], button:not(:disabled)).action {
+    box-shadow: inset 0 1px 0 #ffffff20, var(--mobile-action-depth);
+  }
+  [data-audience] :is(a[href], button:not(:disabled)).action--outline,
+  [data-audience] .mss-step .action.action--outline.mss-secondary-action,
+  [data-audience] .mobile-italy-frame .action--outline,
+  [data-audience] .mobile-review-controls > a,
+  [data-audience] .faq-section .mobile-faq-toggle,
+  [data-audience='business'] .pricing-section .mobile-plan-card > .action.mobile-plan-action {
+    box-shadow: var(--mobile-outline-depth);
+  }
+  [data-audience] :is(a[href], button:not(:disabled)).action:active {
+    box-shadow: inset 0 1px 3px #00000012;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      [data-audience='private'] .hero #hero-title em {
+        background: linear-gradient(110deg, #552783, #632c9b 28%, #8050b5 50%, #632c9b 72%, #552783);
+        background-size: 240% 100%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: hero-saving-color-flow 8s ease-in-out infinite alternate;
+      }
+    }
+  }
 }

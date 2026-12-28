@@ -8,6 +8,19 @@
 <linearGradient id="b-depth" href="#depth" gradientTransform="translate(118 0)"/>
 <linearGradient id="b-face" href="#face" gradientTransform="translate(118 0)"/>
 <linearGradient id="b-edge" href="#edge" gradientTransform="translate(118 0)"/>
+<!-- Slowly move the original metallic face gradients; keep the extrusion and edges still. -->
+<linearGradient id="face-motion" href="#face" gradientTransform="translate(0 0)">
+  <animateTransform attributeName="gradientTransform" type="translate" values="0 -28;0 28;0 -28" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+</linearGradient>
+<linearGradient id="b-face-motion" href="#face" gradientTransform="translate(118 0)">
+  <animateTransform attributeName="gradientTransform" type="translate" values="118 -28;118 28;118 -28" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+</linearGradient>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .mark-face { fill: url(#face-motion); }
+    .b-face { fill: url(#b-face-motion); }
+  }
+</style>
 </defs>
 <use href="#billding-mark" transform="translate(10.4 12.4)" fill="url(#depth)"/>
 <use href="#billding-b" transform="translate(10.4 12.4)" fill="url(#b-depth)"/>
@@ -49,8 +62,8 @@
 <use href="#billding-b" transform="translate(1.04 1.24)" fill="url(#b-depth)"/>
 <use href="#billding-mark" transform="translate(0.52 0.62)" fill="url(#depth)"/>
 <use href="#billding-b" transform="translate(0.52 0.62)" fill="url(#b-depth)"/>
-<use href="#billding-mark" fill="url(#face)"/>
-<use href="#billding-b" fill="url(#b-face)"/>
+<use class="mark-face" href="#billding-mark" fill="url(#face)"/>
+<use class="b-face" href="#billding-b" fill="url(#b-face)"/>
 <use href="#billding-mark" stroke="url(#edge)" stroke-width=".7"/>
 <use href="#billding-b" stroke="url(#b-edge)" stroke-width=".7"/>
 </svg>

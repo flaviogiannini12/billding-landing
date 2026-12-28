@@ -19,20 +19,20 @@ export const pages = {
     howDescription: '',
     steps: [
       {
-        title: 'Analizza la tua bolletta',
-        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta e confronta le offerte dei fornitori partner sui tuoi consumi reali. Scopri quanto puoi risparmiare, gratuitamente.',
+        title: 'Analisi della bolletta',
+        body: 'L’IA di Billding confronta le offerte dei fornitori partner in base ai dati tecnici della bolletta e ti dice se puoi risparmiare.',
         cta: 'Verifica ora, è gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Attiva l’offerta in pochi clic. Al cambio di fornitore pensiamo noi, gratis e senza burocrazia. Nessuna interruzione del servizio.',
+        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio decrescente. Gestiamo noi il cambio, gratis, senza burocrazia, interruzioni di servizio o penali.',
         cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Ti inviamo una notifica quando troviamo un’offerta più conveniente della tua. Decidi tu se cambiare.',
+        body: 'Il monitoraggio Billding tiene d’occhio le tariffe e ti avvisa se trova un’offerta migliore, anche in caso di rincari. Decidi tu se cambiare.',
         cta: 'Attiva il monitoraggio',
         icon: 'shield-check',
       },
@@ -53,27 +53,26 @@ export const pages = {
   business: {
     title: 'Billding — analisi bollette aziendali: luce, gas e internet',
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
-    description:
-      'Riduci i costi di luce, gas e internet della tua attività con un confronto basato sui consumi reali. Al cambio pensiamo noi.',
+    description: 'Riduci i costi per la tua attività.',
     cta: 'Scopri quanto puoi risparmiare',
     howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
     howDescription: '',
     steps: [
       {
-        title: 'Analizza le bollette aziendali',
-        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici delle bollette della tua attività e confronta le offerte dei fornitori partner sui consumi della tua impresa. Scopri gratuitamente quanto puoi risparmiare.',
+        title: 'Analisi della bolletta',
+        body: 'L’IA di Billding confronta le offerte dei fornitori partner in base ai dati tecnici della bolletta e ti dice se puoi risparmiare.',
         cta: 'Verifica ora, è gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio, gratis e senza burocrazia, senza interrompere la fornitura della tua impresa.',
+        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio decrescente. Gestiamo noi il cambio, gratis, senza burocrazia, interruzioni di servizio o penali.',
         cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Con il monitoraggio di Pro e Premium, Billding controlla le offerte per la tua impresa e ti avvisa quando trova condizioni più convenienti. Decidi tu se cambiare.',
+        body: 'Il monitoraggio di Pro e Premium tiene d’occhio le tariffe e ti avvisa se trova un’offerta migliore, anche in caso di rincari. Decidi tu se cambiare.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

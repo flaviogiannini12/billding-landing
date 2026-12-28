@@ -257,7 +257,10 @@
   .mobile-review-controls {
     justify-content: center;
   }
-  .mobile-review-controls > a,
+  .mobile-review-controls > a {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
   .offer-card > span,
   a.text-button[href='#prezzi'] {
     display: inline-flex;

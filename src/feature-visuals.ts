@@ -29,7 +29,7 @@ export function activationVisual(audience: Audience = 'private') {
 
 export function protectionVisual(audience: Audience) {
   return `<div class="product-demo protection-demo renewal-demo" role="img" aria-label="Esempio di monitoraggio: la tariffa sale a 780 euro all’anno. Billding trova un’offerta da 600 euro, per un risparmio stimato di 180 euro l’anno. Decidi tu se cambiare.">
-    <div class="renewal-heading"><span class="renewal-bell">${icon('bell-ring')}</span><div><span>Luce · ${audience === 'business' ? 'Azienda' : 'Casa'}</span><h3>${audience === 'business' ? 'La tariffa della tua attività è aumentata.' : 'La tua tariffa è aumentata.'}</h3></div></div>
+    <div class="renewal-heading"><span class="renewal-bell">${icon('bell-ring')}</span><div><span>Luce · ${audience === 'business' ? 'Azienda' : 'Casa'}</span><h3>La tua tariffa è aumentata.</h3></div></div>
     ${monitoringComparison()}
     <div class="renewal-choice">${icon('circle-check')} Decidi tu se cambiare offerta.</div>
     <span class="renewal-disclaimer">Esempio illustrativo</span>

@@ -831,8 +831,20 @@
   align-self: center;
 }
 .product-demo .renewal-heading {
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+}
+.product-demo .renewal-heading > div {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.product-demo .renewal-heading h3 {
+  text-align: left;
+}
+.product-demo .renewal-heading h3:first-child {
+  margin-top: 0;
 }
 .product-demo .renewal-prices {
   grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);

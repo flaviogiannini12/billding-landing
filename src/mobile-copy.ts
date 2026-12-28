@@ -2,9 +2,9 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  ['Analizza la tua bolletta.', 'Basta un PDF o una foto.'],
-  ['Scegli se cambiare.', 'Scegli l’offerta. Al cambio pensiamo noi.'],
-  ['Il risparmio continua.', 'Ti avvisiamo quando la tua offerta non conviene più.'],
+  ['Analizza la tua bolletta.', 'Carica la bolletta e scopri gratis se puoi risparmiare.'],
+  ['Scegli se cambiare.', 'Attiva l’offerta in pochi clic. Al cambio pensiamo noi, gratis.'],
+  ['Continua a risparmiare.', 'Ti avvisiamo quando troviamo un’offerta migliore. Decidi tu se cambiare.'],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
@@ -38,15 +38,7 @@ export function initMobileCopy(audience: Audience) {
   );
   replace('#journey-title', 'Dalla bolletta al risparmio,<br><span>in 3 passaggi</span>');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
-    const [title, originalBody] = mobileSteps[index];
-    const body =
-      index === 0
-        ? audience === 'private'
-          ? 'Carica la bolletta. Al confronto pensiamo noi.'
-          : 'Carica la bolletta. Al confronto pensiamo noi.'
-        : index === 1
-          ? 'Se ti conviene, gestiamo noi il cambio.'
-          : originalBody;
+    const [title, body] = mobileSteps[index];
     step.dataset.mobileTitle = title;
     step.dataset.mobileBody = body;
     replace(`#journey-step-${index}`, title);

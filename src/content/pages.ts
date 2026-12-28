@@ -20,19 +20,19 @@ export const pages = {
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Carica un PDF o una foto: troviamo le offerte più convenienti per te.',
+        body: 'Carica una foto o un PDF della bolletta: scopri gratis se stai pagando troppo e quanto potresti risparmiare.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.',
+        body: 'Se trovi un’offerta più conveniente, puoi attivarla in pochi clic. Al cambio pensiamo noi, senza costi di gestione.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
-        title: 'Ricevi avvisi sui rincari',
-        body: 'Ti avvisiamo se la tariffa aumenta.',
+        title: 'Continua a risparmiare',
+        body: 'Quando troviamo un’offerta più conveniente, ricevi una notifica. Se vuoi, la attivi in pochi clic, sempre gratuitamente.',
         cta: 'Attiva il monitoraggio gratis',
         icon: 'shield-check',
       },
@@ -61,19 +61,19 @@ export const pages = {
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Carica un PDF o una foto: troviamo le offerte più convenienti per la tua impresa.',
+        body: 'Carica la bolletta della tua impresa: confrontiamo le offerte dei fornitori partner sui tuoi consumi e ti mostriamo quanto puoi risparmiare.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se ti conviene, gestiamo noi tutto il passaggio burocratico.',
+        body: 'Se trovi un’offerta più conveniente, puoi attivarla in pochi clic. Al cambio pensiamo noi, senza costi di gestione.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
-        title: 'Ricevi avvisi sui rincari',
-        body: 'Monitoriamo le tariffe e ti segnaliamo gli aumenti.',
+        title: 'Continua a risparmiare',
+        body: 'Con il monitoraggio Billding ricevi una notifica quando troviamo un’offerta più conveniente per la tua impresa. Decidi tu se attivarla.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

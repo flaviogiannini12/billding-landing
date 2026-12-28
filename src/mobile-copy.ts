@@ -20,7 +20,7 @@ export function initMobileCopy(audience: Audience) {
     '.hero-description',
     audience === 'private'
       ? 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.'
-      : 'Riduci i costi per la tua attività.',
+      : 'Riduci i costi, senza burocrazia.',
   );
   replace(
     '.hero-buttons .action-label',

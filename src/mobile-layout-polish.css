@@ -429,10 +429,10 @@
     inset-block-start: calc(100% + 24px);
   }
   .service-journey.has-mobile-scroll-steps {
-    padding-block: 68px 64px;
+    padding-block: 92px 64px;
   }
   .has-mobile-scroll-steps .section-heading {
-    margin-bottom: 68px;
+    margin-bottom: 92px;
   }
   .has-mobile-scroll-steps .mss-step:not(:last-child) {
     padding-bottom: 76px;

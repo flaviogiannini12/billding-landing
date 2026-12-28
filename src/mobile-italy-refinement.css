@@ -92,8 +92,8 @@
     opacity: 0;
   }
   .mobile-business-italy.is-scroll-scene {
-    /* Keep the expansion and contraction, but reserve just over half a screen of pinned travel. */
-    height: 155svh;
+    /* Roughly two viewport heights: enter and read, then continue with the next swipe. */
+    height: 190svh;
   }
   .is-scroll-scene .mobile-italy-sticky {
     position: sticky;

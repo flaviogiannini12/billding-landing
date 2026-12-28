@@ -1,14 +1,12 @@
 import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
+// Each outline uses a centered 24 × 24 optical box and the same stroke weight.
 const services = [
-  ['Luce', '<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/>'],
-  ['Gas', '<path d="M12 3c2 4 5 5 5 9a5 5 0 1 1-10 0c0-2 2-5 3-6 0 3 2 4 2 4 1-2 1-5 0-7Z"/>'],
-  [
-    'Internet',
-    '<path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r=".7"/>',
-  ],
-  ['Telefonia', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>'],
+  ['Luce', '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'],
+  ['Gas', '<path transform="translate(0 -.5)" d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'],
+  ['Internet', '<g transform="translate(0 -.5)"><path d="M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></g>'],
+  ['Telefonia', '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'],
 ];
 
 /** A quiet, readable service strip in place of the revolving mobile headline. */
@@ -24,7 +22,7 @@ export function initMobileServices(audience: Audience) {
   strip.innerHTML = services
     .map(
       ([label, shape]) =>
-        `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg><span>${label}</span></li>`,
+        `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg><span>${label}</span></li>`,
     )
     .join('');
   const mount = () => {

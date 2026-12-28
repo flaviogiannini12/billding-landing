@@ -26,13 +26,13 @@ export const pages = {
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio decrescente. Gestiamo noi il cambio, gratis, senza burocrazia, interruzioni di servizio o penali.',
+        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio. Attivi la nuova offerta in pochi click. Al cambio pensiamo noi, gratis, senza burocrazia o penali.',
         cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Il monitoraggio Billding tiene d’occhio le tariffe e ti avvisa se trova un’offerta migliore, anche in caso di rincari. Decidi tu se cambiare.',
+        body: 'Il monitoraggio Billding tiene d’occhio le tariffe. Ti inviamo una notifica quando troviamo un’offerta più conveniente. Decidi tu se cambiare.',
         cta: 'Attiva il monitoraggio',
         icon: 'shield-check',
       },

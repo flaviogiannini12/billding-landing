@@ -613,13 +613,32 @@
     padding-bottom: 20px;
     pointer-events: none;
   }
-  .business-hero-sculpture img {
+  .business-sculpture-tilt {
+    position: relative;
     z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    touch-action: pan-y pinch-zoom;
+    transform: perspective(650px) rotateX(var(--sculpture-rx, 0deg)) rotateY(var(--sculpture-ry, 0deg));
+    transform-origin: center;
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .business-sculpture-tilt.is-tracking {
+    transition-duration: 180ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .business-sculpture-tilt {
+      transform: none;
+      transition: none;
+    }
+  }
+  .business-hero-sculpture img {
     position: relative;
     display: block;
-    width: clamp(232px, 81vw, 340px);
+    width: clamp(220px, 77vw, 323px);
     height: auto;
-    max-height: 260px;
+    max-height: 247px;
     object-fit: contain;
     filter: grayscale(1) sepia(0.27) hue-rotate(91deg) saturate(0.8) brightness(1.13)
       drop-shadow(0 13px 15px #0009);
@@ -705,8 +724,8 @@
     min-height: 140px;
   }
   .business-hero-sculpture img {
-    width: 180px;
-    max-height: 140px;
+    width: 171px;
+    max-height: 133px;
   }
 }
 @keyframes sculpture-settle {
@@ -744,8 +763,8 @@
     margin-top: 24px;
   }
   [data-audience='business'] .business-hero-sculpture img {
-    width: clamp(216px, 74vw, 312px);
-    max-height: 240px;
+    width: clamp(205px, 70vw, 296px);
+    max-height: 228px;
   }
   [data-audience='business'] .hero-business .hero-description {
     max-width: 100%;

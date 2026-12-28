@@ -15,25 +15,25 @@ export const pages = {
     description:
       'Billding è il primo comparatore etico in Italia. Se risparmi attivi la nuova offerta in pochi clic e al resto ci pensa Billding.',
     cta: 'Verifica ora, è gratis',
-    howTitle: 'Dalla bolletta al risparmio, <span>in 3 passaggi</span>',
+    howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
     howDescription: '',
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Carica una foto o un PDF: l’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta, confronta le offerte dei fornitori partner sui tuoi consumi e calcola quanto potresti risparmiare. Tutto gratuitamente.',
-        cta: 'Analizza la bolletta gratis',
+        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta e confronta le offerte dei fornitori partner sui tuoi consumi reali. Scopri quanto puoi risparmiare, gratuitamente.',
+        cta: 'Verifica ora, è gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se trovi un’offerta più conveniente, attivala in pochi clic. Gestiamo noi il cambio di fornitore: gratis, senza burocrazia e senza interruzioni del servizio.',
-        cta: 'Inizia a risparmiare',
+        body: 'Attiva l’offerta in pochi clic. Al cambio di fornitore pensiamo noi, gratis e senza burocrazia. Nessuna interruzione del servizio.',
+        cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Quando troviamo un’offerta più conveniente della tua, ti inviamo una notifica: sei tu a decidere se cambiare.',
-        cta: 'Attiva il monitoraggio gratis',
+        body: 'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Ti inviamo una notifica quando troviamo un’offerta più conveniente della tua. Decidi tu se cambiare.',
+        cta: 'Attiva il monitoraggio',
         icon: 'shield-check',
       },
     ] satisfies Step[],
@@ -56,24 +56,24 @@ export const pages = {
     description:
       'Riduci i costi di luce, gas e internet della tua attività con un confronto basato sui consumi reali. Al cambio pensiamo noi.',
     cta: 'Scopri quanto puoi risparmiare',
-    howTitle: 'Dalla bolletta al risparmio, <span>in 3 passaggi</span>',
+    howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
     howDescription: '',
     steps: [
       {
         title: 'Analizza le bollette aziendali',
-        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della bolletta della tua impresa e confronta le offerte dei fornitori partner sui consumi effettivi. Scopri gratuitamente quanto puoi risparmiare.',
-        cta: 'Analizza la bolletta gratis',
+        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici delle bollette della tua attività e confronta le offerte dei fornitori partner sui consumi della tua impresa. Scopri gratuitamente quanto puoi risparmiare.',
+        cta: 'Verifica ora, è gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio di fornitore, gratis e senza burocrazia, garantendo la continuità della fornitura.',
-        cta: 'Inizia a risparmiare',
+        body: 'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio, gratis e senza burocrazia, senza interrompere la fornitura della tua impresa.',
+        cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Con il monitoraggio dei piani Pro e Premium, Billding controlla le offerte per la tua impresa. Quando trova condizioni più convenienti, ti invia una notifica: sei tu a decidere se cambiare.',
+        body: 'Con il monitoraggio di Pro e Premium, Billding controlla le offerte per la tua impresa e ti avvisa quando trova condizioni più convenienti. Decidi tu se cambiare.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

@@ -1,35 +1,5 @@
 import { compactMobileMedia } from './media';
-import type { Audience } from './content/pages';
-
-const mobileSteps = [
-  [
-    'Analizza la tua bolletta.',
-    'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta e confronta le offerte sui tuoi consumi reali. Scopri quanto puoi risparmiare, gratuitamente.',
-  ],
-  [
-    'Scegli se cambiare.',
-    'Attiva l’offerta in pochi clic. Al cambio di fornitore pensiamo noi, gratis e senza burocrazia. Nessuna interruzione del servizio.',
-  ],
-  [
-    'Continua a risparmiare.',
-    'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Ti inviamo una notifica quando troviamo un’offerta più conveniente della tua. Decidi tu se cambiare.',
-  ],
-];
-
-const businessMobileSteps = [
-  [
-    'Analizza le bollette aziendali.',
-    'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici delle bollette della tua attività e confronta le offerte sui consumi della tua impresa. Scopri gratuitamente quanto puoi risparmiare.',
-  ],
-  [
-    'Scegli se cambiare.',
-    'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio, gratis e senza burocrazia, senza interrompere la fornitura della tua impresa.',
-  ],
-  [
-    'Continua a risparmiare.',
-    'Con il monitoraggio di Pro e Premium, Billding controlla le offerte per la tua impresa e ti avvisa quando trova condizioni più convenienti. Decidi tu se cambiare.',
-  ],
-];
+import { pages, type Audience } from './content/pages';
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
 export function initMobileCopy(audience: Audience) {
@@ -60,9 +30,10 @@ export function initMobileCopy(audience: Audience) {
     '.hero-assurances',
     '<span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Analisi gratuita. Decidi tu se cambiare.</span>',
   );
-  replace('#journey-title', 'Dalla bolletta al risparmio,<br><span>in 3 passaggi</span>');
+  replace('#journey-title', 'Dalla bolletta al risparmio,<br><span>in 3 semplici passaggi</span>');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
-    const [title, body] = (audience === 'business' ? businessMobileSteps : mobileSteps)[index];
+    const { title: stepTitle, body } = pages[audience].steps[index];
+    const title = `${stepTitle}.`;
     step.dataset.mobileTitle = title;
     step.dataset.mobileBody = body;
     replace(`#journey-step-${index}`, title);

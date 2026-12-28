@@ -772,3 +772,78 @@
     transform: rotate(-90deg);
   }
 }
+
+/* Symmetrical product comparisons, with their savings in the exact visual center. */
+.product-demo [data-demo-count],
+.monitor-usp [data-demo-count] {
+  font-variant-numeric: tabular-nums;
+}
+:is(.demo-savings, .renewal-saving, .monitor-preview-saving) {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 39px;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+:is(.demo-savings, .renewal-saving, .monitor-preview-saving) > div {
+  grid-column: 2;
+  min-width: 0;
+}
+:is(.demo-savings, .renewal-saving, .monitor-preview-saving) > :is(.demo-savings-symbol, .monitor-saving-symbol) {
+  grid-column: 3;
+  justify-self: center;
+  align-self: center;
+}
+.product-demo .renewal-heading {
+  justify-content: center;
+  text-align: center;
+}
+.product-demo .renewal-prices {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
+  text-align: center;
+}
+.product-demo .renewal-price {
+  display: contents;
+}
+.renewal-current > span { grid-area: 1 / 1; }
+.renewal-current > strong { grid-area: 2 / 1; }
+.renewal-alternative > span { grid-area: 1 / 3; }
+.renewal-alternative > strong { grid-area: 2 / 3; }
+.product-demo .renewal-arrow {
+  grid-area: 2 / 2;
+  place-self: center;
+  line-height: 1;
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .has-mobile-scroll-steps .mobile-product-demo :is(.demo-savings, .renewal-saving),
+  .monitor-preview-saving {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    column-gap: 4px;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-price strong {
+    white-space: nowrap;
+  }
+}
+@media (width < 370px) {
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-price strong small {
+    display: block;
+    margin: 3px 0 0;
+  }
+  .has-mobile-scroll-steps .mobile-product-demo .renewal-arrow {
+    align-self: start;
+    margin-top: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-demo-active :is(.demo-savings-symbol, .monitor-saving-symbol) {
+    animation: savings-mark-in 520ms cubic-bezier(.16, 1, .3, 1) 350ms both;
+  }
+  @keyframes savings-mark-in {
+    from { opacity: .35; transform: scale(.82); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .activation-demo.is-demo-active .activation-timeline li:nth-child(2) > span { transition-delay: 150ms; }
+  .activation-demo.is-demo-active .activation-timeline li:nth-child(3) > span { transition-delay: 300ms; }
+}

@@ -203,10 +203,10 @@ initMobileNavigation();
 void arriveMobileAudience();
 
 initItalyScene();
-initProductDemos();
 initAudienceDrag(audience);
 initServiceJourney();
 initMobileScrollSteps();
+initProductDemos();
 initButtonMaterials();
 initSectionNavigation();
 initProFeatureMotion();

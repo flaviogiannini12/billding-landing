@@ -72,7 +72,7 @@ export const pages = {
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Il monitoraggio di Pro e Premium tiene d’occhio le tariffe e ti avvisa se trova un’offerta migliore, anche in caso di rincari. Decidi tu se cambiare.',
+        body: 'Il monitoraggio del piano Pro e del piano Premium tiene d’occhio le tariffe e ti avvisa se trova un’offerta migliore, anche in caso di rincari. Decidi tu se cambiare.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

@@ -717,15 +717,26 @@
   }
 }
 
-/* Keep the copy at the center of the first business screen; the sculpture may extend below it. */
+/* Restore the compact opening: the brand sculpture sits on the original lower edge. */
 @media (width < 768px) and (height >= 600px) {
   [data-audience='business'] .hero.hero-business .hero-grid {
-    min-height: max(0px, calc(100svh - 344px - env(safe-area-inset-top) - env(safe-area-inset-top)));
-    justify-content: center;
+    min-height: 0;
+    justify-content: flex-start;
   }
   [data-audience='business'] .hero-business .business-hero-sculpture {
-    flex: 0 0 auto;
-    margin-top: 20px;
+    flex: 1 0 auto;
+    min-height: 208px;
+    align-content: end;
+    margin-top: 24px;
+  }
+  [data-audience='business'] .business-hero-sculpture img {
+    width: clamp(216px, 74vw, 312px);
+    max-height: 240px;
+  }
+  [data-audience='business'] .hero-business .hero-description {
+    max-width: 100%;
+    font-size: clamp(14px, 4.1vw, 16px);
+    text-wrap: initial;
   }
 }
 @media (width < 768px), (width < 1024px) and (height < 600px) {

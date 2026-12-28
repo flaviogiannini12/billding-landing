@@ -20,19 +20,19 @@ export const pages = {
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Carica una foto o un PDF della bolletta: scopri gratis se stai pagando troppo e quanto potresti risparmiare.',
+        body: 'Carica una foto o un PDF: l’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta, confronta le offerte dei fornitori partner sui tuoi consumi e calcola quanto potresti risparmiare. Tutto gratuitamente.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se trovi un’offerta più conveniente, puoi attivarla in pochi clic. Al cambio pensiamo noi, senza costi di gestione.',
+        body: 'Se trovi un’offerta più conveniente, attivala in pochi clic. Gestiamo noi il cambio di fornitore: gratis, senza burocrazia e senza interruzioni del servizio.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Quando troviamo un’offerta più conveniente, ricevi una notifica. Se vuoi, la attivi in pochi clic, sempre gratuitamente.',
+        body: 'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Quando troviamo un’offerta più conveniente della tua, ti inviamo una notifica: sei tu a decidere se cambiare.',
         cta: 'Attiva il monitoraggio gratis',
         icon: 'shield-check',
       },
@@ -61,19 +61,19 @@ export const pages = {
     steps: [
       {
         title: 'Analizza la tua bolletta',
-        body: 'Carica la bolletta della tua impresa: confrontiamo le offerte dei fornitori partner sui tuoi consumi e ti mostriamo quanto puoi risparmiare.',
+        body: 'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della bolletta della tua impresa e confronta le offerte dei fornitori partner sui consumi effettivi. Scopri gratuitamente quanto puoi risparmiare.',
         cta: 'Analizza la bolletta gratis',
         icon: 'scan-line',
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se trovi un’offerta più conveniente, puoi attivarla in pochi clic. Al cambio pensiamo noi, senza costi di gestione.',
+        body: 'Se trovi un’offerta più conveniente, attivala in pochi clic. Gestiamo noi il cambio di fornitore: gratis, senza burocrazia e senza interruzioni del servizio.',
         cta: 'Inizia a risparmiare',
         icon: 'arrow-left-right',
       },
       {
         title: 'Continua a risparmiare',
-        body: 'Con il monitoraggio Billding ricevi una notifica quando troviamo un’offerta più conveniente per la tua impresa. Decidi tu se attivarla.',
+        body: 'Con il monitoraggio Billding, non devi più controllare le tariffe della tua impresa. Quando troviamo un’offerta più conveniente, ti inviamo una notifica: sei tu a decidere se attivarla.',
         cta: 'Proteggi la tua azienda',
         icon: 'shield-check',
       },

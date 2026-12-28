@@ -93,13 +93,13 @@ function steps(audience: Audience) {
   const p = pages[audience];
   const visuals = [analysisVisual(), activationVisual(), protectionVisual(audience)];
   const details = [
-    ['Confronto sui tuoi consumi reali', 'Analisi gratuita, senza impegno'],
+    ['Dati estratti automaticamente dalla bolletta', 'Confronto sui consumi reali', 'Nessun obbligo di cambio'],
     [
-      'Contratto e pratiche gestiti da noi',
-      'Nessuna interruzione di servizio',
-      'Nessun intervento tecnico',
+      'Contratto e pratiche gestiti da Billding',
+      'Fornitura sempre attiva durante il cambio',
+      'Nessun intervento tecnico'
     ],
-    ['Notifiche sulle offerte più convenienti', 'Nessun cambio senza la tua conferma'],
+    ['Avvisi anche in caso di rincari', 'Nessun cambio automatico'],
   ];
   const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Monitoraggio offerte'];
   return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2>${p.howDescription ? `<p>${p.howDescription}</p>` : ''}</div>

@@ -2,9 +2,18 @@ import { compactMobileMedia } from './media';
 import type { Audience } from './content/pages';
 
 const mobileSteps = [
-  ['Analizza la tua bolletta.', 'Carica la bolletta e scopri gratis se puoi risparmiare.'],
-  ['Scegli se cambiare.', 'Attiva l’offerta in pochi clic. Al cambio pensiamo noi, gratis.'],
-  ['Continua a risparmiare.', 'Ti avvisiamo quando troviamo un’offerta migliore. Decidi tu se cambiare.'],
+  [
+    'Analizza la tua bolletta.',
+    'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici della tua bolletta e confronta le offerte sui tuoi consumi reali. Scopri quanto puoi risparmiare, gratuitamente.',
+  ],
+  [
+    'Scegli se cambiare.',
+    'Attiva l’offerta in pochi clic. Al cambio di fornitore pensiamo noi, gratis e senza burocrazia. Nessuna interruzione del servizio.',
+  ],
+  [
+    'Continua a risparmiare.',
+    'Grazie al monitoraggio Billding, non devi più controllare le tariffe. Ti inviamo una notifica quando troviamo un’offerta più conveniente della tua. Decidi tu se cambiare.',
+  ],
 ];
 
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */

@@ -93,7 +93,7 @@ function steps(audience: Audience) {
   const p = pages[audience];
   const visuals = [analysisVisual(audience), activationVisual(audience), protectionVisual(audience)];
   const details = [
-    ['Dati estratti automaticamente dalla bolletta', 'Confronto sui consumi reali', 'Nessun obbligo di cambio'],
+    ['Analisi gratuita', 'Confronto sui consumi reali', 'Nessun obbligo di cambio'],
     [
       'Contratto e pratiche gestiti da Billding',
       'Fornitura sempre attiva durante il cambio',

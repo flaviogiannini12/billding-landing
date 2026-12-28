@@ -27,12 +27,12 @@ export function initMobilePricing() {
   mobile.innerHTML = `<div class="mobile-plan-tabs" role="tablist" aria-label="Scegli un piano">${plans.map((plan, index) => `<button type="button" role="tab" data-plan="${plan.name.toLowerCase()}" id="plan-tab-${index}" aria-controls="plan-panel-${index}" aria-selected="${index === 1}" tabindex="${index === 1 ? 0 : -1}">${plan.name}</button>`).join('')}</div>${plans
     .map(
       (plan, index) =>
-        `<div class="mobile-plan-panel" id="plan-panel-${index}" role="tabpanel" aria-labelledby="plan-tab-${index}" ${index === 1 ? '' : 'hidden'}><article class="mobile-plan-card ${index === 1 ? 'is-recommended' : ''}" data-plan="${plan.name.toLowerCase()}" ><div class="mobile-plan-heading"><h3>${plan.name}</h3>${index === 1 ? '<span>Più popolare</span>' : ''}</div><div class="mobile-plan-price">${index === 2 ? '<small>A partire da</small>' : ''}<strong>${plan.price}</strong>${index ? '<span>/mese</span>' : ''}</div>${index === 2 ? '' : `<p class="mobile-plan-note">${plan.note}</p>`}${index ? `<p class="mobile-plan-inherits">${plan.features[0]}</p>` : ''}<ul>${plan.features
+        `<div class="mobile-plan-panel" id="plan-panel-${index}" role="tabpanel" aria-labelledby="plan-tab-${index}" ${index === 1 ? '' : 'hidden'}><article class="mobile-plan-card ${index === 1 ? 'is-recommended' : ''}" data-plan="${plan.name.toLowerCase()}" ><div class="mobile-plan-heading"><h3>${plan.name}</h3>${index === 1 ? '<span class="mobile-plan-popular">Più popolare</span>' : ''}</div><div class="mobile-plan-price">${index === 2 ? '<small>A partire da</small>' : ''}<strong>${plan.price}</strong>${index ? '<span>/mese</span>' : ''}</div>${index === 2 ? '' : `<p class="mobile-plan-note">${plan.note}</p>`}${index ? `<p class="mobile-plan-inherits">${plan.features[0]}</p>` : ''}<ul>${plan.features
           .slice(index ? 1 : 0)
           .map((feature) => `<li>${check}<span>${feature}</span></li>`)
           .join(
             '',
-          )}</ul><a class="action mobile-plan-action" href="${desktopActions[index].href}"><span class="action-label">${plan.cta}</span></a>${index ? `<details class="mobile-plan-pocket mobile-plan-protection"><summary><span>Soddisfatto o rimborsato</span>${arrow}</summary><div class="mobile-plan-pocket-content">${shield}<h4>Il tuo piano è protetto.</h4><p>${conditions.replace('Pro o Premium', plan.name)}</p></div></details>` : ''}</article></div>`,
+          )}</ul><a class="action mobile-plan-action" href="${desktopActions[index].href}"><span class="action-label">${plan.cta}</span></a>${index ? `<details class="mobile-plan-pocket mobile-plan-protection"><summary>${shield}<span>Soddisfatto o rimborsato</span>${arrow}</summary><div class="mobile-plan-pocket-content">${shield}<h4>Il tuo piano è protetto.</h4><p>${conditions.replace('Pro o Premium', plan.name)}</p></div></details>` : ''}</article></div>`,
     )
     .join('')}`;
 

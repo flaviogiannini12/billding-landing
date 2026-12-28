@@ -16,6 +16,21 @@ const mobileSteps = [
   ],
 ];
 
+const businessMobileSteps = [
+  [
+    'Analizza le bollette aziendali.',
+    'L’intelligenza artificiale proprietaria di Billding estrae i dati tecnici delle bollette della tua attività e confronta le offerte sui consumi della tua impresa. Scopri gratuitamente quanto puoi risparmiare.',
+  ],
+  [
+    'Scegli se cambiare.',
+    'Attiva l’offerta più conveniente per la tua attività in pochi clic. Gestiamo noi il cambio, gratis e senza burocrazia, senza interrompere la fornitura della tua impresa.',
+  ],
+  [
+    'Continua a risparmiare.',
+    'Con il monitoraggio di Pro e Premium, Billding controlla le offerte per la tua impresa e ti avvisa quando trova condizioni più convenienti. Decidi tu se cambiare.',
+  ],
+];
+
 /** Mobile has its own reading rhythm. Original nodes and desktop HTML are restored exactly. */
 export function initMobileCopy(audience: Audience) {
   const compact = matchMedia(compactMobileMedia);
@@ -35,11 +50,11 @@ export function initMobileCopy(audience: Audience) {
     '.hero-description',
     audience === 'private'
       ? 'Confronta luce, gas, internet e telefonia sui tuoi consumi reali.'
-      : 'Confronta le offerte per la tua impresa. <span class="hero-choice">Tu scegli, noi gestiamo il cambio.</span>',
+      : 'Riduci i costi di luce, gas e internet della tua attività. <span class="hero-choice">Al cambio pensiamo noi.</span>',
   );
   replace(
     '.hero-buttons .action-label',
-    audience === 'private' ? 'Verifica ora, è gratis' : 'Analizza la bolletta',
+    audience === 'private' ? 'Verifica ora, è gratis' : 'Scopri quanto puoi risparmiare',
   );
   replace(
     '.hero-assurances',
@@ -47,7 +62,7 @@ export function initMobileCopy(audience: Audience) {
   );
   replace('#journey-title', 'Dalla bolletta al risparmio,<br><span>in 3 passaggi</span>');
   document.querySelectorAll<HTMLElement>('.journey-step').forEach((step, index) => {
-    const [title, body] = mobileSteps[index];
+    const [title, body] = (audience === 'business' ? businessMobileSteps : mobileSteps)[index];
     step.dataset.mobileTitle = title;
     step.dataset.mobileBody = body;
     replace(`#journey-step-${index}`, title);

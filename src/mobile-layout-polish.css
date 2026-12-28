@@ -716,3 +716,59 @@
     transform: translateY(0);
   }
 }
+
+/* Keep the copy at the center of the first business screen; the sculpture may extend below it. */
+@media (width < 768px) and (height >= 600px) {
+  [data-audience='business'] .hero.hero-business .hero-grid {
+    min-height: max(0px, calc(100svh - 344px - env(safe-area-inset-top) - env(safe-area-inset-top)));
+    justify-content: center;
+  }
+  [data-audience='business'] .hero-business .business-hero-sculpture {
+    flex: 0 0 auto;
+    margin-top: 20px;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  [data-audience='business'] .hero-business .hero-copy {
+    text-align: center;
+  }
+  [data-audience='business'] .hero-business .hero-buttons .action {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  [data-audience='business'] .mobile-plan-heading > .mobile-plan-popular {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #c1e6d04d;
+    background: #c1e6d026;
+    color: #e4f7ed;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+  [data-audience='business'] .mobile-plan-card .mobile-plan-pocket > summary {
+    min-height: 64px;
+    padding-block: 16px;
+    background: var(--pocket-ground);
+    color: var(--plan-ink);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .mobile-plan-pocket > summary > .mobile-guarantee-mark {
+    width: 23px;
+    height: 25px;
+    flex-shrink: 0;
+    color: var(--plan-accent);
+    transform: none;
+  }
+  .mobile-plan-pocket[open] > summary > .mobile-guarantee-mark {
+    transform: none;
+  }
+  .mobile-plan-pocket > summary:focus-visible {
+    outline: 2px solid var(--plan-accent);
+    outline-offset: -5px;
+  }
+  .mobile-plan-pocket[open] > summary > svg:last-child {
+    transform: rotate(-90deg);
+  }
+}

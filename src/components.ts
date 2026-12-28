@@ -42,7 +42,7 @@ function hero(audience: Audience) {
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="mobile-audience-slot">${audienceSwitcher(audience)}</div>
-        <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description.replace('Italia', italyFlag)}</p>
+        <h1 id="hero-title">${page.headline}</h1><p class="hero-description">${page.description}</p>
         <div class="hero-buttons">${button(page.cta, onboarding(audience, 'hero'), 'button-light')}<a class="text-button" href="#come-funziona">Come funziona ${icon('arrow-down')}</a></div>
         <p class="mobile-proof-line"><strong>250.000+</strong> Bollette analizzate</p>
       </div>
@@ -99,9 +99,9 @@ function steps(audience: Audience) {
       'Nessuna interruzione di servizio',
       'Nessun intervento tecnico',
     ],
-    ['Avvisi in caso di aumenti', 'Decidi tu se cambiare offerta'],
+    ['Notifiche sulle offerte più convenienti', 'Nessun cambio senza la tua conferma'],
   ];
-  const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Controllo tariffe'];
+  const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Monitoraggio offerte'];
   return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2>${p.howDescription ? `<p>${p.howDescription}</p>` : ''}</div>
     <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map((detail) => `<li>${icon('check')} ${detail}</li>`).join('')}</ul>${button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
   </div></div></section>`;

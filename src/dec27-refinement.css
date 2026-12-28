@@ -885,7 +885,7 @@
   }
 }
 
-/* Fluid business highlight with the same timing as the Private savings headline. */
+/* Dimensional Business accent: a softer, slower flow within the sage palette. */
 [data-audience='business'] .hero-business .hero-description .hero-choice {
   display: block;
   font-weight: 400;
@@ -898,19 +898,19 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
     [data-audience='business'] .hero-business h1 em {
-      background: linear-gradient(110deg, #72af90, #92c9ae 28%, #d2eadb 50%, #92c9ae 72%, #72af90);
+      background: linear-gradient(110deg, #89c0a6, #97cbb3 28%, #b2d8c5 50%, #97cbb3 72%, #89c0a6);
       background-size: 240% 100%;
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: hero-saving-color-flow 5.5s ease-in-out infinite alternate;
-      transition: filter 450ms ease;
+      animation: hero-saving-color-flow 8s ease-in-out infinite alternate;
+      transition: filter 600ms ease;
     }
   }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   [data-audience='business'] .hero-business h1 em:hover {
-    filter: brightness(1.12);
+    filter: brightness(1.05);
   }
 }
 
@@ -923,9 +923,6 @@
   background: linear-gradient(90deg, #28945a 0 32%, #eceeea 34% 65%, #d85b60 67% 100%) no-repeat
     left bottom / 100% 0.075em;
   padding-bottom: 0.07em;
-}
-[data-audience='private'] .hero-description .italy-flag {
-  background-image: linear-gradient(90deg, #329061 0 32%, #bdbfbe 34% 65%, #cf5b62 67% 100%);
 }
 [data-audience='business'] .italy-cta .final-content h2 {
   font-weight: 500;
@@ -1041,6 +1038,21 @@
 [data-audience='business'] :is(.final-content h2, .mobile-italy-frame h2) .italy-flag {
   color: #f5f8f6;
 }
-[data-audience='private'] .hero-description .italy-flag {
-  color: inherit;
+
+/* Center desktop Business content in the space between the header and metrics.
+   Reserve the italic/accent run's last glyph overhang for the clipped gradient. */
+@media (min-width: 1024px) {
+  [data-audience='business'] .hero-business .hero-grid {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding-block: 28px 8px;
+  }
+  [data-audience='private'] .hero h1 em {
+    display: inline-block;
+    padding-inline-end: 0.075em;
+    margin-inline-end: -0.025em;
+    white-space: nowrap;
+  }
 }

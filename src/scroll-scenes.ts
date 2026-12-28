@@ -82,20 +82,66 @@ export function initItalyScene() {
   draw();
 }
 
-/** A short, one-time product response. No perpetual animation or moving page content. */
+/** Animate each visible example once, preserving its final values and accessible label. */
 export function initProductDemos() {
+  if (!('IntersectionObserver' in window)) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const formatter = new Intl.NumberFormat('it-IT');
+  const pending = new Set<() => void>();
+  const duration = 1050;
+
+  function count(element: HTMLElement) {
+    const target = Number(element.dataset.demoCount);
+    const node = Array.from(element.childNodes).find(
+      (child) => child.nodeType === Node.TEXT_NODE && /\d/.test(child.nodeValue || ''),
+    );
+    if (!node || !Number.isFinite(target)) return;
+    const original = node.nodeValue || '';
+    const pattern = /\d+(?:\.\d{3})*/;
+    const delay = Number(element.dataset.demoDelay || 0);
+    const start = performance.now() + delay;
+    let frame = 0;
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      node.nodeValue = original;
+      pending.delete(finish);
+    };
+    const draw = (time: number) => {
+      if (reduced.matches || document.hidden) return finish();
+      const progress = Math.max(0, Math.min(1, (time - start) / duration));
+      if (progress === 1) return finish();
+      const value = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+      node.nodeValue = original.replace(pattern, formatter.format(value));
+      frame = requestAnimationFrame(draw);
+    };
+    pending.add(finish);
+    node.nodeValue = original.replace(pattern, '0');
+    frame = requestAnimationFrame(draw);
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-demo-active');
-        observer.unobserve(entry.target);
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.35) continue;
+        const demo = entry.target;
+        demo.classList.add('is-demo-active');
+        observer.unobserve(demo);
+        if (!reduced.matches && !document.hidden)
+          demo.querySelectorAll<HTMLElement>('[data-demo-count]').forEach(count);
       }
     },
     { threshold: 0.35 },
   );
-  document.querySelectorAll('.product-demo').forEach((demo) => {
+  document.querySelectorAll('.product-demo, .monitor-card.monitor-usp').forEach((demo) => {
     demo.classList.add('is-demo-observed');
     observer.observe(demo);
   });
+  const finishAll = () => [...pending].forEach((finish) => finish());
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) finishAll();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) finishAll();
+  });
+  addEventListener('pagehide', finishAll);
 }

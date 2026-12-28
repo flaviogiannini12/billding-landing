@@ -9,7 +9,7 @@ export function monitoringSection(audience: Audience) {
       <div class="monitor-preview-notification">
         <div class="monitor-preview-app"><span class="monitor-preview-bell">${icon('bell-ring')}</span><strong>Billding</strong><span>Adesso</span></div>
         <h3>Abbiamo trovato un’offerta migliore!</h3>
-        <div class="monitor-preview-saving"><div><span>Risparmio stimato all’anno</span><strong>${monitoringExample.saving} €</strong></div>${monitoringSavingsSymbol}</div>
+        <div class="monitor-preview-saving"><div><span>Risparmio stimato all’anno</span><strong data-demo-count="${monitoringExample.saving}">${monitoringExample.saving} €</strong></div>${monitoringSavingsSymbol}</div>
       </div>
       <small class="monitor-preview-example">Esempio illustrativo di notifica</small>
     </div></div></section>`;

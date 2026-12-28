@@ -7,7 +7,7 @@ export const monitoringSavingsSymbol = `<span class="monitor-saving-symbol"><svg
 export function monitoringComparison() {
   const { current, alternative, saving } = monitoringExample;
   return `<div class="renewal-comparison">
-    <div class="renewal-prices"><div class="renewal-price renewal-current"><span>Dopo il rincaro</span><strong>${current} €<small>/anno</small></strong></div><span class="renewal-arrow" aria-hidden="true">→</span><div class="renewal-price renewal-alternative"><span>Nuova offerta</span><strong>${alternative} €<small>/anno</small></strong></div></div>
-    <div class="renewal-saving"><div><span>Risparmio stimato</span><strong>${saving} €<small>/anno</small></strong></div>${monitoringSavingsSymbol}</div>
+    <div class="renewal-prices"><div class="renewal-price renewal-current"><span>Dopo il rincaro</span><strong data-demo-count="${current}">${current} €<small>/anno</small></strong></div><span class="renewal-arrow" aria-hidden="true">→</span><div class="renewal-price renewal-alternative"><span>Nuova offerta</span><strong data-demo-count="${alternative}" data-demo-delay="180">${alternative} €<small>/anno</small></strong></div></div>
+    <div class="renewal-saving"><div><span>Risparmio stimato</span><strong data-demo-count="${saving}" data-demo-delay="330">${saving} €<small>/anno</small></strong></div>${monitoringSavingsSymbol}</div>
   </div>`;
 }

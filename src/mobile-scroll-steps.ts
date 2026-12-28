@@ -24,7 +24,7 @@ export function initMobileScrollSteps() {
   const visuals = [...source.querySelectorAll<HTMLElement>('.product-demo')].map(
     (original, index) => {
       const card = original.cloneNode(true) as HTMLElement;
-      card.classList.add('mss-art', 'mobile-product-demo', 'is-demo-active');
+      card.classList.add('mss-art', 'mobile-product-demo');
       if (index < 2) {
         const header = card.querySelector('.demo-header');
         const title = card.querySelector('.demo-title');

@@ -183,9 +183,6 @@
   .is-press-playing .mobile-press-track {
     animation-play-state: running;
   }
-  .has-mobile-press:is(:hover, :focus-within) .mobile-press-track {
-    animation-play-state: paused;
-  }
   .press-v2 > .container {
     position: relative;
   }
@@ -1086,5 +1083,56 @@
   }
   .providers-section .provider-logos img:nth-child(n) {
     width: calc(var(--provider-logo-width) * .83);
+  }
+}
+
+/* Mobile supplier ribbon: uninterrupted visual-only motion, matching the press rail. */
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .providers-section .provider-logos.has-mobile-providers {
+    display: block;
+    overflow: hidden;
+    margin-inline: -12px;
+    padding-block: 4px;
+    mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  }
+  .mobile-provider-track,
+  .mobile-provider-group {
+    display: flex;
+    align-items: center;
+    width: max-content;
+  }
+  .mobile-provider-group {
+    gap: 18px;
+    padding-inline-end: 18px;
+  }
+  .mobile-provider-item {
+    flex: 0 0 102px;
+    width: 102px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+  }
+  .providers-section .provider-logos .mobile-provider-item img:nth-child(n) {
+    width: calc(var(--provider-logo-width) * .67);
+    max-height: 28px;
+    pointer-events: none;
+  }
+  .mobile-provider-track {
+    animation: mobile-press-scroll 36s linear infinite paused;
+  }
+  .is-provider-playing .mobile-provider-track {
+    animation-play-state: running;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .providers-section .provider-logos.has-mobile-providers {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .mobile-provider-track {
+      animation: none;
+    }
+    .mobile-provider-repeat {
+      display: none;
+    }
   }
 }

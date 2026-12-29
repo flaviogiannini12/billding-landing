@@ -74,19 +74,21 @@ function hero(audience: Audience) {
 
 function pressSection() {
   const logos = [
-    ...press.map((p) => ({ name: p.name, image: p.image, href: p.href })),
-    {
-      name: 'idealista/news',
-      image: 'idealista-news.D_i7xQi9.svg',
-      href: 'https://www.idealista.it/news/immobiliare/residenziale/2025/07/15/254161-bollette-incomprensibili-e-costi-eccessivi-ecco-l-app-che-risolve-il-problema',
-    },
-    {
-      name: 'Italia Economy',
-      image: 'italia-economy.bYGLZPrr.png',
-      href: 'https://italiaeconomy.it/talentis-2023-tappa-di-napoli-le-start-up/',
-    },
+    { name: 'Forbes', image: 'press-forbes.webp', width: 446, height: 113, style: 'wordmark', href: press.find((p) => p.name === 'Forbes')?.href },
+    { name: 'la Repubblica', image: 'press-repubblica.webp', width: 344, height: 66, style: 'wordmark' },
+    { name: 'Il Sole 24 Ore', image: 'ilsole24ore.CbCWqhiH.svg', width: 139, height: 31, style: 'sole', href: press.find((p) => p.name === 'Il Sole 24 Ore')?.href },
+    { name: 'Milano Finanza', image: 'press-milano-finanza.webp', width: 416, height: 128, style: 'wordmark' },
+    { name: 'TGCOM24 Mediaset', image: 'press-tgcom24.webp', width: 520, height: 193, style: 'tgcom', href: press.find((p) => p.name === 'TGCOM24')?.href },
+    { name: 'TGR', image: 'press-tgr.webp', width: 344, height: 174, style: 'tgr' },
   ];
-  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di <span class="press-accent">noi</span></h2><div class="section-heading reveal"><h2>Parlano di <span class="press-accent">noi</span></h2></div><div class="press-logo-wall reveal">${logos.map((p) => `<a href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer"><img src="/assets/${p.image}" alt="${p.name}" width="160" height="48" loading="lazy">${icon('arrow-up-right')}</a>`).join('')}</div></div></section>`;
+  const items = logos.map((p) => {
+    const classes = `press-logo-item press-logo-${p.style}`;
+    const img = `<img src="/assets/${p.image}" alt="${p.name}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">`;
+    return p.href
+      ? `<a class="${classes}" href="${p.href}" aria-label="Leggi di Billding su ${p.name}" target="_blank" rel="noopener noreferrer">${img}${icon('arrow-up-right')}</a>`
+      : `<span class="${classes}">${img}</span>`;
+  }).join('');
+  return `<section class="press-section press-v2 section-space" id="parlano-di-noi"><div class="container"><h2 class="mobile-press-title">Parlano di <span class="press-accent">noi</span></h2><div class="section-heading reveal"><h2>Parlano di <span class="press-accent">noi</span></h2></div><div class="press-logo-wall reveal">${items}</div></div></section>`;
 }
 
 function steps(audience: Audience) {

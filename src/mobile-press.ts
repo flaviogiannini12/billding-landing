@@ -1,11 +1,11 @@
 import { compactMobileMedia } from './media';
 
-/** A continuous, mobile-only press strip; desktop restores the original links. */
+/** A continuous, mobile-only press strip; desktop restores the original items. */
 export function initMobilePress() {
   const section = document.querySelector<HTMLElement>('.press-v2');
   const wall = section?.querySelector<HTMLElement>('.press-logo-wall');
   if (!section || !wall) return;
-  const links = [...wall.querySelectorAll<HTMLAnchorElement>(':scope > a')];
+  const links = [...wall.querySelectorAll<HTMLElement>(':scope > .press-logo-item')];
   if (!links.length) return;
   const compact = matchMedia(compactMobileMedia);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,8 +17,8 @@ export function initMobilePress() {
   second.className = 'mobile-press-group mobile-press-repeat';
   second.setAttribute('aria-hidden', 'true');
   links.forEach((link) => {
-    const clone = link.cloneNode(true) as HTMLAnchorElement;
-    clone.tabIndex = -1;
+    const clone = link.cloneNode(true) as HTMLElement;
+    if (clone instanceof HTMLAnchorElement) clone.tabIndex = -1;
     second.append(clone);
   });
   track.append(first, second);

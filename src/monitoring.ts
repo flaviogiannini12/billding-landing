@@ -11,6 +11,5 @@ export function monitoringSection(audience: Audience) {
         <h3>Abbiamo trovato un’offerta migliore!</h3>
         <div class="monitor-preview-saving"><div><span>Risparmio stimato all’anno</span><strong data-demo-count="${monitoringExample.saving}">${monitoringExample.saving} €</strong></div>${monitoringSavingsSymbol}</div>
       </div>
-      <small class="monitor-preview-example">Esempio illustrativo</small>
     </div></div></section>`;
 }

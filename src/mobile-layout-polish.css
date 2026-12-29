@@ -989,3 +989,56 @@
     padding-block-start: 56px;
   }
 }
+
+
+/* Press: optical sizing and audience-specific contrast for the six supplied marks. */
+.press-v2 .press-logo-wall .press-logo-item {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  height: 65px;
+  padding: 0;
+}
+.press-v2 .press-logo-wall .press-logo-item img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 150px);
+  max-height: 36px;
+  object-fit: contain;
+  opacity: 1;
+}
+.press-v2 .press-logo-wall .press-logo-sole img { max-height: 33px; }
+.press-v2 .press-logo-wall .press-logo-tgcom img { max-width: min(100%, 121px); max-height: 45px; }
+.press-v2 .press-logo-wall .press-logo-tgr img { max-width: min(100%, 83px); max-height: 42px; }
+[data-audience='private'] .press-v2 .press-logo-wall .press-logo-wordmark img {
+  filter: brightness(0) opacity(.89);
+}
+[data-audience='private'] .press-v2 .press-logo-wall .press-logo-sole img { filter: none; }
+[data-audience='business'] .press-v2 .press-logo-wall .press-logo-wordmark img,
+[data-audience='business'] .press-v2 .press-logo-wall .press-logo-sole img {
+  filter: brightness(0) invert(1) opacity(.92);
+}
+[data-audience] .press-v2 .press-logo-wall :is(.press-logo-tgr, .press-logo-tgcom) img {
+  filter: none;
+}
+[data-audience='business'] .press-v2 .press-logo-wall .press-logo-tgcom img {
+  filter: drop-shadow(0 0 .65px rgba(206, 225, 233, .75));
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .press-v2 .press-logo-wall .press-logo-item {
+    height: 44px;
+    min-height: 44px;
+  }
+  .press-v2 .mobile-press-group > .press-logo-item {
+    flex: 0 0 108px;
+    width: 108px;
+  }
+  .press-v2 .press-logo-wall .press-logo-item img {
+    max-width: min(100%, 108px);
+    max-height: 29px;
+  }
+  .press-v2 .press-logo-wall .press-logo-tgcom img { max-width: min(100%, 94px); max-height: 35px; }
+  .press-v2 .press-logo-wall .press-logo-tgr img { max-width: min(100%, 64px); max-height: 33px; }
+}

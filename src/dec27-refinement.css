@@ -1038,6 +1038,8 @@
   }
 }
 [data-audience='business'] :is(.final-content h2, .mobile-italy-frame h2) .community-count {
+  color: #a4d5ba;
+  font-weight: 600;
   white-space: nowrap;
 }
 [data-audience='business'] :is(.final-content h2, .mobile-italy-frame h2) .italy-flag {

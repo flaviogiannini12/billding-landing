@@ -20,7 +20,7 @@ export function initMobileBusinessItaly(audience: Audience) {
     'button-outline',
   );
   scene.innerHTML = localizeMarkup(
-    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><source srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="150vw"><img class="mobile-italy-photo" src="/assets/italy-night-1920.jpg" alt="Vista satellitare notturna dell’Italia, dalle Alpi alla Sicilia" width="1920" height="1280" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Unisciti anche tu alle <strong class="community-count">oltre 30.000 imprese</strong> che utilizzano Billding in ${italyFlag}.</h2>${tryNow}</figcaption></figure></div>`,
+    `<div class="mobile-italy-sticky"><figure class="mobile-italy-frame"><div class="mobile-italy-atmosphere" aria-hidden="true"></div><picture><img class="mobile-italy-photo" src="/assets/italy-night-ai.webp" alt="Illustrazione generata con IA dell’Italia illuminata di notte" width="1536" height="1024" loading="lazy" decoding="async"></picture><figcaption><h2 id="mobile-italy-title">Unisciti anche tu alle oltre <strong class="community-count">30.000 imprese</strong> che utilizzano Billding in ${italyFlag}.</h2>${tryNow}</figcaption></figure></div>`,
   );
   const sticky = scene.querySelector<HTMLElement>('.mobile-italy-sticky')!;
   const frame = scene.querySelector<HTMLElement>('.mobile-italy-frame')!;

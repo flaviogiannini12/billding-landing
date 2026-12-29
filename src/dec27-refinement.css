@@ -90,6 +90,11 @@
 .italy-cta .final-assurances > span {
   color: #fff;
 }
+.italy-cta .final-assurances .lucide {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
 
 /* A concrete notification and a clear before/after comparison. */
 .monitoring-story .monitoring-layout {

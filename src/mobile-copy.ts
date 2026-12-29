@@ -89,7 +89,7 @@ export function initMobileCopy(audience: Audience) {
   });
   if (audience === 'private')
     replace('.final-content h2', 'Inizia a risparmiare<br><span>sulle tue bollette.</span>');
-  replace('.final-content > p', 'Scopri gratis quanto puoi risparmiare.');
+  replace('.final-content > p', 'Scopri gratuitamente quanto puoi risparmiare.');
   replace(
     '.final-content .action-label',
     audience === 'private' ? 'Verifica ora, è gratis' : 'Verifica anche tu gratuitamente',

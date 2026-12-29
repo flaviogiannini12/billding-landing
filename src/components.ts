@@ -117,7 +117,7 @@ function steps(audience: Audience) {
 }
 
 function providersSection(audience: Audience) {
-  return `<section class="providers-section"><div class="container"><p>Solo le migliori offerte dei nostri fornitori selezionati</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="120" height="40" loading="lazy">`).join('')}</div></div></section>`;
+  return `<section class="providers-section"><div class="container"><p>Solo le migliori offerte dei nostri fornitori selezionati</p><div class="provider-logos">${providers.map((provider) => `<img src="/assets/${provider.image}" alt="${provider.name}" width="${provider.width}" height="${provider.height}" style="--provider-logo-width:${provider.displayWidth}px" loading="lazy" decoding="async">`).join('')}</div></div></section>`;
 }
 
 function pricing(audience: Audience) {

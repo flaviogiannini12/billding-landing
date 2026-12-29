@@ -93,17 +93,24 @@ function steps(audience: Audience) {
   const p = pages[audience];
   const visuals = [analysisVisual(audience), activationVisual(audience), protectionVisual(audience)];
   const details = [
-    ['Analisi gratuita', 'Confronto sui consumi reali', 'Nessun obbligo di cambio'],
     [
-      'Contratto e pratiche gestiti da Billding',
-      'Fornitura sempre attiva durante il cambio',
-      'Nessun intervento tecnico'
+      ['scan-line', 'Analisi gratuita'],
+      ['chart-no-axes-combined', 'Confronto sui consumi reali'],
+      ['lock-open', 'Nessun obbligo di cambio'],
     ],
-    ['Avvisi anche in caso di rincari', 'Nessun cambio automatico'],
+    [
+      ['file-pen-line', 'Contratto e pratiche gestiti da Billding'],
+      ['plug-zap', 'Fornitura sempre attiva durante il cambio'],
+      ['wrench', 'Nessun intervento tecnico'],
+    ],
+    [
+      ['bell-ring', 'Avvisi anche in caso di rincari'],
+      ['pause', 'Nessun cambio automatico'],
+    ],
   ];
   const responsibilities = ['Parti dai tuoi consumi', 'Cambio fornitore', 'Monitoraggio offerte'];
-  return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><span class="eyebrow">Come funziona</span><h2 id="journey-title">${p.howTitle}</h2>${p.howDescription ? `<p>${p.howDescription}</p>` : ''}</div>
-    <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map((detail) => `<li>${icon('check')} ${detail}</li>`).join('')}</ul>${audience === 'business' && index === 2 ? '' : button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
+  return `<section class="how-section service-journey section-space" id="come-funziona" aria-labelledby="journey-title"><div class="container"><div class="section-heading"><h2 id="journey-title">${p.howTitle}</h2>${p.howDescription ? `<p>${p.howDescription}</p>` : ''}</div>
+    <div class="journey-flow" data-service-journey><div class="journey-track" aria-hidden="true"><span></span></div><ol class="journey-list" role="list" aria-label="I tre passaggi Billding">${p.steps.map((step, index) => `<li class="journey-step ${index === 0 ? 'is-current' : ''}" data-journey-step><span class="journey-number" aria-hidden="true">0${index + 1}</span><article class="feature-row ${index % 2 ? 'reverse' : ''}" aria-labelledby="journey-step-${index}"><div class="feature-copy"><span class="journey-responsibility"><span class="journey-step-sr">Passaggio ${index + 1} di 3. </span>${responsibilities[index]}</span><h3 id="journey-step-${index}">${step.title}</h3><p>${step.body}</p><ul class="feature-details">${details[index].map(([symbol, detail]) => `<li>${icon(symbol)} ${detail}</li>`).join('')}</ul>${audience === 'business' && index === 2 ? '' : button(step.cta, onboarding(audience, 'howitworks'), 'button-ink')}</div><div class="feature-visual visual-${index}">${visuals[index]}</div></article>${index < 2 ? `<span class="journey-next" aria-hidden="true">${icon('arrow-down')}</span>` : ''}</li>`).join('')}</ol>
   </div></div></section>`;
 }
 
@@ -131,7 +138,7 @@ function faq(audience: Audience) {
 }
 
 function italyCta(audience: Audience) {
-  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content">${audience === 'business' ? `<h2 id="italy-title">Unisciti anche tu alle <span class="community-count">oltre 30.000 imprese</span> che utilizzano Billding in ${italyFlag}.</h2>` : `<span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratis quanto puoi risparmiare. Decidi tu se cambiare.</p>`}${button(audience === 'business' ? 'Verifica anche tu gratuitamente' : 'Verifica ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon('check')} ${audience === 'private' ? 'Analisi imparziale' : 'Bastano 2 minuti'}</span><span>${icon('check')} Nessuna burocrazia</span><span>${icon('check')} ${audience === 'private' ? 'Nessun vincolo' : 'Decidi tu se cambiare'}</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
+  return `<section class="italy-cta dark-section" id="risparmia" aria-labelledby="italy-title"><div class="italy-sticky"><div class="italy-frame"><figure class="italy-photo"><picture><source media="(width < 1024px)" srcset="/assets/italy-night-1080.jpg 1080w, /assets/italy-night-1920.jpg 1920w" sizes="100vw"><img class="earth-image" src="/assets/italy-vertical-nasa-2016-web.jpg" alt="Vista satellitare notturna NASA della penisola italiana da nord a sud" width="6225" height="4150" loading="lazy" decoding="async"></picture></figure><div class="earth-shade"></div><div class="container final-content">${audience === 'business' ? `<h2 id="italy-title">Unisciti anche tu alle <span class="community-count">oltre 30.000 imprese</span> che utilizzano Billding in ${italyFlag}.</h2>` : `<span class="eyebrow">Un’app, le tue utenze.</span><h2 id="italy-title">Inizia a risparmiare<br><span>sulle tue bollette.</span></h2><p>Scopri gratuitamente quanto puoi risparmiare.</p>`}${button(audience === 'business' ? 'Verifica anche tu gratuitamente' : 'Verifica ora, è gratis', onboarding(audience, 'italy'), 'button-light')}<div class="final-assurances"><span>${icon(audience === 'private' ? 'scan-line' : 'clock')} ${audience === 'private' ? 'Analisi imparziale' : 'Bastano 2 minuti'}</span><span>${icon('file-text')} Nessuna burocrazia</span><span>${icon(audience === 'private' ? 'wallet' : 'lock-open')} ${audience === 'private' ? 'Nessuna penale' : 'Decidi tu se cambiare'}</span></div></div></div><span class="italy-scroll-cue" aria-hidden="true">Scorri per scoprire ${icon('arrow-down')}</span></div></section>`;
 }
 
 export function renderPage(audience: Audience) {

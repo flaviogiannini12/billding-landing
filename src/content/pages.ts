@@ -10,7 +10,7 @@ export interface Step {
 
 export const pages = {
   private: {
-    title: 'Billding — comparatore bollette di luce, gas e internet',
+    title: "Billding - Un'app le tue utenze",
     headline: 'Risparmia fino a <em>500 euro</em> sulle bollette di luce, gas e internet.',
     description:
       'Billding è il primo comparatore etico in Italia. Se risparmi, attivi la nuova offerta in pochi clic e a tutto il resto ci pensa Billding.',
@@ -51,7 +51,7 @@ export const pages = {
     faq: live.private.faq,
   },
   business: {
-    title: 'Billding — analisi bollette aziendali: luce, gas e internet',
+    title: "Billding - Un'app le tue utenze",
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
     description: 'Riduci i costi, senza burocrazia.',
     cta: 'Scopri quanto puoi risparmiare',

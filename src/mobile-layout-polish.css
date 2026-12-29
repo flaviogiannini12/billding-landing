@@ -1066,6 +1066,11 @@
   filter: brightness(0) invert(1);
   opacity: .78;
 }
+@media (min-width: 1024px) {
+  .providers-section .provider-logos img:nth-child(n) {
+    width: calc(var(--provider-logo-width) * .85);
+  }
+}
 @media (768px <= width < 1024px) and (min-height: 600px) {
   .providers-section .provider-logos {
     display: flex;

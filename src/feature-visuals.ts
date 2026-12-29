@@ -22,7 +22,6 @@ export function activationVisual(audience: Audience = 'private') {
     <div class="activation-summary"><span class="activation-energy">${icon('zap')}</span><div><small>${audience === 'business' ? 'Nuova offerta luce Business' : 'Nuova offerta luce'}</small><strong data-demo-count="600">600 €<span>/anno</span></strong></div><span class="activation-saving" data-demo-count="480" data-demo-delay="180">−480 € /anno</span></div>
     <ol class="activation-timeline"><li><span>${icon('check')}</span><div><b>Offerta scelta</b></div></li><li><span>${icon('check')}</span><div><b>Pratiche completate</b></div></li><li><span>${icon('check')}</span><div><b>Fornitura attiva</b></div></li></ol>
     <div class="activation-continuity">${icon('plug-zap')}<span>Nessuna interruzione di servizio</span>${icon('shield-check')}</div>
-    <span class="demo-disclaimer">Esempio illustrativo di attivazione</span>
   </div>`;
 }
 
@@ -31,6 +30,5 @@ export function protectionVisual(audience: Audience) {
     <div class="renewal-heading"><span class="renewal-bell">${icon('bell-ring')}</span><div><span>Luce · ${audience === 'business' ? 'Azienda' : 'Casa'}</span><h3>La tua tariffa è aumentata.</h3></div></div>
     ${monitoringComparison()}
     <div class="renewal-choice">${icon('circle-check')} Decidi tu se cambiare offerta.</div>
-    <span class="renewal-disclaimer">Esempio illustrativo</span>
   </div>`;
 }

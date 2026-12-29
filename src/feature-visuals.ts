@@ -13,7 +13,6 @@ export function analysisVisual(audience: Audience = 'private') {
     <div class="demo-reading"><div><span>Consumi annui</span><strong data-demo-count="2700">2.700 <small>kWh</small></strong></div><div><span>${audience === 'business' ? 'Spesa annua aziendale' : 'La tua spesa annua'}</span><strong data-demo-count="1080">1.080 <small>€</small></strong></div></div>
     <div class="demo-costs"><div><span>La tua offerta</span><div class="demo-bar demo-bar-old"></div><b data-demo-count="1080">1.080 €</b></div><div><span>Nuova offerta</span><div class="demo-bar demo-bar-new"></div><b data-demo-count="600" data-demo-delay="180">600 €</b></div></div>
     <div class="demo-savings"><div><span>Risparmio stimato grazie a Billding</span><strong data-demo-count="480" data-demo-delay="330">480 €<small>/anno</small></strong></div><span class="demo-savings-symbol">${icon('trending-down')}</span></div>
-    <span class="demo-disclaimer">Esempio illustrativo</span>
   </div>`;
 }
 

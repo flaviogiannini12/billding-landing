@@ -155,8 +155,9 @@
 }
 .service-journey .feature-details .lucide {
   color: var(--journey-accent);
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
   stroke-width: 1.7;
 }
 .service-journey .feature-visual {

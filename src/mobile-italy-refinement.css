@@ -28,7 +28,7 @@
     inset: -30px;
     background:
       linear-gradient(180deg, #080a0de6, #080a0d70 60%, #080a0dc4),
-      url('/assets/italy-night-1920.jpg') 55% 22% / cover;
+      url('/assets/italy-night-ai.webp') 55% 22% / cover;
     filter: blur(24px);
     opacity: 0.7;
   }

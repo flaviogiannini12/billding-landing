@@ -144,6 +144,6 @@ function italyCta(audience: Audience) {
 }
 
 export function renderPage(audience: Audience) {
-  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${monitoringSection(audience)}${providersSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${appSection(audience)}${clientWall()}${expertBanner()}${faq(audience)}${audience === 'private' ? editorial() : ''}</main>${footer}`;
+  const html = `${header(audience)}<main id="main">${hero(audience)}${impactChapter()}${italyCta(audience)}${pressSection()}${monitoringSection(audience)}${steps(audience)}${audience === 'business' ? pricing(audience) : ''}${appSection(audience)}${clientWall()}${expertBanner()}${faq(audience)}${providersSection(audience)}${audience === 'private' ? editorial() : ''}</main>${footer}`;
   return localizeMarkup(html);
 }

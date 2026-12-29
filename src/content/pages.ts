@@ -13,9 +13,9 @@ export const pages = {
     title: 'Billding — comparatore bollette di luce, gas e internet',
     headline: 'Risparmia fino a <em>500 euro</em> sulle bollette di luce, gas e internet.',
     description:
-      'Billding è il primo comparatore etico in Italia. Se risparmi attivi la nuova offerta in pochi clic e al resto ci pensa Billding.',
+      'Billding è il primo comparatore etico in Italia. Se risparmi, attivi la nuova offerta in pochi clic e a tutto il resto ci pensa Billding.',
     cta: 'Verifica ora, è gratis',
-    howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
+    howTitle: 'Dalla bolletta al risparmio,<br><span>in 3 semplici passaggi</span>',
     howDescription: '',
     steps: [
       {
@@ -26,7 +26,7 @@ export const pages = {
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio. Attivi la nuova offerta in pochi click. Al cambio pensiamo noi, gratis, senza burocrazia o penali.',
+        body: 'Se c’è un’offerta migliore, scegli tra le proposte. Attivi la nuova offerta in pochi clic. Al cambio ci pensiamo noi, senza costi aggiuntivi, senza burocrazia o penali.',
         cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },
@@ -55,7 +55,7 @@ export const pages = {
     headline: 'Il comparatore etico a tutela della tua <em>azienda.</em>',
     description: 'Riduci i costi, senza burocrazia.',
     cta: 'Scopri quanto puoi risparmiare',
-    howTitle: 'Dalla bolletta al risparmio, <span>in 3 semplici passaggi</span>',
+    howTitle: 'Dalla bolletta al risparmio,<br><span>in 3 semplici passaggi</span>',
     howDescription: '',
     steps: [
       {
@@ -66,7 +66,7 @@ export const pages = {
       },
       {
         title: 'Scegli se cambiare',
-        body: 'Se c’è un’offerta migliore, scegli tra le proposte in ordine di risparmio decrescente. Gestiamo noi il cambio, gratis, senza burocrazia, interruzioni di servizio o penali.',
+        body: 'Se c’è un’offerta migliore, scegli tra le proposte. Attivi la nuova offerta in pochi clic. Al cambio ci pensiamo noi, senza costi aggiuntivi, senza burocrazia o penali.',
         cta: 'Confronta le offerte',
         icon: 'arrow-left-right',
       },

@@ -136,7 +136,7 @@ export const press = [
     image: 'ilsole24ore.CbCWqhiH.svg',
     date: 'Dicembre 2023',
     title: 'Dalla sanità digitale all’economia circolare: ecco i vincitori di Switch2Product',
-    href: 'https://www.ilsole24ore.com/art/dalla-sanita-digitale-all-economia-circolare-ecco-vincitori-switch2product-AF07eS0B',
+    href: 'https://gloriachiocci.nova100.ilsole24ore.com/2026/11/22/billding/',
   },
   {
     name: 'StartupItalia',

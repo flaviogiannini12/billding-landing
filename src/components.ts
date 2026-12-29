@@ -75,11 +75,11 @@ function hero(audience: Audience) {
 function pressSection() {
   const logos = [
     { name: 'Forbes', image: 'press-forbes.webp', width: 446, height: 113, style: 'wordmark', href: press.find((p) => p.name === 'Forbes')?.href },
-    { name: 'la Repubblica', image: 'press-repubblica.webp', width: 344, height: 66, style: 'wordmark' },
+    { name: 'la Repubblica', image: 'press-repubblica.webp', width: 344, height: 66, style: 'wordmark', href: 'https://www.repubblica.it/economia/2026/11/08/news/bollette_a_prezzo_bloccato_attenzione_alla_trappola_del_rinnovo-425707629/?' },
     { name: 'Il Sole 24 Ore', image: 'ilsole24ore.CbCWqhiH.svg', width: 139, height: 31, style: 'sole', href: press.find((p) => p.name === 'Il Sole 24 Ore')?.href },
     { name: 'Milano Finanza', image: 'press-milano-finanza.webp', width: 416, height: 128, style: 'wordmark' },
     { name: 'TGCOM24 Mediaset', image: 'press-tgcom24.webp', width: 520, height: 193, style: 'tgcom', href: press.find((p) => p.name === 'TGCOM24')?.href },
-    { name: 'TGR', image: 'press-tgr.webp', width: 344, height: 174, style: 'tgr' },
+    { name: 'TGR', image: 'press-tgr.webp', width: 344, height: 174, style: 'tgr', href: 'https://www.rainews.it/tgr/calabria/video/2026/07/forbes-surace-44cef52c-c283-46e1-a43e-88d7cf650c77.html?' },
   ];
   const items = logos.map((p) => {
     const classes = `press-logo-item press-logo-${p.style}`;

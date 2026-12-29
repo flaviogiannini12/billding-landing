@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f5fb">
+  <meta name="theme-color" content="#f9f7fc">
   <meta name="robots" content="noindex, nofollow">
-  <title>Accedi | Billding — Anteprima</title>
+  <title>Accedi | Billding — Prototipo</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <style>
     @font-face {
@@ -16,14 +16,14 @@
       font-display: swap;
     }
     :root {
-      color: #1e1e1e;
       font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1e1e1e;
       font-synthesis: none;
       --ink: #1e1e1e;
       --muted: #65616c;
       --violet: #602a93;
-      --button: #2b1243;
       --line: #e7e2eb;
+      --ease: cubic-bezier(.22, 1, .36, 1);
     }
     * { box-sizing: border-box; }
     body {
@@ -33,178 +33,255 @@
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      background: radial-gradient(ellipse at 50% 9%, #fff 0%, transparent 58%),
-                  linear-gradient(155deg, #fcfafc, #f7f3fa 65%, #f1eaf7);
+      background: radial-gradient(ellipse at 50% 32%, #fff 0%, #fff0 64%),
+                  linear-gradient(155deg, #fcfafc, #f8f5fb 65%, #f0e9f8);
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid #7d33f6; outline-offset: 5px; }
-    .top {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      width: min(1120px, calc(100% - 64px));
-      min-height: 64px;
-      margin: 24px auto 0;
-      padding: 12px 24px;
-      background: #ffffffa8;
-      border: 1px solid #fff;
-      border-radius: 21px;
-      box-shadow: inset 0 0 0 1px #e8e4ed66, 0 9px 26px #2b124309;
-      backdrop-filter: blur(20px);
-    }
-    .home-link {
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .home-link:hover, .legal a:hover { color: var(--violet); }
-    .arrow { font-size: 19px; line-height: 1; }
-    .brand { display: block; grid-column: 2; }
-    .brand img { display: block; width: 133px; height: auto; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :is(a, button):focus-visible { outline: 2px solid #7d33f6; outline-offset: 4px; }
     main {
       flex: 1;
       display: grid;
       place-items: center;
-      padding: 52px 24px 48px;
+      padding: 48px 24px;
     }
-    .login-card {
-      width: min(100%, 464px);
-      padding: 44px 40px 38px;
-      border-radius: 30px;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 16px 48px #2b12430a, 0 3px 8px #2b124306;
-    }
-    .heading { text-align: center; margin-bottom: 32px; }
-    h1 {
-      font-size: clamp(32px, 5vw, 40px);
-      letter-spacing: -.055em;
-      line-height: 1.12;
-      font-weight: 620;
-      margin: 0 0 10px;
-    }
-    .heading p { font-size: 15px; color: var(--muted); line-height: 1.5; margin: 0; }
-    .preview-note {
-      margin: 0 0 22px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #6d6277;
+    .login-layout { width: min(100%, 456px); }
+    .heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 34px;
+      font-size: clamp(26px, 4vw, 36px);
+      letter-spacing: -.052em;
+      line-height: 1.15;
+      font-weight: 590;
       text-align: center;
     }
+    .heading img { width: 151px; height: auto; display: block; }
+    .login-card {
+      padding: 35px 36px 32px;
+      border-radius: 30px;
+      background: #ffffffed;
+      border: 1px solid #e8e3ec;
+      box-shadow: 0 16px 48px #2b12430c, 0 2px 6px #2b124306, inset 0 1px 0 #fff;
+    }
     .field + .field { margin-top: 21px; }
-    .field-label { display: block; font-size: 14px; font-weight: 550; margin-bottom: 9px; }
-    .field-preview {
+    label { display: block; font-size: 14px; font-weight: 550; margin-bottom: 9px; }
+    .field-control { position: relative; }
+    .field-control input {
+      display: block;
+      width: 100%;
       height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       padding: 0 16px;
-      color: #77727f;
-      border: 1px solid #e4dfe8;
+      color: var(--ink);
+      border: 1px solid #e3dfe8;
       background: #faf9fc;
       border-radius: 15px;
-      font-size: 15px;
-      cursor: default;
-      user-select: none;
+      font-size: 16px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
     }
-    .password-dots { font-size: 18px; letter-spacing: .16em; }
-    .eye {
-      width: 19px; height: 12px; border: 1.5px solid #8a8393;
-      border-radius: 70% 70% 70% 70%; display: grid; place-items: center;
+    input::placeholder { color: #87818e; }
+    .field-control input:hover { border-color: #cfc5d8; }
+    .field-control input:focus {
+      border-color: #9c76bd;
+      background: #fff;
+      box-shadow: 0 0 0 3px #602a9310;
     }
-    .eye::after { content: ''; width: 5px; height: 5px; border: 1.5px solid #8a8393; border-radius: 50%; }
+    .password-control input { padding-right: 56px; }
+    .password-toggle {
+      position: absolute;
+      inset: 5px 5px 5px auto;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: #777080;
+    }
+    .password-toggle:hover { background: #f0ebf5; color: var(--violet); }
+    .eye { width: 21px; height: 21px; }
+    .eye-slash { display: none; }
+    .password-toggle[aria-pressed="true"] .eye-slash { display: block; }
     .forgot {
       display: inline-block;
-      margin-top: 12px;
-      font-size: 13px;
+      margin-top: 13px;
+      padding: 0;
+      border: 0;
+      background: none;
       color: var(--violet);
+      font-size: 13px;
       font-weight: 500;
+      text-align: left;
     }
     .access-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 54px;
+      justify-content: center;
       width: 100%;
-      border-radius: 999px;
-      margin-top: 30px;
+      min-height: 54px;
       padding: 13px 22px;
+      border-radius: 999px;
+      margin-top: 27px;
       color: #fff;
       border: 1px solid #3b1b59;
       background: linear-gradient(110deg, #2b1243, #371c51 50%, #2b1243);
       box-shadow: inset 0 0 0 2px #ffffff10, 0 6px 15px #2b124326;
       font-size: 15px;
       font-weight: 600;
-      transition: box-shadow .22s ease, transform .22s ease;
+      transition: box-shadow .35s var(--ease), transform .35s var(--ease), border-color .35s;
     }
-    .access-button:hover { box-shadow: inset 0 0 0 2px #ffffff14, 0 9px 20px #2b124338; }
-    .access-button:active { transform: scale(.985); }
-    .signup { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; }
-    .signup a { color: var(--violet); font-weight: 550; }
-    .signup a:hover, .forgot:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .legal {
-      display: flex; justify-content: center; flex-wrap: wrap; column-gap: 24px; row-gap: 12px;
-      padding: 0 24px max(26px, env(safe-area-inset-bottom));
-      color: #706978; font-size: 12px;
+    .access-button::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -50% -26%;
+      background: linear-gradient(115deg, transparent 24%, #a879dc35 46%, #ffffff0e 52%, transparent 72%);
+      transform: translateX(-82%);
+      transition: transform .75s var(--ease);
+      pointer-events: none;
     }
-    @media (max-width: 600px) {
-      .top {
-        width: calc(100% - 32px);
-        margin-top: 14px;
-        min-height: 58px;
-        padding: 10px 16px;
-        border-radius: 19px;
+    @media (hover: hover) and (pointer: fine) {
+      .access-button:hover {
+        transform: translateY(-2px);
+        border-color: #7844a5;
+        box-shadow: inset 0 0 0 2px #ffffff16, 0 10px 24px #2b12433b;
       }
-      .brand img { width: 116px; }
-      .home-link { gap: 6px; }
-      .home-label { display: none; }
-      .home-link .arrow { font-size: 23px; }
-      main { padding: 34px 20px 34px; }
-      .login-card { padding: 34px 24px 30px; border-radius: 25px; }
-      .heading { margin-bottom: 25px; }
-      .field-preview { font-size: 16px; }
+      .access-button:hover::before { transform: translateX(82%); }
+    }
+    .access-button:active { transform: scale(.985); }
+    .signup { margin: 23px 0 0; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .signup a { color: var(--violet); font-weight: 550; }
+    .signup a:hover, .forgot:hover, .legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .preview-note { margin: 15px 0 0; font-size: 11px; color: #726a7b; line-height: 1.5; text-align: center; }
+    .legal {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: 24px;
+      row-gap: 12px;
+      padding: 0 24px max(26px, env(safe-area-inset-bottom));
+      color: #706978;
+      font-size: 12px;
+    }
+    .recovery {
+      width: min(calc(100% - 32px), 408px);
+      border: 1px solid var(--line);
+      padding: 28px;
+      border-radius: 26px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 15px 55px #2b12432a;
+    }
+    .recovery::backdrop { background: #21112d46; backdrop-filter: blur(7px); }
+    .recovery h2 { margin: 0 0 10px; font-size: 26px; letter-spacing: -.045em; font-weight: 620; }
+    .recovery p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .close-recovery {
+      background: none; border: 0; position: absolute; top: 14px; right: 14px;
+      color: var(--muted); width: 36px; height: 36px; border-radius: 50%; font-size: 23px;
+    }
+    .close-recovery:hover { background: #f2edf6; }
+    .recovery-status { color: var(--violet); font-size: 14px; line-height: 1.5; margin-top: 14px; }
+    @media (max-width: 600px) {
+      main { padding: 38px 20px; }
+      .heading { font-size: clamp(25px, 6.7vw, 32px); margin-bottom: 26px; gap: 8px; }
+      .heading img { width: clamp(113px, 35vw, 138px); }
+      .login-card { padding: 27px 24px 27px; border-radius: 26px; }
       .legal { column-gap: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .access-button { transition: none; }
+      *, *::before { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="top">
-    <a class="home-link" href="../" aria-label="Torna alla home"><span class="arrow" aria-hidden="true">←</span><span class="home-label">Torna alla home</span></a>
-    <a class="brand" href="../" aria-label="Billding, home"><img src="../assets/billding-brand.svg" width="133" height="37" alt="Billding"></a>
-  </header>
   <main>
-    <section class="login-card" aria-labelledby="login-heading">
-      <div class="heading">
-        <h1 id="login-heading">Bentornato<span style="color:var(--violet)">.</span></h1>
-        <p>Accedi al tuo account Billding.</p>
-      </div>
-      <p class="preview-note">Prototipo grafico · Campi non attivi</p>
-      <div class="field">
-        <span class="field-label">Email</span>
-        <div class="field-preview" aria-disabled="true">nome@email.it</div>
-      </div>
-      <div class="field">
-        <span class="field-label">Password</span>
-        <div class="field-preview" aria-disabled="true"><span class="password-dots" aria-hidden="true">••••••••</span><span class="eye" aria-hidden="true"></span></div>
-        <a class="forgot" href="https://app.billding.it/login">Hai dimenticato la password?</a>
-      </div>
-      <a class="access-button" href="https://app.billding.it/login" aria-label="Accedi sul sito ufficiale Billding">Accedi</a>
-      <p class="signup">Non hai un account? <a href="https://app.billding.it/ext-onboard?category=private">Inizia ora</a></p>
-    </section>
+    <div class="login-layout">
+      <h1 class="heading" id="login-heading">Bentornato in <img src="../assets/billding-brand.svg" width="151" height="42" alt="Billding"></h1>
+      <section class="login-card" aria-labelledby="login-heading">
+        <form id="login-demo" action="../" method="get" autocomplete="off" novalidate aria-describedby="preview-note">
+          <div class="field">
+            <label for="demo-email">Email</label>
+            <div class="field-control"><input id="demo-email" type="email" placeholder="nome@email.it" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="demo-password">Password</label>
+            <div class="field-control password-control">
+              <input id="demo-password" type="password" placeholder="Inserisci la password" autocomplete="new-password">
+              <button class="password-toggle" type="button" aria-label="Mostra password" aria-pressed="false" aria-controls="demo-password">
+                <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+              </button>
+            </div>
+            <button type="button" class="forgot" id="open-recovery">Hai dimenticato la password?</button>
+          </div>
+          <button type="submit" class="access-button">Accedi</button>
+        </form>
+        <p class="signup">Non hai un account? <a href="https://app.billding.it/ext-onboard?category=private">Inizia ora</a></p>
+      </section>
+      <p class="preview-note" id="preview-note">Prototipo: prova anche senza credenziali. Nessun dato viene inviato.</p>
+    </div>
   </main>
   <footer class="legal">
     <a href="https://billding.it/informazioni/condizioni-generali">Condizioni Generali</a>
     <a href="https://billding.it/informazioni/informativa-privacy">Informativa Privacy</a>
   </footer>
+  <dialog class="recovery" id="recovery-dialog" aria-labelledby="recovery-title">
+    <button class="close-recovery" id="close-recovery" type="button" aria-label="Chiudi">×</button>
+    <h2 id="recovery-title">Recupera password.</h2>
+    <p>Simula il recupero con un indirizzo email di prova.</p>
+    <form id="recovery-demo" method="dialog" autocomplete="off">
+      <label for="recovery-email">Email</label>
+      <div class="field-control"><input id="recovery-email" type="email" placeholder="nome@email.it" autocomplete="off" required></div>
+      <button class="access-button" type="submit">Invia link di recupero</button>
+      <p id="recovery-status" class="recovery-status" role="status" hidden></p>
+    </form>
+  </dialog>
+  <script>
+    const login = document.getElementById('login-demo');
+    const password = document.getElementById('demo-password');
+    const toggle = document.querySelector('.password-toggle');
+    toggle.addEventListener('click', () => {
+      const shown = password.type === 'password';
+      password.type = shown ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(shown));
+      toggle.setAttribute('aria-label', shown ? 'Nascondi password' : 'Mostra password');
+    });
+    login.addEventListener('submit', (event) => {
+      event.preventDefault();
+      login.reset();
+      window.location.assign('../');
+    });
+    const recovery = document.getElementById('recovery-dialog');
+    const recoveryForm = document.getElementById('recovery-demo');
+    const status = document.getElementById('recovery-status');
+    document.getElementById('open-recovery').addEventListener('click', () => {
+      recoveryForm.reset();
+      status.hidden = true;
+      status.textContent = '';
+      recovery.showModal();
+    });
+    document.getElementById('close-recovery').addEventListener('click', () => recovery.close());
+    recovery.addEventListener('close', () => {
+      recoveryForm.reset();
+      status.hidden = true;
+    });
+    recoveryForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      recoveryForm.reset();
+      status.hidden = false;
+      status.textContent = 'Recupero simulato. Nessuna email è stata inviata.';
+    });
+    window.addEventListener('pagehide', () => {
+      login.reset();
+      recoveryForm.reset();
+    });
+  </script>
 </body>
 </html>

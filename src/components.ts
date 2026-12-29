@@ -19,13 +19,13 @@ function header(audience: Audience) {
     <div class="nav-brand-group"><a class="wordmark" href="/" aria-label="Billding, homepage"><img src="/assets/${audience === 'business' ? 'billding-brand-light.svg' : 'billding-brand.svg'}" alt="Billding" width="120" height="35"></a>
     <div class="nav-links"><a href="#come-funziona">Come funziona</a>${audience === 'business' ? '<a href="#prezzi">I piani</a>' : '<a href="#recensioni">Le recensioni</a>'}</div></div>
     ${audienceSwitcher(audience)}
-    <div class="nav-actions"><a class="login" href="https://app.billding.it/login">Accedi</a>${button('Inizia ora', onboarding(audience, 'nav'), 'button-small button-light')}<button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobile-navigation" data-menu-open hidden><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
+    <div class="nav-actions"><a class="login" href="/login/">Accedi</a>${button('Inizia ora', onboarding(audience, 'nav'), 'button-small button-light')}<button class="mobile-menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobile-navigation" data-menu-open hidden><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
   </nav></header>
   <dialog class="mobile-menu" id="mobile-navigation" aria-label="Navigazione Billding">
     <div class="mobile-menu-top"><a href="/" aria-label="Billding, homepage"><img src="/assets/${audience === 'business' ? 'billding-brand-light.svg' : 'billding-brand.svg'}" alt="Billding" width="105" height="28"></a><button class="mobile-menu-close" type="button" aria-label="Chiudi il menu" data-menu-close autofocus><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
     <a class="mobile-menu-start" href="${onboarding(audience, 'mobile-menu')}"><span class="mobile-menu-item-icon">${icon('file-pen-line')}</span><span>Analizza una bolletta</span></a>
     <nav class="mobile-menu-links" aria-label="Sezioni del sito"><a href="#come-funziona"><span class="mobile-menu-item-icon">${icon('scan-line')}</span><span>Come funziona</span></a>${audience === 'business' ? `<a href="#prezzi"><span class="mobile-menu-item-icon">${icon('layers')}</span><span>I piani</span></a>` : ''}<a href="#recensioni"><span class="mobile-menu-item-icon">${icon('quote')}</span><span>Le recensioni</span></a><a href="#faq"><span class="mobile-menu-item-icon">${icon('message-circle')}</span><span>Domande frequenti</span></a></nav>
-    <div class="mobile-menu-footer"><div class="mobile-menu-audience mobile-audience-slot">${audienceSwitcher(audience)}</div><a class="mobile-menu-login" href="https://app.billding.it/login"><span class="mobile-menu-item-icon">${icon('smartphone')}</span><span>Accedi al tuo account</span></a></div>
+    <div class="mobile-menu-footer"><div class="mobile-menu-audience mobile-audience-slot">${audienceSwitcher(audience)}</div><a class="mobile-menu-login" href="/login/"><span class="mobile-menu-item-icon">${icon('smartphone')}</span><span>Accedi al tuo account</span></a></div>
   </dialog>`;
 }
 

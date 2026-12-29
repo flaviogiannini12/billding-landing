@@ -1042,3 +1042,44 @@
   .press-v2 .press-logo-wall .press-logo-tgcom img { max-width: min(100%, 94px); max-height: 35px; }
   .press-v2 .press-logo-wall .press-logo-tgr img { max-width: min(100%, 64px); max-height: 33px; }
 }
+
+
+/* Supplier marks: consistent optical weight, original shapes and neutral contrast. */
+.providers-section .provider-logos {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: 20px clamp(8px, 1.15vw, 22px);
+}
+.providers-section .provider-logos img:nth-child(n) {
+  display: block;
+  width: var(--provider-logo-width);
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: .68;
+}
+[data-audience='business'] .providers-section .provider-logos img:nth-child(n) {
+  filter: brightness(0) invert(1);
+  opacity: .78;
+}
+@media (768px <= width < 1024px) and (min-height: 600px) {
+  .providers-section .provider-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 28px;
+  }
+}
+@media (width < 768px), (width < 1024px) and (height < 600px) {
+  .providers-section .provider-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+  .providers-section .provider-logos img:nth-child(n) {
+    width: calc(var(--provider-logo-width) * .83);
+  }
+}

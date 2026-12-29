@@ -190,15 +190,15 @@ export const plans = [
 ];
 
 export const providers = [
-  { name: 'Enel', image: 'enel.jI6XDgNT.svg' },
-  { name: 'E.ON', image: 'eon.haC3O3VG.png' },
-  { name: 'A2A', image: 'a2a.n02uKt5K.png' },
-  { name: 'NeN', image: 'nen.Cj0lX3zB.png' },
-  { name: 'Octopus Energy', image: 'octopus.B_ULow5f.png' },
-  { name: 'Duferco Energia', image: 'duferco.DgOIkqh4.svg' },
-  { name: 'Fastweb', image: 'fast.D0Fn6Ix3.svg' },
-  { name: 'WindTre', image: 'w3.vQzozas6.png' },
-  { name: 'Europ Assistance', image: 'europ-assistance.BfKsZfv1.svg' },
+  { name: 'Enel', image: 'supplier-enel.svg', width: 400, height: 144, displayWidth: 96 },
+  { name: 'E.ON', image: 'supplier-eon.svg', width: 508, height: 148, displayWidth: 90 },
+  { name: 'A2A', image: 'supplier-a2a.svg', width: 589, height: 305, displayWidth: 75 },
+  { name: 'NeN', image: 'supplier-nen.svg', width: 118, height: 70, displayWidth: 68 },
+  { name: 'Illumia', image: 'supplier-illumia.svg', width: 1000, height: 520, displayWidth: 80 },
+  { name: 'Duferco Energia', image: 'supplier-duferco.svg', width: 600, height: 175, displayWidth: 106 },
+  { name: 'Fastweb', image: 'supplier-fastweb.svg', width: 180, height: 30, displayWidth: 118 },
+  { name: 'Plenitude', image: 'supplier-plenitude.svg', width: 124, height: 40, displayWidth: 112 },
+  { name: 'TIM', image: 'supplier-tim.svg', width: 119, height: 32, displayWidth: 91 },
 ];
 
 export const offers = live.private.offers;
